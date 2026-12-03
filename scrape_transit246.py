@@ -93,6 +93,7 @@ def parse_route(slug, page):
     trip = bus_trip(page)
     title = re.search(r"<h1[^>]*>(.*?)</h1>", page, re.S)
     pdf = re.search(r'href="(/routes/%s/timetable\.pdf)"' % re.escape(slug), page)
+    duration = re.search(r"About (\d+) min end to end", page) or re.search(r"takes about (\d+) minutes", page)
     stations = trip.get("departureStop", {}), trip.get("arrivalStop", {})
     stops = parse_stops(trip)
     return {
@@ -105,6 +106,7 @@ def parse_route(slug, page):
         "parishes": list(dict.fromkeys(stop["parish"] for stop in stops if stop["parish"])),
         "timetable": parse_timetable(page),
         "stops": stops,
+        "duration_minutes": int(duration.group(1)) if duration else None,
         "return_route_slug": return_route(page, slug),
         "timetable_pdf_url": "https://transit246.com" + pdf.group(1) if pdf else None,
     }
