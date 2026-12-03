@@ -9,6 +9,8 @@ sources. Each script writes one JSON file and touches nothing else.
 | `scrape_transit246.py` | [transit246.com/routes](https://transit246.com/routes) | `data/transit246.json` |
 | `scrape_transit246_stops.py` | [transit246.com/stops](https://transit246.com/stops) | `data/transit246-stops.json` |
 | `crossref.py` | both route files | `data/crossref.json` |
+| `graph.py` | `data/routes.json` | `data/graph.json` |
+| `journey.py` | `data/graph.json` | prints journeys |
 | `merge.py` | both route files, stop file | `data/routes.json` |
 
 Python 3.9, standard library only. Both sites allow these paths in robots.txt;
@@ -20,8 +22,10 @@ python3 scrape_transit246.py              # 255 routes, about 5 minutes
 python3 scrape_transit246_stops.py        # 645 stops, about 13 minutes
 python3 crossref.py                       # pair the sources, write the audit
 python3 merge.py                          # write the merged dataset
+python3 graph.py                          # stops, interchanges and components
+python3 journey.py --from "Bath Beach" --to "Airport"
 python3 scrape_transportboard.py --limit 5 --output /tmp/check.json
-python3 -m unittest                       # parser, normalisation and merge policy tests
+python3 -m unittest                       # parser, merge policy, graph and journey tests
 ```
 
 ## Transport Board
@@ -123,3 +127,33 @@ Routes only one source has are kept: 14 Transport Board routes have no stop
 path, and 10 Transit246 routes have no counterpart. Transit246's 87 `SCH`
 school routes are left out to match the decision not to scrape Transport
 Board's school services.
+
+## Transfer graph
+
+`graph.py` turns the merged routes into a graph: stops are nodes, and every
+consecutive pair on a route is an edge. The 619 stops form a single component
+across 168 routes, with 545 stops served by more than one route — those are the
+places a change is possible. The 14 Transport Board routes without a stop path
+appear in `routes_without_stops` and cannot be part of a journey.
+
+`journey.py` searches that graph breadth-first, so a journey is a chain of legs
+with a change at each shared stop. Options are ordered by changes, then by stops
+travelled:
+
+```sh
+python3 journey.py --from "Six Roads" --to "Speightstown Terminal"
+# 1. 2 changes, 28 stops
+#    10     Six Roads          → Beulah              3 stops
+#    55     Beulah             → Bussa Roundabout    9 stops
+#    54C    Bussa Roundabout   → Speightstown        16 stops
+```
+
+Two rules keep the results honest. A route that already reaches the destination
+is never combined with a second route, because riding on beats a manufactured
+connection. And boarding a second record of the same route number is not counted
+as a change, since the two records are the same service.
+
+Search covers up to three changes (`--max-transfers`) and ignores the clock
+entirely: a journey is offered because the stops connect, not because a bus
+leaves at a usable time. Combining it with the timetables in `data/routes.json`
+is the next step.
