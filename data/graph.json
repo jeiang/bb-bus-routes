@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-03T19:43:37Z",
+  "generated_at": "2026-12-03T19:48:18Z",
   "walk": {
     "radius_metres": 400,
     "speed_kmh": 4.8,
@@ -25,6 +25,381 @@
     "transportboard:562",
     "transportboard:86"
   ],
+  "terminals": {
+    "appended": 6,
+    "reached_under_another_name": 1,
+    "unavailable": 52,
+    "reached": 7,
+    "details": [
+      {
+        "route_id": "transportboard:4",
+        "terminal": "from",
+        "reached": false,
+        "reason": "no path"
+      },
+      {
+        "route_id": "transportboard:4",
+        "terminal": "to",
+        "reached": false,
+        "reason": "no path"
+      },
+      {
+        "route_id": "transportboard:147",
+        "terminal": "from",
+        "reached": false,
+        "reason": "no path"
+      },
+      {
+        "route_id": "transportboard:147",
+        "terminal": "to",
+        "reached": false,
+        "reason": "no path"
+      },
+      {
+        "route_id": "transportboard:36",
+        "terminal": "to",
+        "reached": false,
+        "reason": "no such stop"
+      },
+      {
+        "route_id": "transportboard:167",
+        "terminal": "from",
+        "reached": false,
+        "reason": "no such stop"
+      },
+      {
+        "route_id": "transportboard:148",
+        "terminal": "from",
+        "reached": true,
+        "how": "appended",
+        "stop": "Fairy Valley",
+        "stop_id": 516
+      },
+      {
+        "route_id": "transportboard:158",
+        "terminal": "from",
+        "reached": true,
+        "how": "appended",
+        "stop": "Lowlands",
+        "stop_id": 546
+      },
+      {
+        "route_id": "transportboard:550",
+        "terminal": "from",
+        "reached": false,
+        "reason": "no path"
+      },
+      {
+        "route_id": "transportboard:550",
+        "terminal": "to",
+        "reached": false,
+        "reason": "no path"
+      },
+      {
+        "route_id": "transportboard:551",
+        "terminal": "from",
+        "reached": false,
+        "reason": "no path"
+      },
+      {
+        "route_id": "transportboard:551",
+        "terminal": "to",
+        "reached": false,
+        "reason": "no path"
+      },
+      {
+        "route_id": "transportboard:157",
+        "terminal": "from",
+        "reached": false,
+        "reason": "no path"
+      },
+      {
+        "route_id": "transportboard:157",
+        "terminal": "to",
+        "reached": false,
+        "reason": "no path"
+      },
+      {
+        "route_id": "transportboard:130",
+        "terminal": "from",
+        "reached": false,
+        "reason": "no such stop"
+      },
+      {
+        "route_id": "transportboard:128",
+        "terminal": "from",
+        "reached": false,
+        "reason": "no such stop"
+      },
+      {
+        "route_id": "transportboard:3",
+        "terminal": "to",
+        "reached": false,
+        "reason": "no such stop"
+      },
+      {
+        "route_id": "transportboard:129",
+        "terminal": "from",
+        "reached": false,
+        "reason": "no path"
+      },
+      {
+        "route_id": "transportboard:129",
+        "terminal": "to",
+        "reached": false,
+        "reason": "no path"
+      },
+      {
+        "route_id": "transportboard:11",
+        "terminal": "from",
+        "reached": false,
+        "reason": "no path"
+      },
+      {
+        "route_id": "transportboard:11",
+        "terminal": "to",
+        "reached": false,
+        "reason": "no path"
+      },
+      {
+        "route_id": "transportboard:490",
+        "terminal": "from",
+        "reached": false,
+        "reason": "no such stop"
+      },
+      {
+        "route_id": "transportboard:489",
+        "terminal": "to",
+        "reached": false,
+        "reason": "no such stop"
+      },
+      {
+        "route_id": "transportboard:109",
+        "terminal": "to",
+        "reached": false,
+        "reason": "no such stop"
+      },
+      {
+        "route_id": "transportboard:150",
+        "terminal": "from",
+        "reached": false,
+        "reason": "no such stop"
+      },
+      {
+        "route_id": "transportboard:59",
+        "terminal": "from",
+        "reached": false,
+        "reason": "no record of this service calls there"
+      },
+      {
+        "route_id": "transportboard:177",
+        "terminal": "to",
+        "reached": false,
+        "reason": "no record of this service calls there"
+      },
+      {
+        "route_id": "transportboard:143",
+        "terminal": "from",
+        "reached": false,
+        "reason": "no such stop"
+      },
+      {
+        "route_id": "transportboard:61",
+        "terminal": "from",
+        "reached": true,
+        "how": "appended",
+        "stop": "Princess Alice Bus Terminal",
+        "stop_id": 115
+      },
+      {
+        "route_id": "transportboard:61",
+        "terminal": "to",
+        "reached": false,
+        "reason": "no such stop"
+      },
+      {
+        "route_id": "transportboard:482",
+        "terminal": "from",
+        "reached": false,
+        "reason": "no record of this service calls there"
+      },
+      {
+        "route_id": "transportboard:532",
+        "terminal": "to",
+        "reached": true,
+        "how": "appended",
+        "stop": "Speightstown Terminal",
+        "stop_id": 136
+      },
+      {
+        "route_id": "transportboard:470",
+        "terminal": "to",
+        "reached": false,
+        "reason": "no such stop"
+      },
+      {
+        "route_id": "transportboard:15",
+        "terminal": "to",
+        "reached": false,
+        "reason": "no such stop"
+      },
+      {
+        "route_id": "transportboard:173",
+        "terminal": "from",
+        "reached": false,
+        "reason": "no such stop"
+      },
+      {
+        "route_id": "transportboard:467",
+        "terminal": "from",
+        "reached": false,
+        "reason": "no path"
+      },
+      {
+        "route_id": "transportboard:467",
+        "terminal": "to",
+        "reached": false,
+        "reason": "no path"
+      },
+      {
+        "route_id": "transportboard:49",
+        "terminal": "from",
+        "reached": false,
+        "reason": "no path"
+      },
+      {
+        "route_id": "transportboard:49",
+        "terminal": "to",
+        "reached": false,
+        "reason": "no path"
+      },
+      {
+        "route_id": "transportboard:553",
+        "terminal": "from",
+        "reached": false,
+        "reason": "no path"
+      },
+      {
+        "route_id": "transportboard:553",
+        "terminal": "to",
+        "reached": false,
+        "reason": "no path"
+      },
+      {
+        "route_id": "transportboard:17",
+        "terminal": "to",
+        "reached": true,
+        "how": "appended",
+        "stop": "Shorey Village",
+        "stop_id": 130
+      },
+      {
+        "route_id": "transportboard:72",
+        "terminal": "to",
+        "reached": true,
+        "how": "appended",
+        "stop": "Sturges",
+        "stop_id": 247
+      },
+      {
+        "route_id": "transportboard:568",
+        "terminal": "from",
+        "reached": false,
+        "reason": "no such stop"
+      },
+      {
+        "route_id": "transportboard:567",
+        "terminal": "to",
+        "reached": false,
+        "reason": "no such stop"
+      },
+      {
+        "route_id": "transportboard:46",
+        "terminal": "to",
+        "reached": false,
+        "reason": "no such stop"
+      },
+      {
+        "route_id": "transportboard:477",
+        "terminal": "from",
+        "reached": false,
+        "reason": "no such stop"
+      },
+      {
+        "route_id": "transportboard:478",
+        "terminal": "to",
+        "reached": false,
+        "reason": "no such stop"
+      },
+      {
+        "route_id": "transportboard:124",
+        "terminal": "from",
+        "reached": false,
+        "reason": "no path"
+      },
+      {
+        "route_id": "transportboard:124",
+        "terminal": "to",
+        "reached": false,
+        "reason": "no path"
+      },
+      {
+        "route_id": "transportboard:562",
+        "terminal": "from",
+        "reached": false,
+        "reason": "no path"
+      },
+      {
+        "route_id": "transportboard:562",
+        "terminal": "to",
+        "reached": false,
+        "reason": "no path"
+      },
+      {
+        "route_id": "transportboard:561",
+        "terminal": "from",
+        "reached": false,
+        "reason": "no path"
+      },
+      {
+        "route_id": "transportboard:561",
+        "terminal": "to",
+        "reached": false,
+        "reason": "no path"
+      },
+      {
+        "route_id": "transportboard:23",
+        "terminal": "to",
+        "reached": false,
+        "reason": "no such stop"
+      },
+      {
+        "route_id": "transportboard:160",
+        "terminal": "from",
+        "reached": false,
+        "reason": "no such stop"
+      },
+      {
+        "route_id": "transportboard:137",
+        "terminal": "from",
+        "reached": true,
+        "how": "cluster",
+        "stop": "College Savannah"
+      },
+      {
+        "route_id": "transportboard:86",
+        "terminal": "from",
+        "reached": false,
+        "reason": "no path"
+      },
+      {
+        "route_id": "transportboard:86",
+        "terminal": "to",
+        "reached": false,
+        "reason": "no path"
+      }
+    ]
+  },
   "components": [
     {
       "stop_count": 619,
@@ -16604,7 +16979,17 @@
       ],
       "distance_km": 0.0,
       "duration_minutes": 0.0,
-      "duration_from_source": false
+      "duration_from_source": false,
+      "terminals": {
+        "from": {
+          "reached": false,
+          "reason": "no path"
+        },
+        "to": {
+          "reached": false,
+          "reason": "no path"
+        }
+      }
     },
     "transportboard:1": {
       "route_number": "1",
@@ -16660,7 +17045,19 @@
       ],
       "distance_km": 18.89,
       "duration_minutes": 49,
-      "duration_from_source": true
+      "duration_from_source": true,
+      "terminals": {
+        "from": {
+          "reached": true,
+          "how": "exact",
+          "stop": "Princess Alice Bus Terminal"
+        },
+        "to": {
+          "reached": true,
+          "how": "exact",
+          "stop": "Speightstown Terminal"
+        }
+      }
     },
     "transportboard:74": {
       "route_number": "1",
@@ -16716,7 +17113,19 @@
       ],
       "distance_km": 18.79,
       "duration_minutes": 56.4,
-      "duration_from_source": false
+      "duration_from_source": false,
+      "terminals": {
+        "from": {
+          "reached": true,
+          "how": "exact",
+          "stop": "Speightstown Terminal"
+        },
+        "to": {
+          "reached": true,
+          "how": "exact",
+          "stop": "Princess Alice Bus Terminal"
+        }
+      }
     },
     "transportboard:127": {
       "route_number": "10",
@@ -16790,7 +17199,19 @@
       ],
       "distance_km": 26.68,
       "duration_minutes": 60,
-      "duration_from_source": true
+      "duration_from_source": true,
+      "terminals": {
+        "from": {
+          "reached": true,
+          "how": "exact",
+          "stop": "Bayfield"
+        },
+        "to": {
+          "reached": true,
+          "how": "exact",
+          "stop": "Fairchild Street Terminal"
+        }
+      }
     },
     "transportboard:33": {
       "route_number": "10",
@@ -16866,7 +17287,19 @@
       ],
       "distance_km": 26.74,
       "duration_minutes": 72,
-      "duration_from_source": true
+      "duration_from_source": true,
+      "terminals": {
+        "from": {
+          "reached": true,
+          "how": "exact",
+          "stop": "Fairchild Street Terminal"
+        },
+        "to": {
+          "reached": true,
+          "how": "exact",
+          "stop": "Bayfield"
+        }
+      }
     },
     "transit246:bayfield-to-fairchild-street-bus-terminal": {
       "route_number": "10",
@@ -16920,7 +17353,19 @@
       ],
       "distance_km": 17.3,
       "duration_minutes": 51.9,
-      "duration_from_source": false
+      "duration_from_source": false,
+      "terminals": {
+        "from": {
+          "reached": true,
+          "how": "exact",
+          "stop": "Gemswick (1)"
+        },
+        "to": {
+          "reached": true,
+          "how": "exact",
+          "stop": "Fairchild Street Terminal"
+        }
+      }
     },
     "transportboard:87": {
       "route_number": "10E",
@@ -16984,7 +17429,19 @@
       ],
       "distance_km": 25.1,
       "duration_minutes": 75.3,
-      "duration_from_source": false
+      "duration_from_source": false,
+      "terminals": {
+        "from": {
+          "reached": true,
+          "how": "exact",
+          "stop": "Fairchild Street Terminal"
+        },
+        "to": {
+          "reached": true,
+          "how": "exact",
+          "stop": "Wellhouse"
+        }
+      }
     },
     "transportboard:88": {
       "route_number": "10E",
@@ -17038,7 +17495,19 @@
       ],
       "distance_km": 20.38,
       "duration_minutes": 49,
-      "duration_from_source": true
+      "duration_from_source": true,
+      "terminals": {
+        "from": {
+          "reached": true,
+          "how": "exact",
+          "stop": "Wellhouse"
+        },
+        "to": {
+          "reached": true,
+          "how": "exact",
+          "stop": "Fairchild Street Terminal"
+        }
+      }
     },
     "transportboard:192": {
       "route_number": "10S",
@@ -17092,7 +17561,19 @@
       ],
       "distance_km": 15.3,
       "duration_minutes": 45.9,
-      "duration_from_source": false
+      "duration_from_source": false,
+      "terminals": {
+        "from": {
+          "reached": true,
+          "how": "exact",
+          "stop": "Fairchild Street Terminal"
+        },
+        "to": {
+          "reached": true,
+          "how": "exact",
+          "stop": "Six Roads (27)"
+        }
+      }
     },
     "transportboard:193": {
       "route_number": "10S",
@@ -17144,7 +17625,19 @@
       ],
       "distance_km": 15.22,
       "duration_minutes": 45.6,
-      "duration_from_source": false
+      "duration_from_source": false,
+      "terminals": {
+        "from": {
+          "reached": true,
+          "how": "exact",
+          "stop": "Six Roads (27)"
+        },
+        "to": {
+          "reached": true,
+          "how": "exact",
+          "stop": "Fairchild Street Terminal"
+        }
+      }
     },
     "transportboard:34": {
       "route_number": "11",
@@ -17222,7 +17715,19 @@
       ],
       "distance_km": 37.18,
       "duration_minutes": 111,
-      "duration_from_source": true
+      "duration_from_source": true,
+      "terminals": {
+        "from": {
+          "reached": true,
+          "how": "exact",
+          "stop": "Fairchild Street Terminal"
+        },
+        "to": {
+          "reached": true,
+          "how": "on_path",
+          "stop": "Marley Vale"
+        }
+      }
     },
     "transportboard:159": {
       "route_number": "11",
@@ -17300,7 +17805,19 @@
       ],
       "distance_km": 30.97,
       "duration_minutes": 87,
-      "duration_from_source": true
+      "duration_from_source": true,
+      "terminals": {
+        "from": {
+          "reached": true,
+          "how": "exact",
+          "stop": "Marley Vale"
+        },
+        "to": {
+          "reached": true,
+          "how": "exact",
+          "stop": "Fairchild Street Terminal"
+        }
+      }
     },
     "transportboard:147": {
       "route_number": "11A",
@@ -17312,7 +17829,17 @@
       ],
       "distance_km": 0.0,
       "duration_minutes": 0.0,
-      "duration_from_source": false
+      "duration_from_source": false,
+      "terminals": {
+        "from": {
+          "reached": false,
+          "reason": "no path"
+        },
+        "to": {
+          "reached": false,
+          "reason": "no path"
+        }
+      }
     },
     "transportboard:35": {
       "route_number": "11A",
@@ -17364,7 +17891,19 @@
       ],
       "distance_km": 12.55,
       "duration_minutes": 72,
-      "duration_from_source": true
+      "duration_from_source": true,
+      "terminals": {
+        "from": {
+          "reached": true,
+          "how": "exact",
+          "stop": "Fairchild Street Terminal"
+        },
+        "to": {
+          "reached": true,
+          "how": "on_path",
+          "stop": "Edey Village"
+        }
+      }
     },
     "transit246:fairchild-street-terminal-to-tasi-edey-village": {
       "route_number": "11T",
@@ -17416,7 +17955,19 @@
       ],
       "distance_km": 12.55,
       "duration_minutes": 49,
-      "duration_from_source": true
+      "duration_from_source": true,
+      "terminals": {
+        "from": {
+          "reached": true,
+          "how": "exact",
+          "stop": "Fairchild Street Terminal"
+        },
+        "to": {
+          "reached": true,
+          "how": "exact",
+          "stop": "Lower Greys"
+        }
+      }
     },
     "transportboard:36": {
       "route_number": "12A",
@@ -17486,7 +18037,18 @@
       ],
       "distance_km": 26.83,
       "duration_minutes": 74,
-      "duration_from_source": true
+      "duration_from_source": true,
+      "terminals": {
+        "from": {
+          "reached": true,
+          "how": "exact",
+          "stop": "Fairchild Street Terminal"
+        },
+        "to": {
+          "reached": false,
+          "reason": "no such stop"
+        }
+      }
     },
     "transportboard:167": {
       "route_number": "12A",
@@ -17558,7 +18120,18 @@
       ],
       "distance_km": 28.34,
       "duration_minutes": 75,
-      "duration_from_source": true
+      "duration_from_source": true,
+      "terminals": {
+        "from": {
+          "reached": false,
+          "reason": "no such stop"
+        },
+        "to": {
+          "reached": true,
+          "how": "on_path",
+          "stop": "Fairchild Street Terminal"
+        }
+      }
     },
     "transportboard:83": {
       "route_number": "12D",
@@ -17616,7 +18189,19 @@
       ],
       "distance_km": 21.98,
       "duration_minutes": 65.9,
-      "duration_from_source": false
+      "duration_from_source": false,
+      "terminals": {
+        "from": {
+          "reached": true,
+          "how": "exact",
+          "stop": "Fairchild Street Terminal"
+        },
+        "to": {
+          "reached": true,
+          "how": "on_path",
+          "stop": "Kirtons"
+        }
+      }
     },
     "transportboard:84": {
       "route_number": "12D",
@@ -17670,7 +18255,19 @@
       ],
       "distance_km": 23.6,
       "duration_minutes": 70.8,
-      "duration_from_source": false
+      "duration_from_source": false,
+      "terminals": {
+        "from": {
+          "reached": true,
+          "how": "on_path",
+          "stop": "Kirtons"
+        },
+        "to": {
+          "reached": true,
+          "how": "exact",
+          "stop": "Fairchild Street Terminal"
+        }
+      }
     },
     "transportboard:37": {
       "route_number": "12F",
@@ -17724,13 +18321,26 @@
       ],
       "distance_km": 16.02,
       "duration_minutes": 61,
-      "duration_from_source": true
+      "duration_from_source": true,
+      "terminals": {
+        "from": {
+          "reached": true,
+          "how": "exact",
+          "stop": "Fairchild Street Terminal"
+        },
+        "to": {
+          "reached": true,
+          "how": "on_path",
+          "stop": "Fairy Valley"
+        }
+      }
     },
     "transportboard:148": {
       "route_number": "12F",
       "from": "Fairy Valley",
       "to": "Fairchild Street Terminal",
       "stops": [
+        516,
         475,
         117,
         503,
@@ -17753,28 +18363,42 @@
       ],
       "offsets": [
         0.0,
-        1.5,
-        1.9,
+        6.5,
         7.8,
-        10.3,
-        16.2,
-        19.1,
-        21.4,
-        23.5,
-        26.2,
-        28.8,
-        29.7,
-        31.9,
-        34.2,
-        36.0,
+        8.2,
+        13.1,
+        15.3,
+        20.2,
+        22.7,
+        24.7,
+        26.4,
+        28.7,
+        30.9,
+        31.7,
+        33.6,
+        35.6,
         37.1,
-        40.1,
-        41.6,
+        38.0,
+        40.5,
+        41.8,
         43.0
       ],
-      "distance_km": 12.45,
+      "distance_km": 14.68,
       "duration_minutes": 43,
-      "duration_from_source": true
+      "duration_from_source": true,
+      "terminals": {
+        "from": {
+          "reached": true,
+          "how": "appended",
+          "stop": "Fairy Valley",
+          "stop_id": 516
+        },
+        "to": {
+          "reached": true,
+          "how": "exact",
+          "stop": "Fairchild Street Terminal"
+        }
+      }
     },
     "transit246:fairy-valley-towards-fairchild-street-terminal": {
       "route_number": "12F",
@@ -17826,7 +18450,19 @@
       ],
       "distance_km": 15.71,
       "duration_minutes": 47.1,
-      "duration_from_source": false
+      "duration_from_source": false,
+      "terminals": {
+        "from": {
+          "reached": true,
+          "how": "exact",
+          "stop": "Royal Police Training Centre"
+        },
+        "to": {
+          "reached": true,
+          "how": "exact",
+          "stop": "Fairchild Street Terminal"
+        }
+      }
     },
     "transportboard:190": {
       "route_number": "13",
@@ -17850,7 +18486,19 @@
       ],
       "distance_km": 3.69,
       "duration_minutes": 11.1,
-      "duration_from_source": false
+      "duration_from_source": false,
+      "terminals": {
+        "from": {
+          "reached": true,
+          "how": "exact",
+          "stop": "Oistins Terminal"
+        },
+        "to": {
+          "reached": true,
+          "how": "on_path",
+          "stop": "Silver Sands"
+        }
+      }
     },
     "transportboard:94": {
       "route_number": "13",
@@ -17910,7 +18558,19 @@
       ],
       "distance_km": 13.93,
       "duration_minutes": 41.8,
-      "duration_from_source": false
+      "duration_from_source": false,
+      "terminals": {
+        "from": {
+          "reached": true,
+          "how": "on_path",
+          "stop": "Silver Sands"
+        },
+        "to": {
+          "reached": true,
+          "how": "exact",
+          "stop": "Fairchild Street Terminal"
+        }
+      }
     },
     "transportboard:191": {
       "route_number": "13",
@@ -17934,7 +18594,19 @@
       ],
       "distance_km": 3.69,
       "duration_minutes": 11.1,
-      "duration_from_source": false
+      "duration_from_source": false,
+      "terminals": {
+        "from": {
+          "reached": true,
+          "how": "on_path",
+          "stop": "Silver Sands"
+        },
+        "to": {
+          "reached": true,
+          "how": "exact",
+          "stop": "Oistins Terminal"
+        }
+      }
     },
     "transportboard:91": {
       "route_number": "13B",
@@ -17996,7 +18668,19 @@
       ],
       "distance_km": 16.04,
       "duration_minutes": 48.1,
-      "duration_from_source": false
+      "duration_from_source": false,
+      "terminals": {
+        "from": {
+          "reached": true,
+          "how": "on_path",
+          "stop": "St Christopher Church"
+        },
+        "to": {
+          "reached": true,
+          "how": "exact",
+          "stop": "Fairchild Street Terminal"
+        }
+      }
     },
     "transportboard:41": {
       "route_number": "16A",
@@ -18078,7 +18762,19 @@
       ],
       "distance_km": 24.74,
       "duration_minutes": 78,
-      "duration_from_source": true
+      "duration_from_source": true,
+      "terminals": {
+        "from": {
+          "reached": true,
+          "how": "exact",
+          "stop": "Fairchild Street Terminal"
+        },
+        "to": {
+          "reached": true,
+          "how": "on_path",
+          "stop": "St Patricks (1)"
+        }
+      }
     },
     "transportboard:174": {
       "route_number": "16A",
@@ -18150,7 +18846,19 @@
       ],
       "distance_km": 23.01,
       "duration_minutes": 57,
-      "duration_from_source": true
+      "duration_from_source": true,
+      "terminals": {
+        "from": {
+          "reached": true,
+          "how": "on_path",
+          "stop": "St Patricks"
+        },
+        "to": {
+          "reached": true,
+          "how": "exact",
+          "stop": "Fairchild Street Terminal"
+        }
+      }
     },
     "transportboard:64": {
       "route_number": "16D",
@@ -18218,13 +18926,26 @@
       ],
       "distance_km": 16.73,
       "duration_minutes": 50.2,
-      "duration_from_source": false
+      "duration_from_source": false,
+      "terminals": {
+        "from": {
+          "reached": true,
+          "how": "exact",
+          "stop": "Fairchild Street Terminal"
+        },
+        "to": {
+          "reached": true,
+          "how": "on_path",
+          "stop": "Lowlands"
+        }
+      }
     },
     "transportboard:158": {
       "route_number": "16D",
       "from": "Lowlands",
       "to": "Fairchild Street Terminal",
       "stops": [
+        546,
         544,
         290,
         288,
@@ -18253,34 +18974,48 @@
       ],
       "offsets": [
         0.0,
-        4.6,
-        9.2,
-        12.2,
-        13.5,
-        16.0,
-        17.0,
-        17.9,
-        20.5,
-        23.0,
-        24.2,
-        27.2,
-        29.9,
-        31.2,
-        32.4,
-        35.0,
-        36.8,
-        38.0,
-        39.0,
-        40.0,
-        41.2,
+        5.3,
+        9.9,
+        14.6,
+        17.5,
+        18.8,
+        21.3,
+        22.3,
+        23.3,
+        25.8,
+        28.3,
+        29.6,
+        32.5,
+        35.2,
+        36.6,
+        37.8,
+        40.4,
         42.1,
-        43.0,
-        43.5,
-        44.9
+        43.4,
+        44.3,
+        45.4,
+        46.5,
+        47.4,
+        48.4,
+        48.8,
+        50.2
       ],
-      "distance_km": 14.95,
-      "duration_minutes": 44.9,
-      "duration_from_source": false
+      "distance_km": 16.73,
+      "duration_minutes": 50.2,
+      "duration_from_source": false,
+      "terminals": {
+        "from": {
+          "reached": true,
+          "how": "appended",
+          "stop": "Lowlands",
+          "stop_id": 546
+        },
+        "to": {
+          "reached": true,
+          "how": "exact",
+          "stop": "Fairchild Street Terminal"
+        }
+      }
     },
     "transportboard:42": {
       "route_number": "19",
@@ -18336,7 +19071,19 @@
       ],
       "distance_km": 17.7,
       "duration_minutes": 58,
-      "duration_from_source": true
+      "duration_from_source": true,
+      "terminals": {
+        "from": {
+          "reached": true,
+          "how": "exact",
+          "stop": "Fairchild Street Terminal"
+        },
+        "to": {
+          "reached": true,
+          "how": "on_path",
+          "stop": "Yorkshire"
+        }
+      }
     },
     "transportboard:181": {
       "route_number": "19",
@@ -18390,7 +19137,19 @@
       ],
       "distance_km": 17.3,
       "duration_minutes": 42,
-      "duration_from_source": true
+      "duration_from_source": true,
+      "terminals": {
+        "from": {
+          "reached": true,
+          "how": "on_path",
+          "stop": "Yorkshire"
+        },
+        "to": {
+          "reached": true,
+          "how": "exact",
+          "stop": "Fairchild Street Terminal"
+        }
+      }
     },
     "transportboard:550": {
       "route_number": "19C",
@@ -18402,7 +19161,17 @@
       ],
       "distance_km": 0.0,
       "duration_minutes": 0.0,
-      "duration_from_source": false
+      "duration_from_source": false,
+      "terminals": {
+        "from": {
+          "reached": false,
+          "reason": "no path"
+        },
+        "to": {
+          "reached": false,
+          "reason": "no path"
+        }
+      }
     },
     "transportboard:551": {
       "route_number": "19C",
@@ -18414,7 +19183,17 @@
       ],
       "distance_km": 0.0,
       "duration_minutes": 0.0,
-      "duration_from_source": false
+      "duration_from_source": false,
+      "terminals": {
+        "from": {
+          "reached": false,
+          "reason": "no path"
+        },
+        "to": {
+          "reached": false,
+          "reason": "no path"
+        }
+      }
     },
     "transportboard:142": {
       "route_number": "19D",
@@ -18452,7 +19231,19 @@
       ],
       "distance_km": 7.14,
       "duration_minutes": 29,
-      "duration_from_source": true
+      "duration_from_source": true,
+      "terminals": {
+        "from": {
+          "reached": true,
+          "how": "exact",
+          "stop": "Dash Valley"
+        },
+        "to": {
+          "reached": true,
+          "how": "exact",
+          "stop": "Fairchild Street Terminal"
+        }
+      }
     },
     "transportboard:43": {
       "route_number": "19D",
@@ -18490,7 +19281,19 @@
       ],
       "distance_km": 5.32,
       "duration_minutes": 24,
-      "duration_from_source": true
+      "duration_from_source": true,
+      "terminals": {
+        "from": {
+          "reached": true,
+          "how": "exact",
+          "stop": "Fairchild Street Terminal"
+        },
+        "to": {
+          "reached": true,
+          "how": "exact",
+          "stop": "Dash Valley"
+        }
+      }
     },
     "transportboard:44": {
       "route_number": "19E",
@@ -18538,7 +19341,19 @@
       ],
       "distance_km": 17.76,
       "duration_minutes": 71,
-      "duration_from_source": true
+      "duration_from_source": true,
+      "terminals": {
+        "from": {
+          "reached": true,
+          "how": "exact",
+          "stop": "Fairchild Street Terminal"
+        },
+        "to": {
+          "reached": true,
+          "how": "on_path",
+          "stop": "Kendal"
+        }
+      }
     },
     "transportboard:157": {
       "route_number": "19E",
@@ -18550,7 +19365,17 @@
       ],
       "distance_km": 0.0,
       "duration_minutes": 0.0,
-      "duration_from_source": false
+      "duration_from_source": false,
+      "terminals": {
+        "from": {
+          "reached": false,
+          "reason": "no path"
+        },
+        "to": {
+          "reached": false,
+          "reason": "no path"
+        }
+      }
     },
     "transportboard:130": {
       "route_number": "1A",
@@ -18584,7 +19409,18 @@
       ],
       "distance_km": 9.17,
       "duration_minutes": 27,
-      "duration_from_source": true
+      "duration_from_source": true,
+      "terminals": {
+        "from": {
+          "reached": false,
+          "reason": "no such stop"
+        },
+        "to": {
+          "reached": true,
+          "how": "exact",
+          "stop": "Speightstown Terminal"
+        }
+      }
     },
     "transportboard:128": {
       "route_number": "1A",
@@ -18654,7 +19490,18 @@
       ],
       "distance_km": 27.65,
       "duration_minutes": 71,
-      "duration_from_source": true
+      "duration_from_source": true,
+      "terminals": {
+        "from": {
+          "reached": false,
+          "reason": "no such stop"
+        },
+        "to": {
+          "reached": true,
+          "how": "exact",
+          "stop": "Princess Alice Bus Terminal"
+        }
+      }
     },
     "transit246:princess-alice-bus-terminal-towards-indian-ground-boscobelle": {
       "route_number": "1A",
@@ -18726,7 +19573,19 @@
       ],
       "distance_km": 27.6,
       "duration_minutes": 119,
-      "duration_from_source": true
+      "duration_from_source": true,
+      "terminals": {
+        "from": {
+          "reached": true,
+          "how": "exact",
+          "stop": "Princess Alice Bus Terminal"
+        },
+        "to": {
+          "reached": true,
+          "how": "exact",
+          "stop": "Date Tree Hill"
+        }
+      }
     },
     "transit246:princess-alice-bus-terminal-towards-pie-corner-boscobelle": {
       "route_number": "1A",
@@ -18798,7 +19657,19 @@
       ],
       "distance_km": 29.74,
       "duration_minutes": 103,
-      "duration_from_source": true
+      "duration_from_source": true,
+      "terminals": {
+        "from": {
+          "reached": true,
+          "how": "exact",
+          "stop": "Princess Alice Bus Terminal"
+        },
+        "to": {
+          "reached": true,
+          "how": "exact",
+          "stop": "Date Tree Hill"
+        }
+      }
     },
     "transportboard:3": {
       "route_number": "1A",
@@ -18870,7 +19741,18 @@
       ],
       "distance_km": 27.6,
       "duration_minutes": 120,
-      "duration_from_source": true
+      "duration_from_source": true,
+      "terminals": {
+        "from": {
+          "reached": true,
+          "how": "exact",
+          "stop": "Princess Alice Bus Terminal"
+        },
+        "to": {
+          "reached": false,
+          "reason": "no such stop"
+        }
+      }
     },
     "transportboard:129": {
       "route_number": "1A",
@@ -18882,7 +19764,17 @@
       ],
       "distance_km": 0.0,
       "duration_minutes": 0.0,
-      "duration_from_source": false
+      "duration_from_source": false,
+      "terminals": {
+        "from": {
+          "reached": false,
+          "reason": "no path"
+        },
+        "to": {
+          "reached": false,
+          "reason": "no path"
+        }
+      }
     },
     "transportboard:152": {
       "route_number": "1A1",
@@ -18912,7 +19804,19 @@
       ],
       "distance_km": 9.76,
       "duration_minutes": 19,
-      "duration_from_source": true
+      "duration_from_source": true,
+      "terminals": {
+        "from": {
+          "reached": true,
+          "how": "on_path",
+          "stop": "Indian Ground SDA Church"
+        },
+        "to": {
+          "reached": true,
+          "how": "exact",
+          "stop": "Speightstown Terminal"
+        }
+      }
     },
     "transportboard:123": {
       "route_number": "1A1",
@@ -18970,7 +19874,19 @@
       ],
       "distance_km": 28.32,
       "duration_minutes": 107,
-      "duration_from_source": true
+      "duration_from_source": true,
+      "terminals": {
+        "from": {
+          "reached": true,
+          "how": "on_path",
+          "stop": "Indian Ground SDA Church"
+        },
+        "to": {
+          "reached": true,
+          "how": "exact",
+          "stop": "Princess Alice Bus Terminal"
+        }
+      }
     },
     "transportboard:2": {
       "route_number": "1A1",
@@ -19032,7 +19948,19 @@
       ],
       "distance_km": 26.29,
       "duration_minutes": 83,
-      "duration_from_source": true
+      "duration_from_source": true,
+      "terminals": {
+        "from": {
+          "reached": true,
+          "how": "exact",
+          "stop": "Princess Alice Bus Terminal"
+        },
+        "to": {
+          "reached": true,
+          "how": "on_path",
+          "stop": "Indian Ground SDA Church"
+        }
+      }
     },
     "transportboard:151": {
       "route_number": "1A1",
@@ -19058,7 +19986,19 @@
       ],
       "distance_km": 7.94,
       "duration_minutes": 23.8,
-      "duration_from_source": false
+      "duration_from_source": false,
+      "terminals": {
+        "from": {
+          "reached": true,
+          "how": "exact",
+          "stop": "Speightstown Terminal"
+        },
+        "to": {
+          "reached": true,
+          "how": "on_path",
+          "stop": "Indian Ground SDA Church"
+        }
+      }
     },
     "transportboard:163": {
       "route_number": "1B",
@@ -19094,7 +20034,19 @@
       ],
       "distance_km": 12.62,
       "duration_minutes": 22,
-      "duration_from_source": true
+      "duration_from_source": true,
+      "terminals": {
+        "from": {
+          "reached": true,
+          "how": "on_path",
+          "stop": "Pie Corner"
+        },
+        "to": {
+          "reached": true,
+          "how": "exact",
+          "stop": "Speightstown Terminal"
+        }
+      }
     },
     "transportboard:484": {
       "route_number": "1B",
@@ -19170,7 +20122,19 @@
       ],
       "distance_km": 31.36,
       "duration_minutes": 89,
-      "duration_from_source": true
+      "duration_from_source": true,
+      "terminals": {
+        "from": {
+          "reached": true,
+          "how": "on_path",
+          "stop": "Pie Corner"
+        },
+        "to": {
+          "reached": true,
+          "how": "exact",
+          "stop": "Princess Alice Bus Terminal"
+        }
+      }
     },
     "transportboard:483": {
       "route_number": "1B",
@@ -19242,7 +20206,19 @@
       ],
       "distance_km": 30.84,
       "duration_minutes": 136,
-      "duration_from_source": true
+      "duration_from_source": true,
+      "terminals": {
+        "from": {
+          "reached": true,
+          "how": "exact",
+          "stop": "Princess Alice Bus Terminal"
+        },
+        "to": {
+          "reached": true,
+          "how": "on_path",
+          "stop": "Pie Corner"
+        }
+      }
     },
     "transportboard:161": {
       "route_number": "1B",
@@ -19280,7 +20256,19 @@
       ],
       "distance_km": 12.49,
       "duration_minutes": 37.5,
-      "duration_from_source": false
+      "duration_from_source": false,
+      "terminals": {
+        "from": {
+          "reached": true,
+          "how": "exact",
+          "stop": "Speightstown Terminal"
+        },
+        "to": {
+          "reached": true,
+          "how": "on_path",
+          "stop": "Pie Corner"
+        }
+      }
     },
     "transportboard:182": {
       "route_number": "1C",
@@ -19360,7 +20348,19 @@
       ],
       "distance_km": 34.68,
       "duration_minutes": 79,
-      "duration_from_source": true
+      "duration_from_source": true,
+      "terminals": {
+        "from": {
+          "reached": true,
+          "how": "on_path",
+          "stop": "Connell Town"
+        },
+        "to": {
+          "reached": true,
+          "how": "on_path",
+          "stop": "Princess Alice Bus Terminal"
+        }
+      }
     },
     "transit246:princess-alice-terminal-towards-connel-town-josey-hill": {
       "route_number": "1C",
@@ -19446,7 +20446,19 @@
       ],
       "distance_km": 29.98,
       "duration_minutes": 102,
-      "duration_from_source": true
+      "duration_from_source": true,
+      "terminals": {
+        "from": {
+          "reached": true,
+          "how": "exact",
+          "stop": "Princess Alice Bus Terminal"
+        },
+        "to": {
+          "reached": true,
+          "how": "exact",
+          "stop": "Rock Hall (1)"
+        }
+      }
     },
     "transportboard:6": {
       "route_number": "1C",
@@ -19526,7 +20538,19 @@
       ],
       "distance_km": 34.29,
       "duration_minutes": 114,
-      "duration_from_source": true
+      "duration_from_source": true,
+      "terminals": {
+        "from": {
+          "reached": true,
+          "how": "exact",
+          "stop": "Princess Alice Bus Terminal"
+        },
+        "to": {
+          "reached": true,
+          "how": "on_path",
+          "stop": "Connell Town"
+        }
+      }
     },
     "transportboard:156": {
       "route_number": "1C1",
@@ -19564,7 +20588,19 @@
       ],
       "distance_km": 11.12,
       "duration_minutes": 33.4,
-      "duration_from_source": false
+      "duration_from_source": false,
+      "terminals": {
+        "from": {
+          "reached": true,
+          "how": "on_path",
+          "stop": "Josey Hill"
+        },
+        "to": {
+          "reached": true,
+          "how": "exact",
+          "stop": "Speightstown Terminal"
+        }
+      }
     },
     "transportboard:486": {
       "route_number": "1C1",
@@ -19642,7 +20678,19 @@
       ],
       "distance_km": 30.07,
       "duration_minutes": 88,
-      "duration_from_source": true
+      "duration_from_source": true,
+      "terminals": {
+        "from": {
+          "reached": true,
+          "how": "on_path",
+          "stop": "Josey Hill"
+        },
+        "to": {
+          "reached": true,
+          "how": "exact",
+          "stop": "Princess Alice Bus Terminal"
+        }
+      }
     },
     "transportboard:485": {
       "route_number": "1C1",
@@ -19728,7 +20776,19 @@
       ],
       "distance_km": 29.98,
       "duration_minutes": 86,
-      "duration_from_source": true
+      "duration_from_source": true,
+      "terminals": {
+        "from": {
+          "reached": true,
+          "how": "exact",
+          "stop": "Princess Alice Bus Terminal"
+        },
+        "to": {
+          "reached": true,
+          "how": "on_path",
+          "stop": "Josey Hill"
+        }
+      }
     },
     "transportboard:480": {
       "route_number": "1CB",
@@ -19804,7 +20864,19 @@
       ],
       "distance_km": 29.82,
       "duration_minutes": 94,
-      "duration_from_source": true
+      "duration_from_source": true,
+      "terminals": {
+        "from": {
+          "reached": true,
+          "how": "on_path",
+          "stop": "Josey Hill"
+        },
+        "to": {
+          "reached": true,
+          "how": "exact",
+          "stop": "Princess Alice Bus Terminal"
+        }
+      }
     },
     "transit246:princess-alice-terminal-to-pie-corner-josey-hill": {
       "route_number": "1CB",
@@ -19878,7 +20950,19 @@
       ],
       "distance_km": 29.56,
       "duration_minutes": 88.7,
-      "duration_from_source": false
+      "duration_from_source": false,
+      "terminals": {
+        "from": {
+          "reached": true,
+          "how": "exact",
+          "stop": "Princess Alice Bus Terminal"
+        },
+        "to": {
+          "reached": true,
+          "how": "exact",
+          "stop": "Rock Hall (1)"
+        }
+      }
     },
     "transportboard:479": {
       "route_number": "1CB",
@@ -19954,7 +21038,19 @@
       ],
       "distance_km": 31.78,
       "duration_minutes": 129,
-      "duration_from_source": true
+      "duration_from_source": true,
+      "terminals": {
+        "from": {
+          "reached": true,
+          "how": "exact",
+          "stop": "Princess Alice Bus Terminal"
+        },
+        "to": {
+          "reached": true,
+          "how": "on_path",
+          "stop": "Josey Hill"
+        }
+      }
     },
     "transportboard:144": {
       "route_number": "1D",
@@ -20014,7 +21110,19 @@
       ],
       "distance_km": 18.29,
       "duration_minutes": 72,
-      "duration_from_source": true
+      "duration_from_source": true,
+      "terminals": {
+        "from": {
+          "reached": true,
+          "how": "exact",
+          "stop": "Airy Cot"
+        },
+        "to": {
+          "reached": true,
+          "how": "exact",
+          "stop": "Princess Alice Bus Terminal"
+        }
+      }
     },
     "transportboard:9": {
       "route_number": "1D",
@@ -20074,7 +21182,19 @@
       ],
       "distance_km": 18.65,
       "duration_minutes": 84,
-      "duration_from_source": true
+      "duration_from_source": true,
+      "terminals": {
+        "from": {
+          "reached": true,
+          "how": "exact",
+          "stop": "Princess Alice Bus Terminal"
+        },
+        "to": {
+          "reached": true,
+          "how": "exact",
+          "stop": "Airy Cot"
+        }
+      }
     },
     "transportboard:126": {
       "route_number": "1E",
@@ -20130,7 +21250,19 @@
       ],
       "distance_km": 20.52,
       "duration_minutes": 55,
-      "duration_from_source": true
+      "duration_from_source": true,
+      "terminals": {
+        "from": {
+          "reached": true,
+          "how": "exact",
+          "stop": "Bathsheba"
+        },
+        "to": {
+          "reached": true,
+          "how": "exact",
+          "stop": "Speightstown Terminal"
+        }
+      }
     },
     "transportboard:102": {
       "route_number": "1E",
@@ -20186,7 +21318,19 @@
       ],
       "distance_km": 19.63,
       "duration_minutes": 50,
-      "duration_from_source": true
+      "duration_from_source": true,
+      "terminals": {
+        "from": {
+          "reached": true,
+          "how": "exact",
+          "stop": "Speightstown Terminal"
+        },
+        "to": {
+          "reached": true,
+          "how": "exact",
+          "stop": "Bathsheba"
+        }
+      }
     },
     "transportboard:11": {
       "route_number": "1F",
@@ -20198,7 +21342,17 @@
       ],
       "distance_km": 0.0,
       "duration_minutes": 0.0,
-      "duration_from_source": false
+      "duration_from_source": false,
+      "terminals": {
+        "from": {
+          "reached": false,
+          "reason": "no path"
+        },
+        "to": {
+          "reached": false,
+          "reason": "no path"
+        }
+      }
     },
     "transportboard:189": {
       "route_number": "1F",
@@ -20236,7 +21390,19 @@
       ],
       "distance_km": 13.66,
       "duration_minutes": 41.0,
-      "duration_from_source": false
+      "duration_from_source": false,
+      "terminals": {
+        "from": {
+          "reached": true,
+          "how": "exact",
+          "stop": "Speightstown Terminal"
+        },
+        "to": {
+          "reached": true,
+          "how": "on_path",
+          "stop": "St Lucy Church"
+        }
+      }
     },
     "transportboard:188": {
       "route_number": "1F",
@@ -20272,7 +21438,19 @@
       ],
       "distance_km": 12.6,
       "duration_minutes": 37.8,
-      "duration_from_source": false
+      "duration_from_source": false,
+      "terminals": {
+        "from": {
+          "reached": true,
+          "how": "on_path",
+          "stop": "St Lucy Church"
+        },
+        "to": {
+          "reached": true,
+          "how": "exact",
+          "stop": "Speightstown Terminal"
+        }
+      }
     },
     "transportboard:187": {
       "route_number": "1F",
@@ -20344,7 +21522,19 @@
       ],
       "distance_km": 31.0,
       "duration_minutes": 107,
-      "duration_from_source": true
+      "duration_from_source": true,
+      "terminals": {
+        "from": {
+          "reached": true,
+          "how": "on_path",
+          "stop": "St Lucy Church"
+        },
+        "to": {
+          "reached": true,
+          "how": "on_path",
+          "stop": "Princess Alice Bus Terminal"
+        }
+      }
     },
     "transportboard:12": {
       "route_number": "1G",
@@ -20414,7 +21604,19 @@
       ],
       "distance_km": 26.26,
       "duration_minutes": 76,
-      "duration_from_source": true
+      "duration_from_source": true,
+      "terminals": {
+        "from": {
+          "reached": true,
+          "how": "exact",
+          "stop": "Princess Alice Bus Terminal"
+        },
+        "to": {
+          "reached": true,
+          "how": "exact",
+          "stop": "St Albans"
+        }
+      }
     },
     "transportboard:172": {
       "route_number": "1G",
@@ -20482,7 +21684,19 @@
       ],
       "distance_km": 25.96,
       "duration_minutes": 70,
-      "duration_from_source": true
+      "duration_from_source": true,
+      "terminals": {
+        "from": {
+          "reached": true,
+          "how": "exact",
+          "stop": "St Albans"
+        },
+        "to": {
+          "reached": true,
+          "how": "exact",
+          "stop": "Princess Alice Bus Terminal"
+        }
+      }
     },
     "transportboard:490": {
       "route_number": "1P",
@@ -20546,7 +21760,18 @@
       ],
       "distance_km": 24.6,
       "duration_minutes": 63,
-      "duration_from_source": true
+      "duration_from_source": true,
+      "terminals": {
+        "from": {
+          "reached": false,
+          "reason": "no such stop"
+        },
+        "to": {
+          "reached": true,
+          "how": "exact",
+          "stop": "Princess Alice Bus Terminal"
+        }
+      }
     },
     "transportboard:489": {
       "route_number": "1P",
@@ -20614,7 +21839,18 @@
       ],
       "distance_km": 25.16,
       "duration_minutes": 56,
-      "duration_from_source": true
+      "duration_from_source": true,
+      "terminals": {
+        "from": {
+          "reached": true,
+          "how": "exact",
+          "stop": "Princess Alice Bus Terminal"
+        },
+        "to": {
+          "reached": false,
+          "reason": "no such stop"
+        }
+      }
     },
     "transportboard:524": {
       "route_number": "1SA",
@@ -20666,7 +21902,19 @@
       ],
       "distance_km": 19.73,
       "duration_minutes": 59.2,
-      "duration_from_source": false
+      "duration_from_source": false,
+      "terminals": {
+        "from": {
+          "reached": true,
+          "how": "exact",
+          "stop": "Fairchild Street Terminal"
+        },
+        "to": {
+          "reached": true,
+          "how": "exact",
+          "stop": "Speightstown Terminal"
+        }
+      }
     },
     "transportboard:525": {
       "route_number": "1SA",
@@ -20722,7 +21970,19 @@
       ],
       "distance_km": 18.55,
       "duration_minutes": 55.7,
-      "duration_from_source": false
+      "duration_from_source": false,
+      "terminals": {
+        "from": {
+          "reached": true,
+          "how": "exact",
+          "stop": "Speightstown Terminal"
+        },
+        "to": {
+          "reached": true,
+          "how": "exact",
+          "stop": "Fairchild Street Terminal"
+        }
+      }
     },
     "transportboard:13": {
       "route_number": "2",
@@ -20786,7 +22046,19 @@
       ],
       "distance_km": 21.1,
       "duration_minutes": 59,
-      "duration_from_source": true
+      "duration_from_source": true,
+      "terminals": {
+        "from": {
+          "reached": true,
+          "how": "exact",
+          "stop": "Princess Alice Bus Terminal"
+        },
+        "to": {
+          "reached": true,
+          "how": "exact",
+          "stop": "Rock Hall (2)"
+        }
+      }
     },
     "transportboard:165": {
       "route_number": "2",
@@ -20846,7 +22118,19 @@
       ],
       "distance_km": 21.0,
       "duration_minutes": 66,
-      "duration_from_source": true
+      "duration_from_source": true,
+      "terminals": {
+        "from": {
+          "reached": true,
+          "how": "exact",
+          "stop": "Rock Hall (2)"
+        },
+        "to": {
+          "reached": true,
+          "how": "exact",
+          "stop": "Princess Alice Bus Terminal"
+        }
+      }
     },
     "transportboard:109": {
       "route_number": "20",
@@ -20898,7 +22182,18 @@
       ],
       "distance_km": 7.82,
       "duration_minutes": 23.5,
-      "duration_from_source": false
+      "duration_from_source": false,
+      "terminals": {
+        "from": {
+          "reached": true,
+          "how": "exact",
+          "stop": "Fairchild Street Terminal"
+        },
+        "to": {
+          "reached": false,
+          "reason": "no such stop"
+        }
+      }
     },
     "transportboard:150": {
       "route_number": "20",
@@ -20950,7 +22245,18 @@
       ],
       "distance_km": 7.72,
       "duration_minutes": 23.2,
-      "duration_from_source": false
+      "duration_from_source": false,
+      "terminals": {
+        "from": {
+          "reached": false,
+          "reason": "no such stop"
+        },
+        "to": {
+          "reached": true,
+          "how": "on_path",
+          "stop": "Fairchild Street Terminal"
+        }
+      }
     },
     "transportboard:153": {
       "route_number": "22",
@@ -20986,7 +22292,19 @@
       ],
       "distance_km": 7.54,
       "duration_minutes": 22.6,
-      "duration_from_source": false
+      "duration_from_source": false,
+      "terminals": {
+        "from": {
+          "reached": true,
+          "how": "on_path",
+          "stop": "Jackson Road"
+        },
+        "to": {
+          "reached": true,
+          "how": "exact",
+          "stop": "Princess Alice Bus Terminal"
+        }
+      }
     },
     "transportboard:146": {
       "route_number": "22A",
@@ -21034,7 +22352,19 @@
       ],
       "distance_km": 13.9,
       "duration_minutes": 37,
-      "duration_from_source": true
+      "duration_from_source": true,
+      "terminals": {
+        "from": {
+          "reached": true,
+          "how": "on_path",
+          "stop": "Eden Lodge"
+        },
+        "to": {
+          "reached": true,
+          "how": "exact",
+          "stop": "Princess Alice Bus Terminal"
+        }
+      }
     },
     "transportboard:57": {
       "route_number": "22A",
@@ -21082,7 +22412,19 @@
       ],
       "distance_km": 13.98,
       "duration_minutes": 28,
-      "duration_from_source": true
+      "duration_from_source": true,
+      "terminals": {
+        "from": {
+          "reached": true,
+          "how": "on_path",
+          "stop": "Princess Alice Bus Terminal"
+        },
+        "to": {
+          "reached": true,
+          "how": "on_path",
+          "stop": "Eden Lodge"
+        }
+      }
     },
     "transportboard:122": {
       "route_number": "23",
@@ -21124,7 +22466,19 @@
       ],
       "distance_km": 10.16,
       "duration_minutes": 28,
-      "duration_from_source": true
+      "duration_from_source": true,
+      "terminals": {
+        "from": {
+          "reached": true,
+          "how": "exact",
+          "stop": "Holders Hill"
+        },
+        "to": {
+          "reached": true,
+          "how": "exact",
+          "stop": "Princess Alice Bus Terminal"
+        }
+      }
     },
     "transportboard:58": {
       "route_number": "23",
@@ -21170,7 +22524,19 @@
       ],
       "distance_km": 10.07,
       "duration_minutes": 71,
-      "duration_from_source": true
+      "duration_from_source": true,
+      "terminals": {
+        "from": {
+          "reached": true,
+          "how": "exact",
+          "stop": "Princess Alice Bus Terminal"
+        },
+        "to": {
+          "reached": true,
+          "how": "exact",
+          "stop": "Holders Hill"
+        }
+      }
     },
     "transportboard:59": {
       "route_number": "24",
@@ -21220,7 +22586,18 @@
       ],
       "distance_km": 18.05,
       "duration_minutes": 48,
-      "duration_from_source": true
+      "duration_from_source": true,
+      "terminals": {
+        "from": {
+          "reached": false,
+          "reason": "no record of this service calls there"
+        },
+        "to": {
+          "reached": true,
+          "how": "on_path",
+          "stop": "Wanstead"
+        }
+      }
     },
     "transportboard:177": {
       "route_number": "24",
@@ -21270,7 +22647,18 @@
       ],
       "distance_km": 12.47,
       "duration_minutes": 37.4,
-      "duration_from_source": false
+      "duration_from_source": false,
+      "terminals": {
+        "from": {
+          "reached": true,
+          "how": "on_path",
+          "stop": "Wanstead"
+        },
+        "to": {
+          "reached": false,
+          "reason": "no record of this service calls there"
+        }
+      }
     },
     "transportboard:143": {
       "route_number": "25",
@@ -21314,13 +22702,25 @@
       ],
       "distance_km": 6.32,
       "duration_minutes": 19.0,
-      "duration_from_source": false
+      "duration_from_source": false,
+      "terminals": {
+        "from": {
+          "reached": false,
+          "reason": "no such stop"
+        },
+        "to": {
+          "reached": true,
+          "how": "exact",
+          "stop": "Princess Alice Bus Terminal"
+        }
+      }
     },
     "transportboard:61": {
       "route_number": "25",
       "from": "Princess Alice Terminal",
       "to": "Deacon's Road",
       "stops": [
+        115,
         440,
         119,
         510,
@@ -21342,27 +22742,40 @@
       ],
       "offsets": [
         0.0,
-        5.3,
-        9.8,
-        12.9,
-        15.9,
+        4.7,
+        9.5,
+        13.5,
+        16.3,
         19.0,
-        22.3,
-        25.5,
-        29.2,
-        32.2,
-        34.4,
-        36.2,
-        38.4,
-        39.5,
-        42.3,
-        43.9,
-        46.7,
+        21.8,
+        24.8,
+        27.7,
+        31.0,
+        33.8,
+        35.7,
+        37.4,
+        39.4,
+        40.3,
+        42.8,
+        44.3,
+        46.8,
         48.0
       ],
-      "distance_km": 6.54,
+      "distance_km": 7.25,
       "duration_minutes": 48,
-      "duration_from_source": true
+      "duration_from_source": true,
+      "terminals": {
+        "from": {
+          "reached": true,
+          "how": "appended",
+          "stop": "Princess Alice Bus Terminal",
+          "stop_id": 115
+        },
+        "to": {
+          "reached": false,
+          "reason": "no such stop"
+        }
+      }
     },
     "transportboard:482": {
       "route_number": "25A",
@@ -21432,7 +22845,18 @@
       ],
       "distance_km": 13.99,
       "duration_minutes": 87,
-      "duration_from_source": true
+      "duration_from_source": true,
+      "terminals": {
+        "from": {
+          "reached": false,
+          "reason": "no record of this service calls there"
+        },
+        "to": {
+          "reached": true,
+          "how": "on_path",
+          "stop": "Princess Alice Bus Terminal"
+        }
+      }
     },
     "transportboard:140": {
       "route_number": "26",
@@ -21502,7 +22926,19 @@
       ],
       "distance_km": 25.53,
       "duration_minutes": 52,
-      "duration_from_source": true
+      "duration_from_source": true,
+      "terminals": {
+        "from": {
+          "reached": true,
+          "how": "exact",
+          "stop": "College Savannah"
+        },
+        "to": {
+          "reached": true,
+          "how": "exact",
+          "stop": "Oistins Terminal"
+        }
+      }
     },
     "transportboard:55": {
       "route_number": "26",
@@ -21574,7 +23010,19 @@
       ],
       "distance_km": 26.27,
       "duration_minutes": 116,
-      "duration_from_source": true
+      "duration_from_source": true,
+      "terminals": {
+        "from": {
+          "reached": true,
+          "how": "exact",
+          "stop": "Oistins Terminal"
+        },
+        "to": {
+          "reached": true,
+          "how": "exact",
+          "stop": "College Savannah"
+        }
+      }
     },
     "transportboard:68": {
       "route_number": "27",
@@ -21678,7 +23126,19 @@
       ],
       "distance_km": 34.77,
       "duration_minutes": 82,
-      "duration_from_source": true
+      "duration_from_source": true,
+      "terminals": {
+        "from": {
+          "reached": true,
+          "how": "exact",
+          "stop": "Airport"
+        },
+        "to": {
+          "reached": true,
+          "how": "exact",
+          "stop": "Speightstown Terminal"
+        }
+      }
     },
     "transit246:kirtons-to-speightstown-terminal": {
       "route_number": "27",
@@ -21792,7 +23252,19 @@
       ],
       "distance_km": 40.56,
       "duration_minutes": 104,
-      "duration_from_source": true
+      "duration_from_source": true,
+      "terminals": {
+        "from": {
+          "reached": true,
+          "how": "exact",
+          "stop": "Crane"
+        },
+        "to": {
+          "reached": true,
+          "how": "exact",
+          "stop": "Speightstown Terminal"
+        }
+      }
     },
     "transportboard:66": {
       "route_number": "27",
@@ -21892,7 +23364,19 @@
       ],
       "distance_km": 38.63,
       "duration_minutes": 91,
-      "duration_from_source": true
+      "duration_from_source": true,
+      "terminals": {
+        "from": {
+          "reached": true,
+          "how": "exact",
+          "stop": "Kirtons"
+        },
+        "to": {
+          "reached": true,
+          "how": "exact",
+          "stop": "Speightstown Terminal"
+        }
+      }
     },
     "transportboard:532": {
       "route_number": "27",
@@ -21951,66 +23435,81 @@
         71,
         140,
         183,
-        121
+        121,
+        136
       ],
       "offsets": [
         0.0,
-        2.6,
-        5.0,
-        5.9,
-        9.1,
-        11.0,
-        13.4,
-        16.1,
-        18.8,
-        20.3,
-        25.4,
-        27.5,
-        29.3,
-        29.6,
-        33.6,
-        35.4,
-        39.4,
+        2.5,
+        4.8,
+        5.7,
+        8.8,
+        10.6,
+        12.9,
+        15.5,
+        18.1,
+        19.5,
+        24.4,
+        26.4,
+        28.2,
+        28.5,
+        32.4,
+        34.0,
+        37.9,
+        39.8,
         41.4,
-        43.0,
-        44.4,
+        42.7,
+        44.5,
         46.2,
-        48.0,
-        48.6,
-        50.1,
-        51.7,
-        52.8,
+        46.8,
+        48.2,
+        49.8,
+        50.8,
+        52.4,
+        52.7,
+        53.6,
         54.4,
-        54.8,
-        55.7,
-        56.5,
+        56.6,
+        57.0,
+        57.2,
+        58.5,
         58.9,
-        59.3,
-        59.4,
-        60.8,
-        61.3,
-        61.9,
-        62.6,
-        63.1,
-        63.9,
-        65.2,
-        66.9,
-        67.9,
-        69.3,
-        70.0,
-        72.3,
-        76.3,
-        78.3,
-        81.1,
-        83.9,
-        86.0,
-        91.9,
-        92.8,
+        59.6,
+        60.2,
+        60.7,
+        61.5,
+        62.7,
+        64.4,
+        65.3,
+        66.7,
+        67.4,
+        69.5,
+        73.4,
+        75.3,
+        78.0,
+        80.7,
+        82.8,
+        88.4,
+        89.2,
+        94.3,
         98.0
       ],
-      "distance_km": 41.43,
+      "distance_km": 43.06,
       "duration_minutes": 98,
-      "duration_from_source": true
+      "duration_from_source": true,
+      "terminals": {
+        "from": {
+          "reached": true,
+          "how": "exact",
+          "stop": "Long Bay"
+        },
+        "to": {
+          "reached": true,
+          "how": "appended",
+          "stop": "Speightstown Terminal",
+          "stop_id": 136
+        }
+      }
     },
     "transportboard:54": {
       "route_number": "27",
@@ -22096,7 +23595,19 @@
       ],
       "distance_km": 28.47,
       "duration_minutes": 85.4,
-      "duration_from_source": false
+      "duration_from_source": false,
+      "terminals": {
+        "from": {
+          "reached": true,
+          "how": "exact",
+          "stop": "Oistins Terminal"
+        },
+        "to": {
+          "reached": true,
+          "how": "exact",
+          "stop": "Speightstown Terminal"
+        }
+      }
     },
     "transportboard:65": {
       "route_number": "27",
@@ -22206,7 +23717,19 @@
       ],
       "distance_km": 32.68,
       "duration_minutes": 145,
-      "duration_from_source": true
+      "duration_from_source": true,
+      "terminals": {
+        "from": {
+          "reached": true,
+          "how": "on_path",
+          "stop": "Silver Sands"
+        },
+        "to": {
+          "reached": true,
+          "how": "exact",
+          "stop": "Speightstown Terminal"
+        }
+      }
     },
     "transportboard:69": {
       "route_number": "27",
@@ -22304,7 +23827,19 @@
       ],
       "distance_km": 34.9,
       "duration_minutes": 83,
-      "duration_from_source": true
+      "duration_from_source": true,
+      "terminals": {
+        "from": {
+          "reached": true,
+          "how": "exact",
+          "stop": "Speightstown Terminal"
+        },
+        "to": {
+          "reached": true,
+          "how": "exact",
+          "stop": "Airport"
+        }
+      }
     },
     "transportboard:67": {
       "route_number": "27",
@@ -22404,7 +23939,19 @@
       ],
       "distance_km": 38.63,
       "duration_minutes": 137,
-      "duration_from_source": true
+      "duration_from_source": true,
+      "terminals": {
+        "from": {
+          "reached": true,
+          "how": "exact",
+          "stop": "Speightstown Terminal"
+        },
+        "to": {
+          "reached": true,
+          "how": "exact",
+          "stop": "Kirtons"
+        }
+      }
     },
     "transportboard:53": {
       "route_number": "27",
@@ -22492,7 +24039,19 @@
       ],
       "distance_km": 30.89,
       "duration_minutes": 104,
-      "duration_from_source": true
+      "duration_from_source": true,
+      "terminals": {
+        "from": {
+          "reached": true,
+          "how": "exact",
+          "stop": "Speightstown Terminal"
+        },
+        "to": {
+          "reached": true,
+          "how": "exact",
+          "stop": "Oistins Terminal"
+        }
+      }
     },
     "transportboard:71": {
       "route_number": "27",
@@ -22592,7 +24151,19 @@
       ],
       "distance_km": 39.22,
       "duration_minutes": 107,
-      "duration_from_source": true
+      "duration_from_source": true,
+      "terminals": {
+        "from": {
+          "reached": true,
+          "how": "exact",
+          "stop": "Speightstown Terminal"
+        },
+        "to": {
+          "reached": true,
+          "how": "exact",
+          "stop": "Silver Sands"
+        }
+      }
     },
     "transportboard:470": {
       "route_number": "27D",
@@ -22712,7 +24283,18 @@
       ],
       "distance_km": 35.53,
       "duration_minutes": 106.6,
-      "duration_from_source": false
+      "duration_from_source": false,
+      "terminals": {
+        "from": {
+          "reached": true,
+          "how": "on_path",
+          "stop": "Wanstead"
+        },
+        "to": {
+          "reached": false,
+          "reason": "no such stop"
+        }
+      }
     },
     "transportboard:494": {
       "route_number": "27E",
@@ -22798,7 +24380,19 @@
       ],
       "distance_km": 26.07,
       "duration_minutes": 78.2,
-      "duration_from_source": false
+      "duration_from_source": false,
+      "terminals": {
+        "from": {
+          "reached": true,
+          "how": "on_path",
+          "stop": "Oistins Terminal"
+        },
+        "to": {
+          "reached": true,
+          "how": "on_path",
+          "stop": "Wanstead"
+        }
+      }
     },
     "transportboard:469": {
       "route_number": "27E",
@@ -22876,7 +24470,19 @@
       ],
       "distance_km": 21.8,
       "duration_minutes": 87,
-      "duration_from_source": true
+      "duration_from_source": true,
+      "terminals": {
+        "from": {
+          "reached": true,
+          "how": "exact",
+          "stop": "Redmans Village (1)"
+        },
+        "to": {
+          "reached": true,
+          "how": "exact",
+          "stop": "Oistins Terminal"
+        }
+      }
     },
     "transportboard:203": {
       "route_number": "28",
@@ -22962,7 +24568,19 @@
       ],
       "distance_km": 29.0,
       "duration_minutes": 84,
-      "duration_from_source": true
+      "duration_from_source": true,
+      "terminals": {
+        "from": {
+          "reached": true,
+          "how": "exact",
+          "stop": "Oistins Terminal"
+        },
+        "to": {
+          "reached": true,
+          "how": "on_path",
+          "stop": "St George Church"
+        }
+      }
     },
     "transportboard:202": {
       "route_number": "28",
@@ -23040,7 +24658,19 @@
       ],
       "distance_km": 27.09,
       "duration_minutes": 93,
-      "duration_from_source": true
+      "duration_from_source": true,
+      "terminals": {
+        "from": {
+          "reached": true,
+          "how": "exact",
+          "stop": "St George Church"
+        },
+        "to": {
+          "reached": true,
+          "how": "on_path",
+          "stop": "Oistins Terminal"
+        }
+      }
     },
     "transportboard:166": {
       "route_number": "29",
@@ -23098,7 +24728,19 @@
       ],
       "distance_km": 19.92,
       "duration_minutes": 66,
-      "duration_from_source": true
+      "duration_from_source": true,
+      "terminals": {
+        "from": {
+          "reached": true,
+          "how": "exact",
+          "stop": "Rock Hall (2)"
+        },
+        "to": {
+          "reached": true,
+          "how": "exact",
+          "stop": "Speightstown Terminal"
+        }
+      }
     },
     "transportboard:52": {
       "route_number": "29",
@@ -23156,7 +24798,19 @@
       ],
       "distance_km": 19.88,
       "duration_minutes": 66,
-      "duration_from_source": true
+      "duration_from_source": true,
+      "terminals": {
+        "from": {
+          "reached": true,
+          "how": "exact",
+          "stop": "Speightstown Terminal"
+        },
+        "to": {
+          "reached": true,
+          "how": "exact",
+          "stop": "Rock Hall (2)"
+        }
+      }
     },
     "transportboard:14": {
       "route_number": "2A",
@@ -23228,7 +24882,19 @@
       ],
       "distance_km": 24.0,
       "duration_minutes": 79,
-      "duration_from_source": true
+      "duration_from_source": true,
+      "terminals": {
+        "from": {
+          "reached": true,
+          "how": "exact",
+          "stop": "Princess Alice Bus Terminal"
+        },
+        "to": {
+          "reached": true,
+          "how": "on_path",
+          "stop": "Rock Dundo"
+        }
+      }
     },
     "transportboard:164": {
       "route_number": "2A",
@@ -23284,7 +24950,19 @@
       ],
       "distance_km": 18.98,
       "duration_minutes": 56.9,
-      "duration_from_source": false
+      "duration_from_source": false,
+      "terminals": {
+        "from": {
+          "reached": true,
+          "how": "on_path",
+          "stop": "Rock Dundo"
+        },
+        "to": {
+          "reached": true,
+          "how": "exact",
+          "stop": "Princess Alice Bus Terminal"
+        }
+      }
     },
     "transportboard:15": {
       "route_number": "3",
@@ -23356,7 +25034,18 @@
       ],
       "distance_km": 22.48,
       "duration_minutes": 75,
-      "duration_from_source": true
+      "duration_from_source": true,
+      "terminals": {
+        "from": {
+          "reached": true,
+          "how": "exact",
+          "stop": "Princess Alice Bus Terminal"
+        },
+        "to": {
+          "reached": false,
+          "reason": "no such stop"
+        }
+      }
     },
     "transportboard:173": {
       "route_number": "3",
@@ -23432,7 +25121,18 @@
       ],
       "distance_km": 24.57,
       "duration_minutes": 75,
-      "duration_from_source": true
+      "duration_from_source": true,
+      "terminals": {
+        "from": {
+          "reached": false,
+          "reason": "no such stop"
+        },
+        "to": {
+          "reached": true,
+          "how": "exact",
+          "stop": "Princess Alice Bus Terminal"
+        }
+      }
     },
     "transportboard:51": {
       "route_number": "30A",
@@ -23530,7 +25230,19 @@
       ],
       "distance_km": 31.26,
       "duration_minutes": 93.8,
-      "duration_from_source": false
+      "duration_from_source": false,
+      "terminals": {
+        "from": {
+          "reached": true,
+          "how": "exact",
+          "stop": "Rock Dundo"
+        },
+        "to": {
+          "reached": true,
+          "how": "exact",
+          "stop": "Silver Sands"
+        }
+      }
     },
     "transportboard:455": {
       "route_number": "30A",
@@ -23620,7 +25332,19 @@
       ],
       "distance_km": 31.67,
       "duration_minutes": 95.0,
-      "duration_from_source": false
+      "duration_from_source": false,
+      "terminals": {
+        "from": {
+          "reached": true,
+          "how": "exact",
+          "stop": "Silver Sands"
+        },
+        "to": {
+          "reached": true,
+          "how": "exact",
+          "stop": "Rock Dundo"
+        }
+      }
     },
     "transportboard:170": {
       "route_number": "31",
@@ -23696,7 +25420,19 @@
       ],
       "distance_km": 23.1,
       "duration_minutes": 70,
-      "duration_from_source": true
+      "duration_from_source": true,
+      "terminals": {
+        "from": {
+          "reached": true,
+          "how": "exact",
+          "stop": "Silver Sands"
+        },
+        "to": {
+          "reached": true,
+          "how": "on_path",
+          "stop": "St George Church"
+        }
+      }
     },
     "transportboard:50": {
       "route_number": "31",
@@ -23772,7 +25508,19 @@
       ],
       "distance_km": 27.07,
       "duration_minutes": 118,
-      "duration_from_source": true
+      "duration_from_source": true,
+      "terminals": {
+        "from": {
+          "reached": true,
+          "how": "exact",
+          "stop": "St George Church"
+        },
+        "to": {
+          "reached": true,
+          "how": "exact",
+          "stop": "Silver Sands"
+        }
+      }
     },
     "transportboard:468": {
       "route_number": "31A",
@@ -23902,7 +25650,19 @@
       ],
       "distance_km": 39.61,
       "duration_minutes": 118.8,
-      "duration_from_source": false
+      "duration_from_source": false,
+      "terminals": {
+        "from": {
+          "reached": true,
+          "how": "on_path",
+          "stop": "Oistins Terminal"
+        },
+        "to": {
+          "reached": true,
+          "how": "exact",
+          "stop": "Rock Hall (2)"
+        }
+      }
     },
     "transportboard:467": {
       "route_number": "31A",
@@ -23914,7 +25674,17 @@
       ],
       "distance_km": 0.0,
       "duration_minutes": 0.0,
-      "duration_from_source": false
+      "duration_from_source": false,
+      "terminals": {
+        "from": {
+          "reached": false,
+          "reason": "no path"
+        },
+        "to": {
+          "reached": false,
+          "reason": "no path"
+        }
+      }
     },
     "transportboard:178": {
       "route_number": "32",
@@ -24022,7 +25792,19 @@
       ],
       "distance_km": 46.34,
       "duration_minutes": 139.0,
-      "duration_from_source": false
+      "duration_from_source": false,
+      "terminals": {
+        "from": {
+          "reached": true,
+          "how": "on_path",
+          "stop": "Silver Sands"
+        },
+        "to": {
+          "reached": true,
+          "how": "exact",
+          "stop": "White Hill"
+        }
+      }
     },
     "transportboard:49": {
       "route_number": "32",
@@ -24034,7 +25816,17 @@
       ],
       "distance_km": 0.0,
       "duration_minutes": 0.0,
-      "duration_from_source": false
+      "duration_from_source": false,
+      "terminals": {
+        "from": {
+          "reached": false,
+          "reason": "no path"
+        },
+        "to": {
+          "reached": false,
+          "reason": "no path"
+        }
+      }
     },
     "transportboard:48": {
       "route_number": "33",
@@ -24094,7 +25886,19 @@
       ],
       "distance_km": 10.23,
       "duration_minutes": 63,
-      "duration_from_source": true
+      "duration_from_source": true,
+      "terminals": {
+        "from": {
+          "reached": true,
+          "how": "exact",
+          "stop": "Princess Alice Bus Terminal"
+        },
+        "to": {
+          "reached": true,
+          "how": "on_path",
+          "stop": "Princess Alice Bus Terminal"
+        }
+      }
     },
     "transportboard:553": {
       "route_number": "34",
@@ -24106,7 +25910,17 @@
       ],
       "distance_km": 0.0,
       "duration_minutes": 0.0,
-      "duration_from_source": false
+      "duration_from_source": false,
+      "terminals": {
+        "from": {
+          "reached": false,
+          "reason": "no path"
+        },
+        "to": {
+          "reached": false,
+          "reason": "no path"
+        }
+      }
     },
     "transportboard:16": {
       "route_number": "3A",
@@ -24172,7 +25986,19 @@
       ],
       "distance_km": 16.47,
       "duration_minutes": 66,
-      "duration_from_source": true
+      "duration_from_source": true,
+      "terminals": {
+        "from": {
+          "reached": true,
+          "how": "exact",
+          "stop": "Princess Alice Bus Terminal"
+        },
+        "to": {
+          "reached": true,
+          "how": "exact",
+          "stop": "White Hill TP"
+        }
+      }
     },
     "transportboard:179": {
       "route_number": "3A",
@@ -24240,7 +26066,19 @@
       ],
       "distance_km": 18.21,
       "duration_minutes": 54,
-      "duration_from_source": true
+      "duration_from_source": true,
+      "terminals": {
+        "from": {
+          "reached": true,
+          "how": "exact",
+          "stop": "White Hill TP"
+        },
+        "to": {
+          "reached": true,
+          "how": "exact",
+          "stop": "Princess Alice Bus Terminal"
+        }
+      }
     },
     "transit246:princess-alice-terminal-towards-grantley-adams-secondary-school": {
       "route_number": "4",
@@ -24270,7 +26108,19 @@
       ],
       "distance_km": 16.27,
       "duration_minutes": 48.8,
-      "duration_from_source": false
+      "duration_from_source": false,
+      "terminals": {
+        "from": {
+          "reached": true,
+          "how": "exact",
+          "stop": "Prince William Henry Street"
+        },
+        "to": {
+          "reached": true,
+          "how": "exact",
+          "stop": "Grantley Adams"
+        }
+      }
     },
     "transportboard:17": {
       "route_number": "4",
@@ -24305,42 +26155,57 @@
         624,
         486,
         481,
-        478
+        478,
+        130
       ],
       "offsets": [
         0.0,
         0.2,
-        1.4,
-        4.4,
-        5.6,
-        7.1,
-        8.3,
-        10.1,
-        12.1,
-        13.1,
-        18.0,
-        19.3,
-        21.5,
-        25.0,
-        26.6,
-        28.5,
-        35.1,
-        37.1,
-        39.1,
-        48.2,
-        51.1,
-        54.1,
-        63.2,
-        67.7,
-        69.8,
-        71.1,
-        73.5,
-        76.0,
+        1.2,
+        3.8,
+        4.9,
+        6.2,
+        7.3,
+        8.8,
+        10.6,
+        11.4,
+        15.7,
+        16.8,
+        18.8,
+        21.9,
+        23.2,
+        24.9,
+        30.6,
+        32.4,
+        34.1,
+        42.0,
+        44.5,
+        47.2,
+        55.2,
+        59.1,
+        60.9,
+        62.0,
+        64.1,
+        66.3,
+        68.1,
         78.0
       ],
-      "distance_km": 22.77,
+      "distance_km": 26.09,
       "duration_minutes": 78,
-      "duration_from_source": true
+      "duration_from_source": true,
+      "terminals": {
+        "from": {
+          "reached": true,
+          "how": "exact",
+          "stop": "Princess Alice Bus Terminal"
+        },
+        "to": {
+          "reached": true,
+          "how": "appended",
+          "stop": "Shorey Village",
+          "stop_id": 130
+        }
+      }
     },
     "transportboard:169": {
       "route_number": "4",
@@ -24414,7 +26279,19 @@
       ],
       "distance_km": 30.12,
       "duration_minutes": 92,
-      "duration_from_source": true
+      "duration_from_source": true,
+      "terminals": {
+        "from": {
+          "reached": true,
+          "how": "exact",
+          "stop": "Shorey Village"
+        },
+        "to": {
+          "reached": true,
+          "how": "exact",
+          "stop": "Princess Alice Bus Terminal"
+        }
+      }
     },
     "transportboard:72": {
       "route_number": "4A",
@@ -24440,33 +26317,48 @@
         159,
         233,
         250,
-        157
+        157,
+        247
       ],
       "offsets": [
         0.0,
         0.3,
-        1.6,
-        2.0,
-        3.8,
-        6.6,
-        7.5,
-        10.4,
-        12.8,
-        15.7,
-        16.9,
-        23.6,
-        27.8,
-        31.0,
-        37.8,
-        52.1,
-        54.4,
-        56.8,
-        58.2,
+        1.5,
+        1.8,
+        3.5,
+        6.1,
+        6.9,
+        9.6,
+        11.8,
+        14.5,
+        15.6,
+        21.7,
+        25.6,
+        28.5,
+        34.8,
+        48.0,
+        50.1,
+        52.3,
+        53.6,
+        56.2,
         61.0
       ],
-      "distance_km": 13.11,
+      "distance_km": 14.23,
       "duration_minutes": 61,
-      "duration_from_source": true
+      "duration_from_source": true,
+      "terminals": {
+        "from": {
+          "reached": true,
+          "how": "exact",
+          "stop": "Princess Alice Bus Terminal"
+        },
+        "to": {
+          "reached": true,
+          "how": "appended",
+          "stop": "Sturges",
+          "stop_id": 247
+        }
+      }
     },
     "transportboard:175": {
       "route_number": "4A",
@@ -24522,7 +26414,19 @@
       ],
       "distance_km": 14.83,
       "duration_minutes": 38,
-      "duration_from_source": true
+      "duration_from_source": true,
+      "terminals": {
+        "from": {
+          "reached": true,
+          "how": "on_path",
+          "stop": "Sturges"
+        },
+        "to": {
+          "reached": true,
+          "how": "exact",
+          "stop": "Princess Alice Bus Terminal"
+        }
+      }
     },
     "transportboard:568": {
       "route_number": "4BX",
@@ -24576,7 +26480,18 @@
       ],
       "distance_km": 17.05,
       "duration_minutes": 61,
-      "duration_from_source": true
+      "duration_from_source": true,
+      "terminals": {
+        "from": {
+          "reached": false,
+          "reason": "no such stop"
+        },
+        "to": {
+          "reached": true,
+          "how": "exact",
+          "stop": "Princess Alice Bus Terminal"
+        }
+      }
     },
     "transportboard:567": {
       "route_number": "4BX",
@@ -24630,7 +26545,18 @@
       ],
       "distance_km": 15.81,
       "duration_minutes": 54,
-      "duration_from_source": true
+      "duration_from_source": true,
+      "terminals": {
+        "from": {
+          "reached": true,
+          "how": "exact",
+          "stop": "Princess Alice Bus Terminal"
+        },
+        "to": {
+          "reached": false,
+          "reason": "no such stop"
+        }
+      }
     },
     "transportboard:46": {
       "route_number": "50",
@@ -24678,7 +26604,18 @@
       ],
       "distance_km": 11.92,
       "duration_minutes": 70,
-      "duration_from_source": true
+      "duration_from_source": true,
+      "terminals": {
+        "from": {
+          "reached": true,
+          "how": "exact",
+          "stop": "Princess Alice Bus Terminal"
+        },
+        "to": {
+          "reached": false,
+          "reason": "no such stop"
+        }
+      }
     },
     "transportboard:138": {
       "route_number": "51",
@@ -24716,7 +26653,19 @@
       ],
       "distance_km": 7.28,
       "duration_minutes": 33,
-      "duration_from_source": true
+      "duration_from_source": true,
+      "terminals": {
+        "from": {
+          "reached": true,
+          "how": "exact",
+          "stop": "Fairchild Street Terminal"
+        },
+        "to": {
+          "reached": true,
+          "how": "on_path",
+          "stop": "Princess Alice Highway"
+        }
+      }
     },
     "transportboard:111": {
       "route_number": "54",
@@ -24792,7 +26741,19 @@
       ],
       "distance_km": 30.91,
       "duration_minutes": 84,
-      "duration_from_source": true
+      "duration_from_source": true,
+      "terminals": {
+        "from": {
+          "reached": true,
+          "how": "exact",
+          "stop": "Oistins Terminal"
+        },
+        "to": {
+          "reached": true,
+          "how": "exact",
+          "stop": "Speightstown Terminal"
+        }
+      }
     },
     "transportboard:110": {
       "route_number": "54",
@@ -24854,7 +26815,19 @@
       ],
       "distance_km": 30.45,
       "duration_minutes": 109,
-      "duration_from_source": true
+      "duration_from_source": true,
+      "terminals": {
+        "from": {
+          "reached": true,
+          "how": "exact",
+          "stop": "Speightstown Terminal"
+        },
+        "to": {
+          "reached": true,
+          "how": "exact",
+          "stop": "Oistins Terminal"
+        }
+      }
     },
     "transportboard:547": {
       "route_number": "54C",
@@ -24940,7 +26913,19 @@
       ],
       "distance_km": 33.26,
       "duration_minutes": 99.8,
-      "duration_from_source": false
+      "duration_from_source": false,
+      "terminals": {
+        "from": {
+          "reached": true,
+          "how": "exact",
+          "stop": "Airport"
+        },
+        "to": {
+          "reached": true,
+          "how": "exact",
+          "stop": "Speightstown Terminal"
+        }
+      }
     },
     "transportboard:549": {
       "route_number": "54C",
@@ -25030,7 +27015,19 @@
       ],
       "distance_km": 36.48,
       "duration_minutes": 120,
-      "duration_from_source": true
+      "duration_from_source": true,
+      "terminals": {
+        "from": {
+          "reached": true,
+          "how": "exact",
+          "stop": "Speightstown Terminal"
+        },
+        "to": {
+          "reached": true,
+          "how": "exact",
+          "stop": "Airport"
+        }
+      }
     },
     "transportboard:472": {
       "route_number": "55",
@@ -25084,7 +27081,19 @@
       ],
       "distance_km": 27.85,
       "duration_minutes": 66,
-      "duration_from_source": true
+      "duration_from_source": true,
+      "terminals": {
+        "from": {
+          "reached": true,
+          "how": "on_path",
+          "stop": "Warrens Polyclinic"
+        },
+        "to": {
+          "reached": true,
+          "how": "exact",
+          "stop": "Wellhouse"
+        }
+      }
     },
     "transportboard:471": {
       "route_number": "55",
@@ -25136,7 +27145,19 @@
       ],
       "distance_km": 23.31,
       "duration_minutes": 84,
-      "duration_from_source": true
+      "duration_from_source": true,
+      "terminals": {
+        "from": {
+          "reached": true,
+          "how": "exact",
+          "stop": "Wellhouse"
+        },
+        "to": {
+          "reached": true,
+          "how": "on_path",
+          "stop": "Warrens Polyclinic"
+        }
+      }
     },
     "transportboard:544": {
       "route_number": "56",
@@ -25220,7 +27241,19 @@
       ],
       "distance_km": 37.82,
       "duration_minutes": 93,
-      "duration_from_source": true
+      "duration_from_source": true,
+      "terminals": {
+        "from": {
+          "reached": true,
+          "how": "exact",
+          "stop": "Bayleys Primary School"
+        },
+        "to": {
+          "reached": true,
+          "how": "exact",
+          "stop": "Holetown"
+        }
+      }
     },
     "transportboard:543": {
       "route_number": "56",
@@ -25310,7 +27343,19 @@
       ],
       "distance_km": 38.33,
       "duration_minutes": 142,
-      "duration_from_source": true
+      "duration_from_source": true,
+      "terminals": {
+        "from": {
+          "reached": true,
+          "how": "exact",
+          "stop": "Holetown"
+        },
+        "to": {
+          "reached": true,
+          "how": "exact",
+          "stop": "Bayleys Primary School"
+        }
+      }
     },
     "transportboard:477": {
       "route_number": "57",
@@ -25378,7 +27423,18 @@
       ],
       "distance_km": 12.29,
       "duration_minutes": 71,
-      "duration_from_source": true
+      "duration_from_source": true,
+      "terminals": {
+        "from": {
+          "reached": false,
+          "reason": "no such stop"
+        },
+        "to": {
+          "reached": true,
+          "how": "on_path",
+          "stop": "Warrens Polyclinic"
+        }
+      }
     },
     "transportboard:478": {
       "route_number": "57",
@@ -25448,7 +27504,18 @@
       ],
       "distance_km": 13.48,
       "duration_minutes": 64,
-      "duration_from_source": true
+      "duration_from_source": true,
+      "terminals": {
+        "from": {
+          "reached": true,
+          "how": "on_path",
+          "stop": "Warrens"
+        },
+        "to": {
+          "reached": false,
+          "reason": "no such stop"
+        }
+      }
     },
     "transportboard:475": {
       "route_number": "58",
@@ -25498,7 +27565,19 @@
       ],
       "distance_km": 18.25,
       "duration_minutes": 54.7,
-      "duration_from_source": false
+      "duration_from_source": false,
+      "terminals": {
+        "from": {
+          "reached": true,
+          "how": "exact",
+          "stop": "Six Roads (1)"
+        },
+        "to": {
+          "reached": true,
+          "how": "exact",
+          "stop": "Warrens"
+        }
+      }
     },
     "transportboard:476": {
       "route_number": "58",
@@ -25550,7 +27629,19 @@
       ],
       "distance_km": 17.19,
       "duration_minutes": 51.6,
-      "duration_from_source": false
+      "duration_from_source": false,
+      "terminals": {
+        "from": {
+          "reached": true,
+          "how": "exact",
+          "stop": "Warrens"
+        },
+        "to": {
+          "reached": true,
+          "how": "exact",
+          "stop": "Six Roads (1)"
+        }
+      }
     },
     "transportboard:536": {
       "route_number": "59",
@@ -25606,7 +27697,19 @@
       ],
       "distance_km": 18.21,
       "duration_minutes": 67,
-      "duration_from_source": true
+      "duration_from_source": true,
+      "terminals": {
+        "from": {
+          "reached": true,
+          "how": "exact",
+          "stop": "Speightstown Terminal"
+        },
+        "to": {
+          "reached": true,
+          "how": "on_path",
+          "stop": "Speightstown Terminal"
+        }
+      }
     },
     "transportboard:124": {
       "route_number": "5A",
@@ -25618,7 +27721,17 @@
       ],
       "distance_km": 0.0,
       "duration_minutes": 0.0,
-      "duration_from_source": false
+      "duration_from_source": false,
+      "terminals": {
+        "from": {
+          "reached": false,
+          "reason": "no path"
+        },
+        "to": {
+          "reached": false,
+          "reason": "no path"
+        }
+      }
     },
     "transportboard:133": {
       "route_number": "5C",
@@ -25670,7 +27783,19 @@
       ],
       "distance_km": 18.03,
       "duration_minutes": 68,
-      "duration_from_source": true
+      "duration_from_source": true,
+      "terminals": {
+        "from": {
+          "reached": true,
+          "how": "exact",
+          "stop": "Chalky Mount"
+        },
+        "to": {
+          "reached": true,
+          "how": "exact",
+          "stop": "Fairchild Street Terminal"
+        }
+      }
     },
     "transportboard:20": {
       "route_number": "5C",
@@ -25718,7 +27843,19 @@
       ],
       "distance_km": 18.19,
       "duration_minutes": 76,
-      "duration_from_source": true
+      "duration_from_source": true,
+      "terminals": {
+        "from": {
+          "reached": true,
+          "how": "exact",
+          "stop": "Fairchild Street Terminal"
+        },
+        "to": {
+          "reached": true,
+          "how": "exact",
+          "stop": "Chalky Mount"
+        }
+      }
     },
     "transportboard:19": {
       "route_number": "5G",
@@ -25766,7 +27903,19 @@
       ],
       "distance_km": 18.75,
       "duration_minutes": 69,
-      "duration_from_source": true
+      "duration_from_source": true,
+      "terminals": {
+        "from": {
+          "reached": true,
+          "how": "exact",
+          "stop": "Fairchild Street Terminal"
+        },
+        "to": {
+          "reached": true,
+          "how": "on_path",
+          "stop": "Sugar Hill"
+        }
+      }
     },
     "transportboard:176": {
       "route_number": "5G",
@@ -25820,7 +27969,19 @@
       ],
       "distance_km": 16.79,
       "duration_minutes": 48,
-      "duration_from_source": true
+      "duration_from_source": true,
+      "terminals": {
+        "from": {
+          "reached": true,
+          "how": "on_path",
+          "stop": "Sugar Hill"
+        },
+        "to": {
+          "reached": true,
+          "how": "exact",
+          "stop": "Fairchild Street Terminal"
+        }
+      }
     },
     "transportboard:125": {
       "route_number": "6",
@@ -25878,7 +28039,19 @@
       ],
       "distance_km": 18.22,
       "duration_minutes": 41,
-      "duration_from_source": true
+      "duration_from_source": true,
+      "terminals": {
+        "from": {
+          "reached": true,
+          "how": "exact",
+          "stop": "Bathsheba"
+        },
+        "to": {
+          "reached": true,
+          "how": "exact",
+          "stop": "Fairchild Street Terminal"
+        }
+      }
     },
     "transportboard:22": {
       "route_number": "6",
@@ -25936,7 +28109,19 @@
       ],
       "distance_km": 19.26,
       "duration_minutes": 49,
-      "duration_from_source": true
+      "duration_from_source": true,
+      "terminals": {
+        "from": {
+          "reached": true,
+          "how": "exact",
+          "stop": "Fairchild Street Terminal"
+        },
+        "to": {
+          "reached": true,
+          "how": "exact",
+          "stop": "Bathsheba"
+        }
+      }
     },
     "transportboard:546": {
       "route_number": "60",
@@ -26002,7 +28187,19 @@
       ],
       "distance_km": 17.91,
       "duration_minutes": 53.7,
-      "duration_from_source": false
+      "duration_from_source": false,
+      "terminals": {
+        "from": {
+          "reached": true,
+          "how": "exact",
+          "stop": "Bridgefield"
+        },
+        "to": {
+          "reached": true,
+          "how": "exact",
+          "stop": "Oistins Terminal"
+        }
+      }
     },
     "transportboard:545": {
       "route_number": "60",
@@ -26068,7 +28265,19 @@
       ],
       "distance_km": 18.65,
       "duration_minutes": 56.0,
-      "duration_from_source": false
+      "duration_from_source": false,
+      "terminals": {
+        "from": {
+          "reached": true,
+          "how": "exact",
+          "stop": "Oistins Terminal"
+        },
+        "to": {
+          "reached": true,
+          "how": "exact",
+          "stop": "Bridgefield"
+        }
+      }
     },
     "transportboard:562": {
       "route_number": "62",
@@ -26080,7 +28289,17 @@
       ],
       "distance_km": 0.0,
       "duration_minutes": 0.0,
-      "duration_from_source": false
+      "duration_from_source": false,
+      "terminals": {
+        "from": {
+          "reached": false,
+          "reason": "no path"
+        },
+        "to": {
+          "reached": false,
+          "reason": "no path"
+        }
+      }
     },
     "transportboard:561": {
       "route_number": "62",
@@ -26092,7 +28311,17 @@
       ],
       "distance_km": 0.0,
       "duration_minutes": 0.0,
-      "duration_from_source": false
+      "duration_from_source": false,
+      "terminals": {
+        "from": {
+          "reached": false,
+          "reason": "no path"
+        },
+        "to": {
+          "reached": false,
+          "reason": "no path"
+        }
+      }
     },
     "transportboard:23": {
       "route_number": "6A",
@@ -26152,7 +28381,18 @@
       ],
       "distance_km": 22.18,
       "duration_minutes": 74,
-      "duration_from_source": true
+      "duration_from_source": true,
+      "terminals": {
+        "from": {
+          "reached": true,
+          "how": "exact",
+          "stop": "Fairchild Street Terminal"
+        },
+        "to": {
+          "reached": false,
+          "reason": "no such stop"
+        }
+      }
     },
     "transportboard:160": {
       "route_number": "6A",
@@ -26202,7 +28442,18 @@
       ],
       "distance_km": 21.54,
       "duration_minutes": 66,
-      "duration_from_source": true
+      "duration_from_source": true,
+      "terminals": {
+        "from": {
+          "reached": false,
+          "reason": "no such stop"
+        },
+        "to": {
+          "reached": true,
+          "how": "exact",
+          "stop": "Fairchild Street Terminal"
+        }
+      }
     },
     "transportboard:136": {
       "route_number": "6C",
@@ -26254,7 +28505,19 @@
       ],
       "distance_km": 18.6,
       "duration_minutes": 60,
-      "duration_from_source": true
+      "duration_from_source": true,
+      "terminals": {
+        "from": {
+          "reached": true,
+          "how": "exact",
+          "stop": "Clifton Hall (CH)"
+        },
+        "to": {
+          "reached": true,
+          "how": "exact",
+          "stop": "Fairchild Street Terminal"
+        }
+      }
     },
     "transportboard:24": {
       "route_number": "6C",
@@ -26308,7 +28571,19 @@
       ],
       "distance_km": 19.64,
       "duration_minutes": 58.9,
-      "duration_from_source": false
+      "duration_from_source": false,
+      "terminals": {
+        "from": {
+          "reached": true,
+          "how": "exact",
+          "stop": "Fairchild Street Terminal"
+        },
+        "to": {
+          "reached": true,
+          "how": "exact",
+          "stop": "Clifton Hall (CH)"
+        }
+      }
     },
     "transportboard:25": {
       "route_number": "7",
@@ -26388,7 +28663,19 @@
       ],
       "distance_km": 21.99,
       "duration_minutes": 62,
-      "duration_from_source": true
+      "duration_from_source": true,
+      "terminals": {
+        "from": {
+          "reached": true,
+          "how": "exact",
+          "stop": "Fairchild Street Terminal"
+        },
+        "to": {
+          "reached": true,
+          "how": "on_path",
+          "stop": "Sargeant Street"
+        }
+      }
     },
     "transportboard:168": {
       "route_number": "7",
@@ -26456,7 +28743,19 @@
       ],
       "distance_km": 21.22,
       "duration_minutes": 60,
-      "duration_from_source": true
+      "duration_from_source": true,
+      "terminals": {
+        "from": {
+          "reached": true,
+          "how": "on_path",
+          "stop": "Sargeant Street"
+        },
+        "to": {
+          "reached": true,
+          "how": "exact",
+          "stop": "Fairchild Street Terminal"
+        }
+      }
     },
     "transportboard:131": {
       "route_number": "7A",
@@ -26520,7 +28819,19 @@
       ],
       "distance_km": 18.71,
       "duration_minutes": 48,
-      "duration_from_source": true
+      "duration_from_source": true,
+      "terminals": {
+        "from": {
+          "reached": true,
+          "how": "on_path",
+          "stop": "Bowmanston Pumping St"
+        },
+        "to": {
+          "reached": true,
+          "how": "exact",
+          "stop": "Fairchild Street Terminal"
+        }
+      }
     },
     "transportboard:26": {
       "route_number": "7A",
@@ -26590,7 +28901,19 @@
       ],
       "distance_km": 20.68,
       "duration_minutes": 55,
-      "duration_from_source": true
+      "duration_from_source": true,
+      "terminals": {
+        "from": {
+          "reached": true,
+          "how": "exact",
+          "stop": "Fairchild Street Terminal"
+        },
+        "to": {
+          "reached": true,
+          "how": "on_path",
+          "stop": "Bowmanston Pumping St"
+        }
+      }
     },
     "transportboard:107": {
       "route_number": "7B",
@@ -26662,7 +28985,19 @@
       ],
       "distance_km": 20.76,
       "duration_minutes": 47,
-      "duration_from_source": true
+      "duration_from_source": true,
+      "terminals": {
+        "from": {
+          "reached": true,
+          "how": "exact",
+          "stop": "Bath Beach"
+        },
+        "to": {
+          "reached": true,
+          "how": "exact",
+          "stop": "Princess Alice Bus Terminal"
+        }
+      }
     },
     "transportboard:106": {
       "route_number": "7B",
@@ -26730,7 +29065,19 @@
       ],
       "distance_km": 20.55,
       "duration_minutes": 63,
-      "duration_from_source": true
+      "duration_from_source": true,
+      "terminals": {
+        "from": {
+          "reached": true,
+          "how": "exact",
+          "stop": "Princess Alice Bus Terminal"
+        },
+        "to": {
+          "reached": true,
+          "how": "exact",
+          "stop": "Bath Beach"
+        }
+      }
     },
     "transportboard:121": {
       "route_number": "8AB",
@@ -26786,7 +29133,19 @@
       ],
       "distance_km": 12.89,
       "duration_minutes": 55,
-      "duration_from_source": true
+      "duration_from_source": true,
+      "terminals": {
+        "from": {
+          "reached": true,
+          "how": "exact",
+          "stop": "Greens"
+        },
+        "to": {
+          "reached": true,
+          "how": "exact",
+          "stop": "Fairchild Street Terminal"
+        }
+      }
     },
     "transportboard:30": {
       "route_number": "8B",
@@ -26838,7 +29197,19 @@
       ],
       "distance_km": 9.75,
       "duration_minutes": 36,
-      "duration_from_source": true
+      "duration_from_source": true,
+      "terminals": {
+        "from": {
+          "reached": true,
+          "how": "exact",
+          "stop": "Fairchild Street Terminal"
+        },
+        "to": {
+          "reached": true,
+          "how": "on_path",
+          "stop": "Workmans Freddys Variety"
+        }
+      }
     },
     "transportboard:180": {
       "route_number": "8B",
@@ -26888,7 +29259,19 @@
       ],
       "distance_km": 9.83,
       "duration_minutes": 25,
-      "duration_from_source": true
+      "duration_from_source": true,
+      "terminals": {
+        "from": {
+          "reached": true,
+          "how": "on_path",
+          "stop": "Workmans Freddys Variety"
+        },
+        "to": {
+          "reached": true,
+          "how": "exact",
+          "stop": "Fairchild Street Terminal"
+        }
+      }
     },
     "transportboard:145": {
       "route_number": "8D",
@@ -26946,7 +29329,19 @@
       ],
       "distance_km": 14.17,
       "duration_minutes": 41,
-      "duration_from_source": true
+      "duration_from_source": true,
+      "terminals": {
+        "from": {
+          "reached": true,
+          "how": "exact",
+          "stop": "Drax Hall"
+        },
+        "to": {
+          "reached": true,
+          "how": "exact",
+          "stop": "Fairchild Street Terminal"
+        }
+      }
     },
     "transportboard:27": {
       "route_number": "8D",
@@ -27004,7 +29399,19 @@
       ],
       "distance_km": 14.19,
       "duration_minutes": 48,
-      "duration_from_source": true
+      "duration_from_source": true,
+      "terminals": {
+        "from": {
+          "reached": true,
+          "how": "exact",
+          "stop": "Fairchild Street Terminal"
+        },
+        "to": {
+          "reached": true,
+          "how": "exact",
+          "stop": "Drax Hall"
+        }
+      }
     },
     "transportboard:28": {
       "route_number": "8F",
@@ -27050,7 +29457,19 @@
       ],
       "distance_km": 13.96,
       "duration_minutes": 63,
-      "duration_from_source": true
+      "duration_from_source": true,
+      "terminals": {
+        "from": {
+          "reached": true,
+          "how": "exact",
+          "stop": "Fairchild Street Terminal"
+        },
+        "to": {
+          "reached": true,
+          "how": "on_path",
+          "stop": "Flat Rock"
+        }
+      }
     },
     "transportboard:149": {
       "route_number": "8F",
@@ -27094,7 +29513,19 @@
       ],
       "distance_km": 12.81,
       "duration_minutes": 31,
-      "duration_from_source": true
+      "duration_from_source": true,
+      "terminals": {
+        "from": {
+          "reached": true,
+          "how": "on_path",
+          "stop": "Flat Rock"
+        },
+        "to": {
+          "reached": true,
+          "how": "exact",
+          "stop": "Fairchild Street Terminal"
+        }
+      }
     },
     "transportboard:137": {
       "route_number": "9",
@@ -27164,7 +29595,19 @@
       ],
       "distance_km": 21.83,
       "duration_minutes": 55,
-      "duration_from_source": true
+      "duration_from_source": true,
+      "terminals": {
+        "from": {
+          "reached": true,
+          "how": "cluster",
+          "stop": "College Savannah"
+        },
+        "to": {
+          "reached": true,
+          "how": "exact",
+          "stop": "Fairchild Street Terminal"
+        }
+      }
     },
     "transportboard:31": {
       "route_number": "9",
@@ -27240,7 +29683,19 @@
       ],
       "distance_km": 22.7,
       "duration_minutes": 73,
-      "duration_from_source": true
+      "duration_from_source": true,
+      "terminals": {
+        "from": {
+          "reached": true,
+          "how": "exact",
+          "stop": "Fairchild Street Terminal"
+        },
+        "to": {
+          "reached": true,
+          "how": "exact",
+          "stop": "College Savannah"
+        }
+      }
     },
     "transportboard:32": {
       "route_number": "9A",
@@ -27316,7 +29771,19 @@
       ],
       "distance_km": 23.23,
       "duration_minutes": 69,
-      "duration_from_source": true
+      "duration_from_source": true,
+      "terminals": {
+        "from": {
+          "reached": true,
+          "how": "exact",
+          "stop": "Fairchild Street Terminal"
+        },
+        "to": {
+          "reached": true,
+          "how": "on_path",
+          "stop": "Society Plantation"
+        }
+      }
     },
     "transportboard:171": {
       "route_number": "9A",
@@ -27388,7 +29855,19 @@
       ],
       "distance_km": 23.19,
       "duration_minutes": 61,
-      "duration_from_source": true
+      "duration_from_source": true,
+      "terminals": {
+        "from": {
+          "reached": true,
+          "how": "on_path",
+          "stop": "Society Plantation"
+        },
+        "to": {
+          "reached": true,
+          "how": "exact",
+          "stop": "Fairchild Street Terminal"
+        }
+      }
     },
     "transportboard:496": {
       "route_number": "9C",
@@ -27450,7 +29929,19 @@
       ],
       "distance_km": 17.62,
       "duration_minutes": 52.8,
-      "duration_from_source": false
+      "duration_from_source": false,
+      "terminals": {
+        "from": {
+          "reached": true,
+          "how": "exact",
+          "stop": "Church Village HA"
+        },
+        "to": {
+          "reached": true,
+          "how": "exact",
+          "stop": "Fairchild Street Terminal"
+        }
+      }
     },
     "transportboard:86": {
       "route_number": "9C",
@@ -27462,7 +29953,17 @@
       ],
       "distance_km": 0.0,
       "duration_minutes": 0.0,
-      "duration_from_source": false
+      "duration_from_source": false,
+      "terminals": {
+        "from": {
+          "reached": false,
+          "reason": "no path"
+        },
+        "to": {
+          "reached": false,
+          "reason": "no path"
+        }
+      }
     },
     "transportboard:497": {
       "route_number": "9C",
@@ -27526,7 +30027,19 @@
       ],
       "distance_km": 18.05,
       "duration_minutes": 54.1,
-      "duration_from_source": false
+      "duration_from_source": false,
+      "terminals": {
+        "from": {
+          "reached": true,
+          "how": "exact",
+          "stop": "Fairchild Street Terminal"
+        },
+        "to": {
+          "reached": true,
+          "how": "exact",
+          "stop": "Church Village HA"
+        }
+      }
     },
     "transit246:tasi-edey-village-towards-fairchild-street-terminal": {
       "route_number": "T11",
@@ -27572,7 +30085,19 @@
       ],
       "distance_km": 11.14,
       "duration_minutes": 39,
-      "duration_from_source": true
+      "duration_from_source": true,
+      "terminals": {
+        "from": {
+          "reached": true,
+          "how": "exact",
+          "stop": "Lower Greys"
+        },
+        "to": {
+          "reached": true,
+          "how": "exact",
+          "stop": "Fairchild Street Terminal"
+        }
+      }
     }
   }
 }

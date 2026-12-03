@@ -6,6 +6,12 @@ street rather than only at the same kerb. Each route also carries a time offset
 per stop, scaling the route's published end-to-end duration onto its measured
 stop distances, which is what turns a timetable of terminal departures into
 arrival times further along the route.
+
+Transit246 stop paths sometimes stop short of the terminal the route is named
+for. Before any of that, such a path is completed when the terminal exists as a
+stop and another record of the same route number calls there; a terminal already
+reached under a slightly different name is recorded as reached rather than
+duplicated. Anything else is reported as unavailable instead of invented.
 """
 
 import argparse
@@ -15,6 +21,7 @@ import os
 import sys
 
 from common import timestamp, write_json
+from crossref import normalize_endpoint
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
 INPUT = os.path.join(ROOT, "data", "routes.json")
@@ -88,9 +95,59 @@ def clusters(stops, neighbours):
     return cluster_of
 
 
-def route_profile(route, bus_kmh):
+def names_match(left, right):
+    """Terminal names agree when equal or when one continues the other as a word."""
+    return left == right or left.startswith(right + " ") or right.startswith(left + " ")
+
+
+def complete_end(terminal, end_stop, path_stops, candidates, cluster_of, numbers_at_stop, route_number):
+    """Decide whether the named terminal is reached, and what to add if it is not."""
+    if end_stop is None:
+        return {"reached": False, "reason": "no path"}, None
+    wanted = normalize_endpoint(terminal)
+    if names_match(normalize_endpoint(end_stop["name"]), wanted):
+        return {"reached": True, "how": "exact", "stop": end_stop["name"]}, None
+    # The path may run past the named terminus; then the stop is on it, not missing from it.
+    for stop in path_stops:
+        if names_match(normalize_endpoint(stop["name"]), wanted):
+            return {"reached": True, "how": "on_path", "stop": stop["name"]}, None
+    cluster = cluster_of.get(end_stop["stop_id"])
+    for stop in candidates:
+        if cluster_of.get(stop["stop_id"]) == cluster:
+            return {"reached": True, "how": "cluster", "stop": stop["name"]}, None
+    # Only extend along the same service, otherwise the added stop is a guess.
+    corroborated = [stop for stop in candidates if route_number in numbers_at_stop.get(stop["stop_id"], set())]
+    if corroborated:
+        nearest = min(corroborated, key=lambda stop: haversine_km(end_stop, stop))
+        return {"reached": True, "how": "appended", "stop": nearest["name"], "stop_id": nearest["stop_id"]}, nearest
+    if candidates:
+        return {"reached": False, "reason": "no record of this service calls there"}, None
+    return {"reached": False, "reason": "no such stop"}, None
+
+
+def complete_path(route, path, stop_by_id, named, cluster_of, numbers_at_stop):
+    """Fill in a terminal the path stops short of, plus a verdict for each end."""
+    candidates_for = {}
+    for terminal in (route["from"], route["to"]):
+        wanted = normalize_endpoint(terminal)
+        candidates_for[terminal] = [stop for stop, name in named if names_match(name, wanted)]
+
+    path_stops = [stop_by_id[stop_id] for stop_id in path]
+    start_stop = path_stops[0] if path_stops else None
+    end_stop = path_stops[-1] if path_stops else None
+    origin, prepend = complete_end(route["from"], start_stop, path_stops, candidates_for[route["from"]], cluster_of, numbers_at_stop, route["route_number"])
+    destination, append = complete_end(route["to"], end_stop, path_stops, candidates_for[route["to"]], cluster_of, numbers_at_stop, route["route_number"])
+
+    path = list(path)
+    if append is not None and append["stop_id"] not in path:
+        path.append(append["stop_id"])
+    if prepend is not None and prepend["stop_id"] not in path:
+        path.insert(0, prepend["stop_id"])
+    return path, {"from": origin, "to": destination}
+
+
+def route_profile(route, stops, bus_kmh):
     """Stop ids, cumulative minutes from the origin, and the distance they were scaled from."""
-    stops = route["stops"]
     cumulative = [0.0]
     for first, second in zip(stops, stops[1:]):
         cumulative.append(cumulative[-1] + haversine_km(first, second))
@@ -103,7 +160,7 @@ def route_profile(route, bus_kmh):
         "route_number": route["route_number"],
         "from": route["from"],
         "to": route["to"],
-        "stops": [stop["stop_id"] for stop in stops if stop.get("stop_id") is not None],
+        "stops": [stop["stop_id"] for stop in stops],
         "offsets": offsets,
         "distance_km": round(distance, 2),
         "duration_minutes": round(duration, 1),
@@ -141,10 +198,30 @@ def components(routes):
 def build(routes, walk_metres=WALK_METRES, walk_kmh=WALK_KMH, bus_kmh=BUS_KMH):
     index = stop_index(routes)
     stops = sorted(index.values(), key=lambda entry: (entry["name"], entry["stop_id"]))
+    stop_by_id = {stop["stop_id"]: stop for stop in stops}
+    named = [(stop, normalize_endpoint(stop["name"])) for stop in stops]
     neighbours = walk_neighbours(stops, walk_metres, walk_kmh)
     cluster_of = clusters(stops, neighbours)
     groups = components(routes)
 
+    numbers_at_stop = {}
+    for route in routes:
+        for stop in route["stops"]:
+            if stop.get("stop_id") is not None:
+                numbers_at_stop.setdefault(stop["stop_id"], set()).add(route["route_number"])
+
+    profiles = {}
+    repairs = []
+    for route in routes:
+        raw_path = [stop["stop_id"] for stop in route["stops"] if stop.get("stop_id") is not None]
+        path, terminals = complete_path(route, raw_path, stop_by_id, named, cluster_of, numbers_at_stop)
+        profiles[route["id"]] = route_profile(route, [stop_by_id[stop_id] for stop_id in path], bus_kmh)
+        profiles[route["id"]]["terminals"] = terminals
+        for side, verdict in terminals.items():
+            if verdict.get("how") in ("appended", "cluster") or not verdict["reached"]:
+                repairs.append({"route_id": route["id"], "terminal": side, **verdict})
+
+    reached = sum(1 for repair in repairs if repair["reached"])
     return {
         "generated_at": timestamp(),
         "walk": {"radius_metres": walk_metres, "speed_kmh": walk_kmh, "bus_kmh": bus_kmh},
@@ -153,6 +230,13 @@ def build(routes, walk_metres=WALK_METRES, walk_kmh=WALK_KMH, bus_kmh=BUS_KMH):
         "interchange_count": sum(1 for stop in index.values() if len(stop["routes"]) > 1),
         "cluster_count": len(set(cluster_of.values())),
         "routes_without_stops": sorted(route["id"] for route in routes if not route["stops"]),
+        "terminals": {
+            "appended": sum(1 for repair in repairs if repair.get("how") == "appended"),
+            "reached_under_another_name": sum(1 for repair in repairs if repair.get("how") == "cluster"),
+            "unavailable": sum(1 for repair in repairs if not repair["reached"]),
+            "reached": reached,
+            "details": repairs,
+        },
         "components": [
             {
                 "stop_count": len(group),
@@ -171,7 +255,7 @@ def build(routes, walk_metres=WALK_METRES, walk_kmh=WALK_KMH, bus_kmh=BUS_KMH):
             )
             for stop in stops
         ],
-        "routes": {route["id"]: route_profile(route, bus_kmh) for route in routes},
+        "routes": profiles,
     }
 
 
@@ -190,14 +274,17 @@ def main():
     graph = build(routes, args.walk_metres, args.walk_kmh, args.bus_kmh)
     write_json(args.output, graph)
     print(
-        "graph: %d stops, %d routes, %d interchanges, %d clusters, %d components, %d routes without stops"
+        "graph: %d stops, %d routes, %d interchanges, %d clusters, %d components; terminals appended %d, "
+        "reached by another name %d, unavailable %d"
         % (
             graph["stop_count"],
             graph["route_count"],
             graph["interchange_count"],
             graph["cluster_count"],
             len(graph["components"]),
-            len(graph["routes_without_stops"]),
+            graph["terminals"]["appended"],
+            graph["terminals"]["reached_under_another_name"],
+            graph["terminals"]["unavailable"],
         ),
         file=sys.stderr,
     )

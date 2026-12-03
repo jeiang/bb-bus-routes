@@ -52,6 +52,44 @@ LATE_BOARDING = [
 ]
 
 
+
+ALPHA2, BETA2 = stop(20, "Alpha Two", 0.00), stop(21, "Beta Two", 0.01)
+OLD_MARKET, MARKET_SQUARE = stop(22, "Old Market", 0.02), stop(23, "Market Square", 0.0218)
+DELTA2, EPSILON2 = stop(24, "Delta Two", 0.05), stop(25, "Epsilon Two", 1.0)
+REPAIR_ROUTES = [
+    dict(route("r1", "1", [ALPHA2, BETA2, OLD_MARKET]), to="Market Square"),  # 200 m away, different name
+    route("r2", "2", [ALPHA2, BETA2, DELTA2]),                                 # path already ends at its terminal
+    dict(route("r3", "3", [ALPHA2, BETA2]), to="Epsilon Two"),                 # short of a terminal route 3 also serves
+    route("r4", "3", [EPSILON2, ALPHA2]),                                      # the corroborating record
+    route("r6", "6", [OLD_MARKET, MARKET_SQUARE]),                             # makes the neighbouring name a real stop
+]
+REPAIR_NETWORK = graph.build(REPAIR_ROUTES)
+
+
+class TerminalRepairTest(unittest.TestCase):
+    def terminals(self, route_id):
+        return REPAIR_NETWORK["routes"][route_id]["terminals"]
+
+    def test_terminal_reached_under_a_neighbouring_name(self):
+        self.assertEqual(self.terminals("r1")["to"]["how"], "cluster")
+
+    def test_path_that_already_ends_at_its_terminal(self):
+        self.assertEqual(self.terminals("r2")["to"]["how"], "exact")
+
+    def test_missing_terminal_is_appended_when_the_same_service_calls_there(self):
+        verdict = self.terminals("r3")["to"]
+        self.assertEqual(verdict["how"], "appended")
+        self.assertEqual(REPAIR_NETWORK["routes"]["r3"]["stops"][-1], EPSILON2["stop_id"])
+
+    def test_unavailable_terminal_is_reported_not_invented(self):
+        orphan = dict(route("r5", "5", [ALPHA2, BETA2]), to="Zeta Two")
+        built = graph.build(REPAIR_ROUTES + [orphan])
+        verdict = built["routes"]["r5"]["terminals"]["to"]
+        self.assertFalse(verdict["reached"])
+        self.assertEqual(verdict["reason"], "no such stop")
+        self.assertNotIn("Zeta Two", [stop["name"] for stop in built["stops"]])
+
+
 class GraphTest(unittest.TestCase):
     def test_indexes_every_stop(self):
         self.assertEqual(NETWORK["stop_count"], 10)
