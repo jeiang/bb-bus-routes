@@ -1,0 +1,92 @@
+let initialised = false;
+
+function once() {
+  if (initialised) return true;
+  if (typeof window === 'undefined' || typeof window.mapkit === 'undefined') return false;
+  window.mapkit.init({
+    authorizationCallback: (done) => {
+      fetch('/api/token')
+        .then((response) => response.json())
+        .then((body) => done(body.token))
+        .catch(() => done(''));
+    }
+  });
+  initialised = true;
+  return true;
+}
+
+export function createMap(element, handlers = {}) {
+  let map = null;
+  let pending = null;
+
+  function apply(view) {
+    if (!view) return;
+    map.removeOverlays(map.overlays.slice());
+    map.removeAnnotations(map.annotations.slice());
+    for (const line of view.paths || []) {
+      if (!line.points || line.points.length < 2) continue;
+      map.addOverlay(
+        new window.mapkit.PolylineOverlay(
+          line.points.map((point) => new window.mapkit.Coordinate(point.lat, point.lon)),
+          { style: new window.mapkit.Style({ strokeColor: line.color, lineWidth: line.width, lineCap: 'round', lineJoin: 'round' }) }
+        )
+      );
+    }
+    for (const pin of view.pins || []) {
+      map.addAnnotation(
+        new window.mapkit.Annotation(
+          new window.mapkit.Coordinate(pin.lat, pin.lon),
+          () => {
+            const node = document.createElement('div');
+            node.className = 'pin ' + (pin.cls || '');
+            if (pin.label) {
+              const label = document.createElement('div');
+              label.className = 'pin-label';
+              label.textContent = pin.label;
+              node.appendChild(label);
+            }
+            return node;
+          },
+          { animates: false }
+        )
+      );
+    }
+    if (view.center) {
+      map.setRegionAnimated(
+        new window.mapkit.CoordinateRegion(
+          new window.mapkit.Coordinate(view.center.lat, view.center.lon),
+          new window.mapkit.CoordinateSpan(view.center.latSpan, view.center.lonSpan)
+        ),
+        false
+      );
+    }
+  }
+
+  if (once()) {
+    map = new window.mapkit.Map(element, {
+      center: new window.mapkit.Coordinate(13.1, -59.58),
+      zoom: 11,
+      showsCompass: false,
+      showsScale: false
+    });
+    map.addEventListener('single-tap', (event) => {
+      if (!handlers.onTap || !event.pointOnPage) return;
+      const coordinate = map.convertPointOnPageToCoordinate(event.pointOnPage);
+      handlers.onTap(coordinate.latitude, coordinate.longitude);
+    });
+    if (pending) apply(pending);
+  } else if (handlers.onError) {
+    handlers.onError();
+  }
+
+  return {
+    show(view) {
+      pending = view;
+      if (map) apply(view);
+    },
+    destroy() {
+      if (map) map.destroy();
+      map = null;
+    }
+  };
+}

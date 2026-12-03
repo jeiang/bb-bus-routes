@@ -1,5 +1,6 @@
 __pycache__/
 # build output
+/web/src/lib/data.json
 /target/
 node_modules/
 /web/build/

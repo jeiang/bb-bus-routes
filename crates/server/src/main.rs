@@ -62,6 +62,7 @@ async fn main() -> Result<(), Box<dyn std::error::Error>> {
         .route("/route/{id}", get(route))
         .route("/stop/{id}", get(stop))
         .route("/nearby", get(nearby))
+        .route("/stops", get(stops))
         .route("/token", get(token))
         .with_state(app);
 
@@ -153,6 +154,11 @@ async fn stop(State(app): State<Shared>, Path(id): Path<u32>) -> Response {
         .into_response(),
         None => error(StatusCode::NOT_FOUND, "unknown stop"),
     }
+}
+
+async fn stops(State(app): State<Shared>) -> Json<Value> {
+    let rows: Vec<Value> = (0..app.data.stops.len()).map(|index| json::stop_ref(&app.data, index)).collect();
+    Json(json!({ "stops": rows }))
 }
 
 async fn nearby(State(app): State<Shared>, Query(params): Query<HashMap<String, String>>) -> Response {

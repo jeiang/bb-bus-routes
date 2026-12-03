@@ -6,7 +6,10 @@ use crate::data::{clock, Data, Day};
 use crate::raptor::{search, Step};
 
 fn toy() -> Data {
-    let dir: PathBuf = std::env::temp_dir().join(format!("bbbr-toy-{}", std::process::id()));
+    // Each test gets its own directory: they run in parallel and write two files.
+    static NEXT: std::sync::atomic::AtomicUsize = std::sync::atomic::AtomicUsize::new(0);
+    let id = NEXT.fetch_add(1, std::sync::atomic::Ordering::SeqCst);
+    let dir: PathBuf = std::env::temp_dir().join(format!("bbbr-toy-{}-{id}", std::process::id()));
     std::fs::create_dir_all(&dir).unwrap();
     std::fs::write(
         dir.join("graph.json"),

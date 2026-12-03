@@ -131,8 +131,6 @@ struct RawStop {
     lat: f64,
     lon: f64,
     #[serde(default)]
-    routes: Vec<String>,
-    #[serde(default)]
     walk: Vec<(u32, u32, u32)>,
     #[serde(default)]
     cluster_id: u32,

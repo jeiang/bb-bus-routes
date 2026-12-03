@@ -28,6 +28,63 @@ python3 scrape_transportboard.py --limit 5 --output /tmp/check.json
 python3 -m unittest                       # parser, merge policy, graph and journey tests
 ```
 
+## The site
+
+`crates/` is the app, `web/` is the site, `flake.nix` packages both and
+provides a NixOS module. The **Rust search is the planner**; `journey.py` stays
+as the data pipeline's reference and `scripts/parity.py` diffs the two on the
+same pairs (17 of 20 sampled pairs agree exactly, the rest have no service in
+either).
+
+| Piece | What it does |
+| --- | --- |
+| `crates/core` | loads the merged dataset, round-based search (RAPTOR style), JSON shapes |
+| `crates/server` | `bbbr`: axum API, MapKit tokens, static site |
+| `web` | SvelteKit with adapter-static: planner at `/`, prerendered `/route/:id` and `/stop/:id` |
+| `prototype/` | the throwaway design prototype the planner's language came from |
+
+Search semantics: earliest arrival, at most four rides, walking allowed only as
+an access step, an egress step, or one hop between rides. Times stay fractional
+while searching and round half-to-even on output, so a trip renders the same
+minute here as in `journey.py`.
+
+### Build and run
+
+```sh
+cargo test -p bbbr-core
+cargo run -p bbbr-core --bin dump -- data web/src/lib/data.json
+(cd web && npm install && npm run build)
+MAPKIT_TEAM_ID=... MAPKIT_KEY_ID=... MAPKIT_KEY=~/Downloads/AuthKey_XXX.p8 \
+  cargo run -p bbbr-server -- --data data --web web/build
+```
+
+The Maps key is only read by the server, on each token request; it is never
+written into the repository or the site build.
+
+### Nix
+
+```sh
+nix build .#bbbr          # binary + data + prerendered site
+nix build .#checks.aarch64-darwin.bbbr-core
+```
+
+```nix
+services.bbbr = {
+  enable = true;
+  mapkit = {
+    teamId = "P5U52CGYGW";
+    keyId = "3AN87MYXV7";
+    keyFile = config.sops.secrets.mapkit.path;
+  };
+  caddy = { enable = true; host = "bbbr.jeiang.dev"; };
+};
+```
+
+The module runs `bbbr` as an unprivileged user behind Caddy (or nginx), passes
+the Maps key through `LoadCredential`, and serves the prerendered pages and the
+API from one process.
+
+
 ## Transport Board
 
 The route-finder page lists every route direction as a `data-busid` button.
