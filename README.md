@@ -139,6 +139,32 @@ kerb. The 619 stops form a single component across 168 routes, with 545 stops
 served by more than one route. The 14 Transport Board routes without a stop path
 appear in `routes_without_stops` and cannot be part of a journey.
 
+### Completing a path
+
+Transit246's stop list sometimes stops short of the terminal the route is named
+for. Each route end gets a verdict, and only one of them changes the path:
+
+| Verdict | Meaning |
+| --- | --- |
+| `exact` | the path ends at the named terminal |
+| `on_path` | the path runs past the terminal, which is a stop along the way |
+| `cluster` | the terminal is the same place under another name, within walking distance |
+| `appended` | the terminal is a stop that another record of the same route number calls at, so it is added |
+| `unavailable` | no such stop exists in the data, or no record of this service calls there |
+
+Appending requires corroboration: a stop is added only when another record with
+the same route number also calls there, so an appearance under a different
+service is never enough. 6 terminals were appended (the longest new segment is
+3.3 km), 1 was matched by a neighbouring name, and 144 of 168 routes now reach
+both their terminals.
+
+24 terminals stay out of reach, because Transit246 has no stop for the place at
+all: `Sam Lords Castle`, `Boscobelle`, `Bridgetown`, `Porters/Westmoreland`,
+`Howells & Ivy`, `Deacon's Road`, `Martin's Bay`, `Jackson/Warrens/Shop Hill`,
+`St. Andrew's Church` and `Baxter's Bridge`. They are reported, never invented,
+so a journey to those places correctly finds nothing.
+
+
 | Setting | Default | Meaning |
 | --- | --- | --- |
 | `--walk-metres` | 400 | stops this close can be reached on foot (about 5 minutes) |
