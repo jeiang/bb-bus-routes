@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>BBBR prototype</title>
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<div id="app"></div>
+<div id="bar" class="proto-bar">
+  <span class="tag">prototype</span>
+  <button id="prev" type="button" aria-label="Previous variant">&lsaquo;</button>
+  <span id="label">A</span>
+  <button id="next" type="button" aria-label="Next variant">&rsaquo;</button>
+  <span class="sep"></span>
+  <a data-act="screen" data-val="route">route</a>
+  <a data-act="screen" data-val="stop">stop</a>
+  <a data-act="screen" data-val="plan">plan</a>
+</div>
+<script src="data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
