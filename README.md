@@ -13,8 +13,9 @@ the scrapers use a 0.3s delay between requests and a descriptive User-Agent.
 
 ```sh
 python3 scrape_transportboard.py          # 172 routes, about 3 minutes
-python3 scrape_transit246.py              # ~285 routes, about 5 minutes
+python3 scrape_transit246.py              # 255 routes, about 5 minutes
 python3 scrape_transportboard.py --limit 5 --output /tmp/check.json
+python3 -m unittest                       # parser tests against saved fixtures
 ```
 
 ## Transport Board
