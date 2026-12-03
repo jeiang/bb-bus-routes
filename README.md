@@ -130,6 +130,34 @@ path, and 10 Transit246 routes have no counterpart. Transit246's 87 `SCH`
 school routes are left out to match the decision not to scrape Transport
 Board's school services.
 
+### Return legs
+
+Every record says how the trip can be made back:
+
+| `return_kind` | Meaning |
+| --- | --- |
+| `reverse` | another record runs the same roads the other way |
+| `different_road` | another record returns from the same place by a different road |
+| `through` | no return record, but a record of the same number continues from the destination |
+| `none` | nothing published |
+
+`return_partner` names the record, `return_overlap` is the share of stops the
+two have in common (1.0 means the same road; route 28 scores 0.08), and
+`through_partner` points at a continuation even where a return exists. Pairing
+uses two signals, because either alone misses cases: endpoints that swap names,
+and shared stops that appear in opposite order — the second catches terminals
+published under different names, such as `Royal Police Training Centre` for
+`Fairy Valley` on route 12F.
+
+125 records return the same way, 38 by a different road, 3 continue elsewhere
+and 16 have nothing. For those 16, `return_evidence` records what hints a bus
+still comes back: `declared_loop` for 33, 34 and 59, whose two ends the site
+names identically, and `reverse_under_another_number` for 27D, 27E and 8AB,
+whose closest reversed path is another number with about half its stops in
+common. Six — 13B, 22, 25A, 4 (the airport leg), 50 and 51 — have no evidence
+at all, and five more publish no stop list to compare.
+
+
 ## Transfer graph
 
 `graph.py` turns the merged routes into a graph. Stops are nodes; consecutive
