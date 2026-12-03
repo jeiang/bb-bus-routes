@@ -1,0 +1,19 @@
+[package]
+name = "bbbr-server"
+edition.workspace = true
+version.workspace = true
+
+[[bin]]
+name = "bbbr"
+path = "src/main.rs"
+
+[dependencies]
+bbbr-core = { path = "../core" }
+axum = "0.8"
+tokio = { version = "1", features = ["rt-multi-thread", "macros", "net", "signal"] }
+tower-http = { version = "0.6", features = ["fs", "trace"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+jsonwebtoken = "9"
+tracing = "0.1"
+tracing-subscriber = { version = "0.3", features = ["env-filter"] }
