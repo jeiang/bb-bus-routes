@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-03T19:43:37Z",
+  "generated_at": "2026-12-03T20:25:14Z",
   "sources": {
     "transportboard": "/Users/aidanp/Projects/bb-bus-routes/data/transportboard.json",
     "transit246": "/Users/aidanp/Projects/bb-bus-routes/data/transit246.json",
@@ -75,7 +75,12 @@
           "bus_id": 4,
           "name": "Indian Ground/Boscobelle"
         }
-      }
+      },
+      "through_partner": null,
+      "return_kind": "none",
+      "return_partner": null,
+      "return_overlap": null,
+      "return_evidence": null
     },
     {
       "id": "transportboard:1",
@@ -333,7 +338,11 @@
           "url": "https://transit246.com/routes/princess-alice-bus-terminal-towards-speightstown-terminal",
           "route_number_in_source": "1"
         }
-      }
+      },
+      "through_partner": null,
+      "return_kind": "different_road",
+      "return_partner": "transportboard:74",
+      "return_overlap": 0.57
     },
     {
       "id": "transportboard:74",
@@ -651,7 +660,11 @@
           "url": "https://transit246.com/routes/speightstown-terminal-towards-princess-alice-bus-terminal",
           "route_number_in_source": "1"
         }
-      }
+      },
+      "through_partner": null,
+      "return_kind": "different_road",
+      "return_partner": "transportboard:1",
+      "return_overlap": 0.57
     },
     {
       "id": "transportboard:127",
@@ -1085,7 +1098,11 @@
           "url": "https://transit246.com/routes/bayfield-towards-fairchild-street-terminal",
           "route_number_in_source": "10"
         }
-      }
+      },
+      "through_partner": null,
+      "return_kind": "reverse",
+      "return_partner": "transportboard:33",
+      "return_overlap": 0.85
     },
     {
       "id": "transportboard:33",
@@ -1529,7 +1546,11 @@
           "url": "https://transit246.com/routes/fairchild-street-terminal-towards-bayfield",
           "route_number_in_source": "10"
         }
-      }
+      },
+      "through_partner": null,
+      "return_kind": "reverse",
+      "return_partner": "transportboard:127",
+      "return_overlap": 0.85
     },
     {
       "id": "transit246:bayfield-to-fairchild-street-bus-terminal",
@@ -1802,7 +1823,11 @@
           "url": "https://transit246.com/routes/bayfield-to-fairchild-street-bus-terminal",
           "route_number_in_source": "10"
         }
-      }
+      },
+      "through_partner": null,
+      "return_kind": "different_road",
+      "return_partner": "transportboard:33",
+      "return_overlap": 0.26
     },
     {
       "id": "transportboard:87",
@@ -2080,7 +2105,11 @@
           "url": "https://transit246.com/routes/fairchild-street-terminal-towards-wellhouse",
           "route_number_in_source": "10E"
         }
-      }
+      },
+      "through_partner": null,
+      "return_kind": "different_road",
+      "return_partner": "transportboard:88",
+      "return_overlap": 0.57
     },
     {
       "id": "transportboard:88",
@@ -2312,7 +2341,11 @@
           "url": "https://transit246.com/routes/wellhouse-towards-fairchild-street-terminal",
           "route_number_in_source": "10E"
         }
-      }
+      },
+      "through_partner": null,
+      "return_kind": "different_road",
+      "return_partner": "transportboard:87",
+      "return_overlap": 0.57
     },
     {
       "id": "transportboard:192",
@@ -2546,7 +2579,11 @@
           "url": "https://transit246.com/routes/fairchild-street-terminal-towards-six-roads",
           "route_number_in_source": "10S"
         }
-      }
+      },
+      "through_partner": null,
+      "return_kind": "reverse",
+      "return_partner": "transportboard:193",
+      "return_overlap": 0.86
     },
     {
       "id": "transportboard:193",
@@ -2780,7 +2817,11 @@
           "url": "https://transit246.com/routes/six-roads-towards-fairchild-street-terminal",
           "route_number_in_source": "10S"
         }
-      }
+      },
+      "through_partner": null,
+      "return_kind": "reverse",
+      "return_partner": "transportboard:192",
+      "return_overlap": 0.86
     },
     {
       "id": "transportboard:34",
@@ -3096,7 +3137,11 @@
           "url": "https://transit246.com/routes/fairchild-street-terminal-towards-marley-vale",
           "route_number_in_source": "11"
         }
-      }
+      },
+      "through_partner": null,
+      "return_kind": "reverse",
+      "return_partner": "transportboard:159",
+      "return_overlap": 0.89
     },
     {
       "id": "transportboard:159",
@@ -3406,7 +3451,11 @@
           "url": "https://transit246.com/routes/marley-vale-towards-fairchild-street-terminal",
           "route_number_in_source": "11"
         }
-      }
+      },
+      "through_partner": null,
+      "return_kind": "reverse",
+      "return_partner": "transportboard:34",
+      "return_overlap": 0.89
     },
     {
       "id": "transportboard:147",
@@ -3478,7 +3527,11 @@
           "bus_id": 147,
           "name": "Edey Village"
         }
-      }
+      },
+      "through_partner": null,
+      "return_kind": "reverse",
+      "return_partner": "transportboard:35",
+      "return_overlap": null
     },
     {
       "id": "transportboard:35",
@@ -3768,7 +3821,11 @@
           "url": "https://transit246.com/routes/fairchild-street-terminal-towards-edey-village",
           "route_number_in_source": "11A"
         }
-      }
+      },
+      "through_partner": null,
+      "return_kind": "reverse",
+      "return_partner": "transportboard:147",
+      "return_overlap": null
     },
     {
       "id": "transit246:fairchild-street-terminal-to-tasi-edey-village",
@@ -4039,7 +4096,11 @@
           "url": "https://transit246.com/routes/fairchild-street-terminal-to-tasi-edey-village",
           "route_number_in_source": "11T"
         }
-      }
+      },
+      "through_partner": null,
+      "return_kind": "reverse",
+      "return_partner": "transit246:tasi-edey-village-towards-fairchild-street-terminal",
+      "return_overlap": 0.61
     },
     {
       "id": "transportboard:36",
@@ -4472,7 +4533,11 @@
           "url": "https://transit246.com/routes/fairchild-street-terminal-towards-sam-lords-castle",
           "route_number_in_source": "12A"
         }
-      }
+      },
+      "through_partner": null,
+      "return_kind": "different_road",
+      "return_partner": "transportboard:167",
+      "return_overlap": 0.59
     },
     {
       "id": "transportboard:167",
@@ -4920,7 +4985,11 @@
           "url": "https://transit246.com/routes/sam-lords-castle-towards-fairchild-street-terminal",
           "route_number_in_source": "12A"
         }
-      }
+      },
+      "through_partner": null,
+      "return_kind": "different_road",
+      "return_partner": "transportboard:36",
+      "return_overlap": 0.59
     },
     {
       "id": "transportboard:83",
@@ -5170,7 +5239,11 @@
           "url": "https://transit246.com/routes/fairchild-street-terminal-towards-kirtons-3-and-crane",
           "route_number_in_source": "12D"
         }
-      }
+      },
+      "through_partner": null,
+      "return_kind": "reverse",
+      "return_partner": "transportboard:84",
+      "return_overlap": 0.91
     },
     {
       "id": "transportboard:84",
@@ -5396,7 +5469,11 @@
           "url": "https://transit246.com/routes/kirtons-3-and-crane-towards-fairchild-street-terminal",
           "route_number_in_source": "12D"
         }
-      }
+      },
+      "through_partner": null,
+      "return_kind": "reverse",
+      "return_partner": "transportboard:83",
+      "return_overlap": 0.91
     },
     {
       "id": "transportboard:37",
@@ -5700,7 +5777,11 @@
           "url": "https://transit246.com/routes/fairchild-street-terminal-towards-fairy-valley",
           "route_number_in_source": "12F"
         }
-      }
+      },
+      "through_partner": null,
+      "return_kind": "reverse",
+      "return_partner": "transit246:fairy-valley-towards-fairchild-street-terminal",
+      "return_overlap": 0.78
     },
     {
       "id": "transportboard:148",
@@ -5992,7 +6073,11 @@
           "url": "https://transit246.com/routes/fairy-valley-to-fairchild-street-terminal",
           "route_number_in_source": "12F"
         }
-      }
+      },
+      "through_partner": null,
+      "return_kind": "reverse",
+      "return_partner": "transportboard:37",
+      "return_overlap": 0.74
     },
     {
       "id": "transit246:fairy-valley-towards-fairchild-street-terminal",
@@ -6234,7 +6319,11 @@
           "url": "https://transit246.com/routes/fairy-valley-towards-fairchild-street-terminal",
           "route_number_in_source": "12F"
         }
-      }
+      },
+      "through_partner": null,
+      "return_kind": "reverse",
+      "return_partner": "transportboard:37",
+      "return_overlap": 0.78
     },
     {
       "id": "transportboard:190",
@@ -6336,7 +6425,11 @@
           "url": "https://transit246.com/routes/oistins-towards-silver-sands",
           "route_number_in_source": "13"
         }
-      }
+      },
+      "through_partner": null,
+      "return_kind": "reverse",
+      "return_partner": "transportboard:191",
+      "return_overlap": 1.0
     },
     {
       "id": "transportboard:94",
@@ -6618,7 +6711,11 @@
           "url": "https://transit246.com/routes/silver-sands-to-fairchild-street-terminal",
           "route_number_in_source": "13"
         }
-      }
+      },
+      "through_partner": null,
+      "return_kind": "different_road",
+      "return_partner": "transportboard:190",
+      "return_overlap": 0.25
     },
     {
       "id": "transportboard:191",
@@ -6720,7 +6817,11 @@
           "url": "https://transit246.com/routes/siver-sands-to-oistins",
           "route_number_in_source": "13"
         }
-      }
+      },
+      "through_partner": null,
+      "return_kind": "reverse",
+      "return_partner": "transportboard:190",
+      "return_overlap": 1.0
     },
     {
       "id": "transportboard:91",
@@ -6958,7 +7059,12 @@
           "url": "https://transit246.com/routes/st-christopher-towards-fairchild-street-terminal",
           "route_number_in_source": "13B"
         }
-      }
+      },
+      "through_partner": null,
+      "return_kind": "none",
+      "return_partner": null,
+      "return_overlap": null,
+      "return_evidence": null
     },
     {
       "id": "transportboard:41",
@@ -7404,7 +7510,11 @@
           "url": "https://transit246.com/routes/fairchild-street-terminal-towards-st-patricks",
           "route_number_in_source": "16A"
         }
-      }
+      },
+      "through_partner": null,
+      "return_kind": "different_road",
+      "return_partner": "transportboard:174",
+      "return_overlap": 0.59
     },
     {
       "id": "transportboard:174",
@@ -7804,7 +7914,11 @@
           "url": "https://transit246.com/routes/st-patricks-towards-fairchild-street-terminal",
           "route_number_in_source": "16A"
         }
-      }
+      },
+      "through_partner": null,
+      "return_kind": "different_road",
+      "return_partner": "transportboard:41",
+      "return_overlap": 0.59
     },
     {
       "id": "transportboard:64",
@@ -8102,7 +8216,11 @@
           "url": "https://transit246.com/routes/fairchild-street-terminal-to-lowlands",
           "route_number_in_source": "16D"
         }
-      }
+      },
+      "through_partner": null,
+      "return_kind": "reverse",
+      "return_partner": "transportboard:158",
+      "return_overlap": 0.61
     },
     {
       "id": "transportboard:158",
@@ -8372,7 +8490,11 @@
           "url": "https://transit246.com/routes/lowlands-to-fairchild-street-terminal",
           "route_number_in_source": "16D"
         }
-      }
+      },
+      "through_partner": null,
+      "return_kind": "reverse",
+      "return_partner": "transportboard:64",
+      "return_overlap": 0.61
     },
     {
       "id": "transportboard:42",
@@ -8682,7 +8804,11 @@
           "url": "https://transit246.com/routes/fairchild-street-to-yorkshire",
           "route_number_in_source": "19"
         }
-      }
+      },
+      "through_partner": null,
+      "return_kind": "reverse",
+      "return_partner": "transportboard:181",
+      "return_overlap": 0.65
     },
     {
       "id": "transportboard:181",
@@ -8992,7 +9118,11 @@
           "url": "https://transit246.com/routes/yorkshire-towards-fairchild-street-terminal",
           "route_number_in_source": "19"
         }
-      }
+      },
+      "through_partner": null,
+      "return_kind": "reverse",
+      "return_partner": "transportboard:42",
+      "return_overlap": 0.65
     },
     {
       "id": "transportboard:550",
@@ -9039,7 +9169,11 @@
           "bus_id": 550,
           "name": "Yorkshire/Edey Village"
         }
-      }
+      },
+      "through_partner": "transportboard:551",
+      "return_kind": "through",
+      "return_partner": "transportboard:551",
+      "return_overlap": null
     },
     {
       "id": "transportboard:551",
@@ -9086,7 +9220,12 @@
           "bus_id": 551,
           "name": "Yorkshire/Edey Village"
         }
-      }
+      },
+      "through_partner": null,
+      "return_kind": "none",
+      "return_partner": null,
+      "return_overlap": null,
+      "return_evidence": null
     },
     {
       "id": "transportboard:142",
@@ -9306,7 +9445,11 @@
           "url": "https://transit246.com/routes/dash-valley-towards-fairchild-street-terminal",
           "route_number_in_source": "19D"
         }
-      }
+      },
+      "through_partner": null,
+      "return_kind": "different_road",
+      "return_partner": "transportboard:43",
+      "return_overlap": 0.53
     },
     {
       "id": "transportboard:43",
@@ -9524,7 +9667,11 @@
           "url": "https://transit246.com/routes/fairchild-street-terminal-to-dash-valley",
           "route_number_in_source": "19D"
         }
-      }
+      },
+      "through_partner": null,
+      "return_kind": "different_road",
+      "return_partner": "transportboard:142",
+      "return_overlap": 0.53
     },
     {
       "id": "transportboard:44",
@@ -9796,7 +9943,11 @@
           "url": "https://transit246.com/routes/fairchild-street-terminal-to-kendal",
           "route_number_in_source": "19E"
         }
-      }
+      },
+      "through_partner": null,
+      "return_kind": "reverse",
+      "return_partner": "transportboard:157",
+      "return_overlap": null
     },
     {
       "id": "transportboard:157",
@@ -9869,7 +10020,11 @@
           "bus_id": 157,
           "name": "Kendal"
         }
-      }
+      },
+      "through_partner": null,
+      "return_kind": "reverse",
+      "return_partner": "transportboard:44",
+      "return_overlap": null
     },
     {
       "id": "transportboard:130",
@@ -10021,7 +10176,11 @@
           "url": "https://transit246.com/routes/boscobelle-towards-speightstown-terminal",
           "route_number_in_source": "1A"
         }
-      }
+      },
+      "through_partner": null,
+      "return_kind": "different_road",
+      "return_partner": "transportboard:3",
+      "return_overlap": 0.37
     },
     {
       "id": "transportboard:128",
@@ -10359,7 +10518,11 @@
           "url": "https://transit246.com/routes/boscobelle-to-princess-alice-bus-terminal",
           "route_number_in_source": "1A-R"
         }
-      }
+      },
+      "through_partner": null,
+      "return_kind": "reverse",
+      "return_partner": "transportboard:3",
+      "return_overlap": 0.79
     },
     {
       "id": "transit246:princess-alice-bus-terminal-towards-indian-ground-boscobelle",
@@ -10676,7 +10839,11 @@
           "url": "https://transit246.com/routes/princess-alice-bus-terminal-towards-indian-ground-boscobelle",
           "route_number_in_source": "1A"
         }
-      }
+      },
+      "through_partner": null,
+      "return_kind": "reverse",
+      "return_partner": "transportboard:128",
+      "return_overlap": 0.79
     },
     {
       "id": "transit246:princess-alice-bus-terminal-towards-pie-corner-boscobelle",
@@ -10993,7 +11160,11 @@
           "url": "https://transit246.com/routes/princess-alice-bus-terminal-towards-pie-corner-boscobelle",
           "route_number_in_source": "1A"
         }
-      }
+      },
+      "through_partner": null,
+      "return_kind": "reverse",
+      "return_partner": "transportboard:128",
+      "return_overlap": 0.79
     },
     {
       "id": "transportboard:3",
@@ -11343,7 +11514,11 @@
           "url": "https://transit246.com/routes/princess-alice-bus-terminal-towards-boscobelle",
           "route_number_in_source": "1A"
         }
-      }
+      },
+      "through_partner": null,
+      "return_kind": "reverse",
+      "return_partner": "transportboard:128",
+      "return_overlap": 0.79
     },
     {
       "id": "transportboard:129",
@@ -11379,7 +11554,11 @@
           "bus_id": 129,
           "name": "Boscobelle"
         }
-      }
+      },
+      "through_partner": "transportboard:128",
+      "return_kind": "reverse",
+      "return_partner": "transportboard:130",
+      "return_overlap": null
     },
     {
       "id": "transportboard:152",
@@ -11521,7 +11700,11 @@
           "url": "https://transit246.com/routes/indian-ground-towards-speightstown-terminal",
           "route_number_in_source": "1A1"
         }
-      }
+      },
+      "through_partner": null,
+      "return_kind": "reverse",
+      "return_partner": "transportboard:151",
+      "return_overlap": 0.78
     },
     {
       "id": "transportboard:123",
@@ -11799,7 +11982,11 @@
           "url": "https://transit246.com/routes/indian-ground-to-princess-alice-bus-terminal",
           "route_number_in_source": "1A1-R"
         }
-      }
+      },
+      "through_partner": null,
+      "return_kind": "reverse",
+      "return_partner": "transportboard:2",
+      "return_overlap": 0.66
     },
     {
       "id": "transportboard:2",
@@ -12084,7 +12271,11 @@
           "url": "https://transit246.com/routes/princess-alice-terminal-towards-indian-ground",
           "route_number_in_source": "1A1"
         }
-      }
+      },
+      "through_partner": null,
+      "return_kind": "reverse",
+      "return_partner": "transportboard:123",
+      "return_overlap": 0.66
     },
     {
       "id": "transportboard:151",
@@ -12200,7 +12391,11 @@
           "url": "https://transit246.com/routes/speightstown-terminal-towards-indian-ground",
           "route_number_in_source": "1A1"
         }
-      }
+      },
+      "through_partner": null,
+      "return_kind": "reverse",
+      "return_partner": "transportboard:152",
+      "return_overlap": 0.78
     },
     {
       "id": "transportboard:163",
@@ -12362,7 +12557,11 @@
           "url": "https://transit246.com/routes/pie-corner-to-speightstown-bus-terminal",
           "route_number_in_source": "1B-R"
         }
-      }
+      },
+      "through_partner": null,
+      "return_kind": "reverse",
+      "return_partner": "transportboard:161",
+      "return_overlap": 0.92
     },
     {
       "id": "transportboard:484",
@@ -12713,7 +12912,11 @@
           "url": "https://transit246.com/routes/pie-corner-to-princess-alice-bus-terminal",
           "route_number_in_source": "1B"
         }
-      }
+      },
+      "through_partner": null,
+      "return_kind": "reverse",
+      "return_partner": "transportboard:483",
+      "return_overlap": 0.68
     },
     {
       "id": "transportboard:483",
@@ -13050,7 +13253,11 @@
           "url": "https://transit246.com/routes/princess-alice-bus-terminal-to-pie-corner",
           "route_number_in_source": "1B"
         }
-      }
+      },
+      "through_partner": null,
+      "return_kind": "reverse",
+      "return_partner": "transportboard:484",
+      "return_overlap": 0.68
     },
     {
       "id": "transportboard:161",
@@ -13214,7 +13421,11 @@
           "url": "https://transit246.com/routes/speightstown-bus-terminal-to-pie-corner",
           "route_number_in_source": "1B"
         }
-      }
+      },
+      "through_partner": null,
+      "return_kind": "reverse",
+      "return_partner": "transportboard:163",
+      "return_overlap": 0.92
     },
     {
       "id": "transportboard:182",
@@ -13660,7 +13871,11 @@
           "url": "https://transit246.com/routes/connell-town-towards-princess-alice-bus-terminal",
           "route_number_in_source": "1C-R"
         }
-      }
+      },
+      "through_partner": null,
+      "return_kind": "reverse",
+      "return_partner": "transportboard:6",
+      "return_overlap": 0.74
     },
     {
       "id": "transit246:princess-alice-terminal-towards-connel-town-josey-hill",
@@ -14052,7 +14267,11 @@
           "url": "https://transit246.com/routes/princess-alice-terminal-towards-connel-town-josey-hill",
           "route_number_in_source": "1C"
         }
-      }
+      },
+      "through_partner": null,
+      "return_kind": "different_road",
+      "return_partner": "transportboard:182",
+      "return_overlap": 0.37
     },
     {
       "id": "transportboard:6",
@@ -14489,7 +14708,11 @@
           "url": "https://transit246.com/routes/princess-alice-bus-terminal-towards-connell-town",
           "route_number_in_source": "1C"
         }
-      }
+      },
+      "through_partner": null,
+      "return_kind": "reverse",
+      "return_partner": "transportboard:182",
+      "return_overlap": 0.74
     },
     {
       "id": "transportboard:156",
@@ -14659,7 +14882,11 @@
           "url": "https://transit246.com/routes/josey-hill-towards-speightstown-bus-terminal",
           "route_number_in_source": "1C1"
         }
-      }
+      },
+      "through_partner": null,
+      "return_kind": "different_road",
+      "return_partner": "transportboard:485",
+      "return_overlap": 0.32
     },
     {
       "id": "transportboard:486",
@@ -14977,7 +15204,11 @@
           "url": "https://transit246.com/routes/josey-hill-towards-princess-alice-terminal",
           "route_number_in_source": "1C1-R"
         }
-      }
+      },
+      "through_partner": null,
+      "return_kind": "different_road",
+      "return_partner": "transportboard:485",
+      "return_overlap": 0.52
     },
     {
       "id": "transportboard:485",
@@ -15329,7 +15560,11 @@
           "url": "https://transit246.com/routes/princess-alice-terminal-towards-josey-hill",
           "route_number_in_source": "1C1"
         }
-      }
+      },
+      "through_partner": null,
+      "return_kind": "different_road",
+      "return_partner": "transportboard:486",
+      "return_overlap": 0.52
     },
     {
       "id": "transportboard:480",
@@ -15697,7 +15932,11 @@
           "url": "https://transit246.com/routes/josey-hill-pie-corner-to-princess-alice-bus-terminal",
           "route_number_in_source": "1CB-R"
         }
-      }
+      },
+      "through_partner": null,
+      "return_kind": "reverse",
+      "return_partner": "transit246:princess-alice-terminal-to-pie-corner-josey-hill",
+      "return_overlap": 0.75
     },
     {
       "id": "transit246:princess-alice-terminal-to-pie-corner-josey-hill",
@@ -16026,7 +16265,11 @@
           "url": "https://transit246.com/routes/princess-alice-terminal-to-pie-corner-josey-hill",
           "route_number_in_source": "1CB"
         }
-      }
+      },
+      "through_partner": null,
+      "return_kind": "reverse",
+      "return_partner": "transportboard:480",
+      "return_overlap": 0.75
     },
     {
       "id": "transportboard:479",
@@ -16409,7 +16652,11 @@
           "url": "https://transit246.com/routes/princess-alice-terminal-to-josey-hill-pie-corner",
           "route_number_in_source": "1CB"
         }
-      }
+      },
+      "through_partner": null,
+      "return_kind": "reverse",
+      "return_partner": "transportboard:480",
+      "return_overlap": 0.73
     },
     {
       "id": "transportboard:144",
@@ -16717,7 +16964,11 @@
           "url": "https://transit246.com/routes/district-d-to-princess-alice-terminal",
           "route_number_in_source": "1D"
         }
-      }
+      },
+      "through_partner": null,
+      "return_kind": "reverse",
+      "return_partner": "transportboard:9",
+      "return_overlap": 0.66
     },
     {
       "id": "transportboard:9",
@@ -17036,7 +17287,11 @@
           "url": "https://transit246.com/routes/princess-alice-terminal-towards-airy-cot-district-d",
           "route_number_in_source": "1D"
         }
-      }
+      },
+      "through_partner": null,
+      "return_kind": "reverse",
+      "return_partner": "transportboard:144",
+      "return_overlap": 0.66
     },
     {
       "id": "transportboard:126",
@@ -17314,7 +17569,11 @@
           "url": "https://transit246.com/routes/bathsheba-towards-speightstown-terminal",
           "route_number_in_source": "1E"
         }
-      }
+      },
+      "through_partner": null,
+      "return_kind": "reverse",
+      "return_partner": "transportboard:102",
+      "return_overlap": 1.0
     },
     {
       "id": "transportboard:102",
@@ -17592,7 +17851,11 @@
           "url": "https://transit246.com/routes/speightstown-terminal-towards-bathsheba",
           "route_number_in_source": "1E"
         }
-      }
+      },
+      "through_partner": null,
+      "return_kind": "reverse",
+      "return_partner": "transportboard:126",
+      "return_overlap": 1.0
     },
     {
       "id": "transportboard:11",
@@ -17634,7 +17897,11 @@
           "bus_id": 11,
           "name": "St. Lucy Church"
         }
-      }
+      },
+      "through_partner": "transportboard:188",
+      "return_kind": "reverse",
+      "return_partner": "transportboard:187",
+      "return_overlap": null
     },
     {
       "id": "transportboard:189",
@@ -17806,7 +18073,11 @@
           "url": "https://transit246.com/routes/speightstown-terminal-towards-st-lucy-church",
           "route_number_in_source": "1F"
         }
-      }
+      },
+      "through_partner": "transportboard:187",
+      "return_kind": "reverse",
+      "return_partner": "transportboard:188",
+      "return_overlap": 0.79
     },
     {
       "id": "transportboard:188",
@@ -17964,7 +18235,11 @@
           "url": "https://transit246.com/routes/st-lucy-church-towards-speightstown-terminal",
           "route_number_in_source": "1F"
         }
-      }
+      },
+      "through_partner": null,
+      "return_kind": "reverse",
+      "return_partner": "transportboard:189",
+      "return_overlap": 0.79
     },
     {
       "id": "transportboard:187",
@@ -18274,7 +18549,11 @@
           "url": "https://transit246.com/routes/princess-alice-bus-terminal-towards-st-lucy-church",
           "route_number_in_source": "1F"
         }
-      }
+      },
+      "through_partner": null,
+      "return_kind": "different_road",
+      "return_partner": "transportboard:188",
+      "return_overlap": 0.31
     },
     {
       "id": "transportboard:12",
@@ -18611,7 +18890,11 @@
           "url": "https://transit246.com/routes/princess-alice-terminal-to-st-albans",
           "route_number_in_source": "1G"
         }
-      }
+      },
+      "through_partner": null,
+      "return_kind": "reverse",
+      "return_partner": "transportboard:172",
+      "return_overlap": 0.84
     },
     {
       "id": "transportboard:172",
@@ -18957,7 +19240,11 @@
           "url": "https://transit246.com/routes/st-albans-to-princess-alice-terninal",
           "route_number_in_source": "1G"
         }
-      }
+      },
+      "through_partner": null,
+      "return_kind": "reverse",
+      "return_partner": "transportboard:12",
+      "return_overlap": 0.84
     },
     {
       "id": "transportboard:490",
@@ -19217,7 +19504,11 @@
           "url": "https://transit246.com/routes/westmoreland-to-princess-alice-terminal",
           "route_number_in_source": "1P"
         }
-      }
+      },
+      "through_partner": null,
+      "return_kind": "reverse",
+      "return_partner": "transportboard:489",
+      "return_overlap": 0.8
     },
     {
       "id": "transportboard:489",
@@ -19491,7 +19782,11 @@
           "url": "https://transit246.com/routes/princess-alice-terninal-to-porters-westmoreand",
           "route_number_in_source": "1P"
         }
-      }
+      },
+      "through_partner": null,
+      "return_kind": "reverse",
+      "return_partner": "transportboard:490",
+      "return_overlap": 0.8
     },
     {
       "id": "transportboard:524",
@@ -19689,7 +19984,11 @@
           "url": "https://transit246.com/routes/fairchild-street-terminal-towards-speightstown-terminal",
           "route_number_in_source": "1SA"
         }
-      }
+      },
+      "through_partner": null,
+      "return_kind": "different_road",
+      "return_partner": "transportboard:525",
+      "return_overlap": 0.27
     },
     {
       "id": "transportboard:525",
@@ -19903,7 +20202,11 @@
           "url": "https://transit246.com/routes/speightstown-terminal-towards-fairchild-street-terminal",
           "route_number_in_source": "1SA"
         }
-      }
+      },
+      "through_partner": null,
+      "return_kind": "different_road",
+      "return_partner": "transportboard:524",
+      "return_overlap": 0.27
     },
     {
       "id": "transportboard:13",
@@ -20271,7 +20574,11 @@
           "url": "https://transit246.com/routes/princess-alice-terminal-towards-rock-hall",
           "route_number_in_source": "2"
         }
-      }
+      },
+      "through_partner": null,
+      "return_kind": "reverse",
+      "return_partner": "transportboard:165",
+      "return_overlap": 0.61
     },
     {
       "id": "transportboard:165",
@@ -20621,7 +20928,11 @@
           "url": "https://transit246.com/routes/rock-hall-towards-princess-alice-terminal",
           "route_number_in_source": "2"
         }
-      }
+      },
+      "through_partner": null,
+      "return_kind": "reverse",
+      "return_partner": "transportboard:13",
+      "return_overlap": 0.61
     },
     {
       "id": "transportboard:109",
@@ -20853,7 +21164,11 @@
           "url": "https://transit246.com/routes/fairchild-sreet-terminal-to-howells-ivy",
           "route_number_in_source": "20"
         }
-      }
+      },
+      "through_partner": null,
+      "return_kind": "reverse",
+      "return_partner": "transportboard:150",
+      "return_overlap": 0.9
     },
     {
       "id": "transportboard:150",
@@ -21087,7 +21402,11 @@
           "url": "https://transit246.com/routes/howells-ivy-towards-fairchild-street-terminal",
           "route_number_in_source": "20"
         }
-      }
+      },
+      "through_partner": null,
+      "return_kind": "reverse",
+      "return_partner": "transportboard:109",
+      "return_overlap": 0.9
     },
     {
       "id": "transportboard:153",
@@ -21291,7 +21610,12 @@
           "url": "https://transit246.com/routes/jaskson-to-princess-alice-terminal",
           "route_number_in_source": "22"
         }
-      }
+      },
+      "through_partner": null,
+      "return_kind": "none",
+      "return_partner": null,
+      "return_overlap": null,
+      "return_evidence": null
     },
     {
       "id": "transportboard:146",
@@ -21539,7 +21863,11 @@
           "url": "https://transit246.com/routes/eden-lodge-towards-princess-alice-terminal",
           "route_number_in_source": "22A"
         }
-      }
+      },
+      "through_partner": null,
+      "return_kind": "reverse",
+      "return_partner": "transportboard:57",
+      "return_overlap": 0.89
     },
     {
       "id": "transportboard:57",
@@ -21782,7 +22110,11 @@
           "url": "https://transit246.com/routes/princess-alice-terminal-to-eden-lodge",
           "route_number_in_source": "22A"
         }
-      }
+      },
+      "through_partner": null,
+      "return_kind": "reverse",
+      "return_partner": "transportboard:146",
+      "return_overlap": 0.89
     },
     {
       "id": "transportboard:122",
@@ -22014,7 +22346,11 @@
           "url": "https://transit246.com/routes/holders-hill-towards-princess-alice-terminal",
           "route_number_in_source": "23"
         }
-      }
+      },
+      "through_partner": null,
+      "return_kind": "different_road",
+      "return_partner": "transportboard:58",
+      "return_overlap": 0.39
     },
     {
       "id": "transportboard:58",
@@ -22271,7 +22607,11 @@
           "url": "https://transit246.com/routes/princess-alice-terminal-towards-holders-hill",
           "route_number_in_source": "23"
         }
-      }
+      },
+      "through_partner": null,
+      "return_kind": "different_road",
+      "return_partner": "transportboard:122",
+      "return_overlap": 0.39
     },
     {
       "id": "transportboard:59",
@@ -22521,7 +22861,11 @@
           "url": "https://transit246.com/routes/princess-alice-terminal-towards-wanstead",
           "route_number_in_source": "24"
         }
-      }
+      },
+      "through_partner": null,
+      "return_kind": "reverse",
+      "return_partner": "transportboard:177",
+      "return_overlap": 0.65
     },
     {
       "id": "transportboard:177",
@@ -22789,7 +23133,11 @@
           "url": "https://transit246.com/routes/wanstead-towards-princess-alice-terminal",
           "route_number_in_source": "24"
         }
-      }
+      },
+      "through_partner": null,
+      "return_kind": "reverse",
+      "return_partner": "transportboard:59",
+      "return_overlap": 0.65
     },
     {
       "id": "transportboard:143",
@@ -22985,7 +23333,11 @@
           "url": "https://transit246.com/routes/deacon-s-road-to-princess-alice-terminal",
           "route_number_in_source": "25"
         }
-      }
+      },
+      "through_partner": null,
+      "return_kind": "reverse",
+      "return_partner": "transportboard:61",
+      "return_overlap": 0.79
     },
     {
       "id": "transportboard:61",
@@ -23199,7 +23551,11 @@
           "url": "https://transit246.com/routes/princess-alice-terminal-to-deacon-s-road",
           "route_number_in_source": "25"
         }
-      }
+      },
+      "through_partner": null,
+      "return_kind": "reverse",
+      "return_partner": "transportboard:143",
+      "return_overlap": 0.79
     },
     {
       "id": "transportboard:482",
@@ -23565,7 +23921,12 @@
           "url": "https://transit246.com/routes/princess-alice-terminal-to-cave-hill-grazettes",
           "route_number_in_source": "25A"
         }
-      }
+      },
+      "through_partner": null,
+      "return_kind": "none",
+      "return_partner": null,
+      "return_overlap": null,
+      "return_evidence": null
     },
     {
       "id": "transportboard:140",
@@ -23903,7 +24264,11 @@
           "url": "https://transit246.com/routes/college-savannah-towards-oistins",
           "route_number_in_source": "26"
         }
-      }
+      },
+      "through_partner": null,
+      "return_kind": "reverse",
+      "return_partner": "transportboard:55",
+      "return_overlap": 0.69
     },
     {
       "id": "transportboard:55",
@@ -24249,7 +24614,11 @@
           "url": "https://transit246.com/routes/oistins-towards-college-savannah",
           "route_number_in_source": "26"
         }
-      }
+      },
+      "through_partner": null,
+      "return_kind": "reverse",
+      "return_partner": "transportboard:140",
+      "return_overlap": 0.69
     },
     {
       "id": "transportboard:68",
@@ -24741,7 +25110,11 @@
           "url": "https://transit246.com/routes/airport-towards-speightstown-terminal",
           "route_number_in_source": "27"
         }
-      }
+      },
+      "through_partner": null,
+      "return_kind": "reverse",
+      "return_partner": "transportboard:67",
+      "return_overlap": 0.73
     },
     {
       "id": "transit246:kirtons-to-speightstown-terminal",
@@ -25202,7 +25575,11 @@
           "url": "https://transit246.com/routes/kirtons-to-speightstown-terminal",
           "route_number_in_source": "27"
         }
-      }
+      },
+      "through_partner": null,
+      "return_kind": "reverse",
+      "return_partner": "transportboard:67",
+      "return_overlap": 0.67
     },
     {
       "id": "transportboard:66",
@@ -25636,7 +26013,11 @@
           "url": "https://transit246.com/routes/kirtons-towards-speightstown-terminal",
           "route_number_in_source": "27"
         }
-      }
+      },
+      "through_partner": null,
+      "return_kind": "reverse",
+      "return_partner": "transportboard:67",
+      "return_overlap": 1.0
     },
     {
       "id": "transportboard:532",
@@ -26106,7 +26487,11 @@
           "url": "https://transit246.com/routes/long-bay-to-speightstown-terminal",
           "route_number_in_source": "27"
         }
-      }
+      },
+      "through_partner": null,
+      "return_kind": "reverse",
+      "return_partner": "transportboard:67",
+      "return_overlap": 0.62
     },
     {
       "id": "transportboard:54",
@@ -26562,7 +26947,11 @@
           "url": "https://transit246.com/routes/oistins-towards-speightstown-terminal",
           "route_number_in_source": "27"
         }
-      }
+      },
+      "through_partner": null,
+      "return_kind": "reverse",
+      "return_partner": "transportboard:53",
+      "return_overlap": 0.83
     },
     {
       "id": "transportboard:65",
@@ -27004,7 +27393,11 @@
           "url": "https://transit246.com/routes/silver-sands-to-speightstown-bus-terminal",
           "route_number_in_source": "27"
         }
-      }
+      },
+      "through_partner": null,
+      "return_kind": "reverse",
+      "return_partner": "transportboard:53",
+      "return_overlap": 0.61
     },
     {
       "id": "transportboard:69",
@@ -27472,7 +27865,11 @@
           "url": "https://transit246.com/routes/speightstown-terminal-towards-airport",
           "route_number_in_source": "27"
         }
-      }
+      },
+      "through_partner": null,
+      "return_kind": "reverse",
+      "return_partner": "transportboard:68",
+      "return_overlap": 0.71
     },
     {
       "id": "transportboard:67",
@@ -27930,7 +28327,11 @@
           "url": "https://transit246.com/routes/speightstown-terminal-towards-kirtons",
           "route_number_in_source": "27"
         }
-      }
+      },
+      "through_partner": null,
+      "return_kind": "reverse",
+      "return_partner": "transportboard:66",
+      "return_overlap": 1.0
     },
     {
       "id": "transportboard:53",
@@ -28440,7 +28841,11 @@
           "url": "https://transit246.com/routes/speightstown-terminal-towards-oistins",
           "route_number_in_source": "27"
         }
-      }
+      },
+      "through_partner": null,
+      "return_kind": "reverse",
+      "return_partner": "transportboard:54",
+      "return_overlap": 0.83
     },
     {
       "id": "transportboard:71",
@@ -28852,7 +29257,11 @@
           "url": "https://transit246.com/routes/speightstown-terminal-towards-silver-sands",
           "route_number_in_source": "27"
         }
-      }
+      },
+      "through_partner": null,
+      "return_kind": "reverse",
+      "return_partner": "transportboard:68",
+      "return_overlap": 0.7
     },
     {
       "id": "transportboard:470",
@@ -29330,6 +29739,16 @@
           "url": "https://transit246.com/routes/wanstead-to-sam-lord-s-castle",
           "route_number_in_source": "27D"
         }
+      },
+      "through_partner": null,
+      "return_kind": "none",
+      "return_partner": null,
+      "return_overlap": null,
+      "return_evidence": {
+        "kind": "reverse_under_another_number",
+        "route_id": "transportboard:532",
+        "route_number": "27",
+        "overlap": 0.51
       }
     },
     {
@@ -29672,6 +30091,16 @@
           "url": "https://transit246.com/routes/wanstead-to-oistins",
           "route_number_in_source": "27E"
         }
+      },
+      "through_partner": null,
+      "return_kind": "none",
+      "return_partner": null,
+      "return_overlap": null,
+      "return_evidence": {
+        "kind": "reverse_under_another_number",
+        "route_id": "transportboard:178",
+        "route_number": "32",
+        "overlap": 0.52
       }
     },
     {
@@ -29982,7 +30411,11 @@
           "url": "https://transit246.com/routes/redmans-village-towards-oistins-cross-country",
           "route_number_in_source": "27E"
         }
-      }
+      },
+      "through_partner": "transportboard:494",
+      "return_kind": "through",
+      "return_partner": "transportboard:494",
+      "return_overlap": null
     },
     {
       "id": "transportboard:203",
@@ -30326,7 +30759,11 @@
           "url": "https://transit246.com/routes/oistins-terminal-to-st-george-church",
           "route_number_in_source": "28"
         }
-      }
+      },
+      "through_partner": null,
+      "return_kind": "different_road",
+      "return_partner": "transportboard:202",
+      "return_overlap": 0.08
     },
     {
       "id": "transportboard:202",
@@ -30640,7 +31077,11 @@
           "url": "https://transit246.com/routes/st-george-church-towards-oistins",
           "route_number_in_source": "28"
         }
-      }
+      },
+      "through_partner": null,
+      "return_kind": "different_road",
+      "return_partner": "transportboard:203",
+      "return_overlap": 0.08
     },
     {
       "id": "transportboard:166",
@@ -30906,7 +31347,11 @@
           "url": "https://transit246.com/routes/rock-hall-towards-speightstown-terminal",
           "route_number_in_source": "29"
         }
-      }
+      },
+      "through_partner": null,
+      "return_kind": "reverse",
+      "return_partner": "transportboard:52",
+      "return_overlap": 0.84
     },
     {
       "id": "transportboard:52",
@@ -31170,7 +31615,11 @@
           "url": "https://transit246.com/routes/speightstown-terminal-towards-rock-hall",
           "route_number_in_source": "29"
         }
-      }
+      },
+      "through_partner": null,
+      "return_kind": "reverse",
+      "return_partner": "transportboard:166",
+      "return_overlap": 0.84
     },
     {
       "id": "transportboard:14",
@@ -31515,7 +31964,11 @@
           "url": "https://transit246.com/routes/princess-alice-terminal-to-rock-dundo",
           "route_number_in_source": "2A"
         }
-      }
+      },
+      "through_partner": null,
+      "return_kind": "different_road",
+      "return_partner": "transportboard:164",
+      "return_overlap": 0.49
     },
     {
       "id": "transportboard:164",
@@ -31777,7 +32230,11 @@
           "url": "https://transit246.com/routes/rock-dundo-towards-princess-alice-terminal",
           "route_number_in_source": "2A"
         }
-      }
+      },
+      "through_partner": null,
+      "return_kind": "different_road",
+      "return_partner": "transportboard:14",
+      "return_overlap": 0.49
     },
     {
       "id": "transportboard:15",
@@ -32174,7 +32631,11 @@
           "url": "https://transit246.com/routes/princess-alice-terminal-towards-st-andrew-s-church",
           "route_number_in_source": "3"
         }
-      }
+      },
+      "through_partner": null,
+      "return_kind": "reverse",
+      "return_partner": "transportboard:173",
+      "return_overlap": 0.82
     },
     {
       "id": "transportboard:173",
@@ -32584,7 +33045,11 @@
           "url": "https://transit246.com/routes/st-andrew-s-church-towards-princess-alice-terminal",
           "route_number_in_source": "3"
         }
-      }
+      },
+      "through_partner": null,
+      "return_kind": "reverse",
+      "return_partner": "transportboard:15",
+      "return_overlap": 0.82
     },
     {
       "id": "transportboard:51",
@@ -32978,7 +33443,11 @@
           "url": "https://transit246.com/routes/rock-dundo-towards-silver-sands",
           "route_number_in_source": "30A"
         }
-      }
+      },
+      "through_partner": null,
+      "return_kind": "different_road",
+      "return_partner": "transportboard:455",
+      "return_overlap": 0.52
     },
     {
       "id": "transportboard:455",
@@ -33338,7 +33807,11 @@
           "url": "https://transit246.com/routes/silver-sands-towards-rock-dundo",
           "route_number_in_source": "30A"
         }
-      }
+      },
+      "through_partner": null,
+      "return_kind": "different_road",
+      "return_partner": "transportboard:51",
+      "return_overlap": 0.52
     },
     {
       "id": "transportboard:170",
@@ -33648,7 +34121,11 @@
           "url": "https://transit246.com/routes/silver-sands-towards-st-george-church",
           "route_number_in_source": "31"
         }
-      }
+      },
+      "through_partner": null,
+      "return_kind": "different_road",
+      "return_partner": "transportboard:50",
+      "return_overlap": 0.52
     },
     {
       "id": "transportboard:50",
@@ -33956,7 +34433,11 @@
           "url": "https://transit246.com/routes/st-george-church-towards-silver-sands",
           "route_number_in_source": "31"
         }
-      }
+      },
+      "through_partner": null,
+      "return_kind": "different_road",
+      "return_partner": "transportboard:170",
+      "return_overlap": 0.52
     },
     {
       "id": "transportboard:468",
@@ -34474,7 +34955,11 @@
           "url": "https://transit246.com/routes/oistins-towards-rock-hall",
           "route_number_in_source": "31A"
         }
-      }
+      },
+      "through_partner": null,
+      "return_kind": "reverse",
+      "return_partner": "transportboard:467",
+      "return_overlap": null
     },
     {
       "id": "transportboard:467",
@@ -34504,7 +34989,11 @@
           "bus_id": 467,
           "name": "Rock Hall / Silver Sands"
         }
-      }
+      },
+      "through_partner": null,
+      "return_kind": "reverse",
+      "return_partner": "transportboard:468",
+      "return_overlap": null
     },
     {
       "id": "transportboard:178",
@@ -34934,7 +35423,11 @@
           "url": "https://transit246.com/routes/silver-sands-to-white-hill",
           "route_number_in_source": "32"
         }
-      }
+      },
+      "through_partner": "transportboard:49",
+      "return_kind": "through",
+      "return_partner": "transportboard:49",
+      "return_overlap": null
     },
     {
       "id": "transportboard:49",
@@ -34965,7 +35458,12 @@
           "bus_id": 49,
           "name": "White Hill/Silver Sands"
         }
-      }
+      },
+      "through_partner": null,
+      "return_kind": "none",
+      "return_partner": null,
+      "return_overlap": null,
+      "return_evidence": null
     },
     {
       "id": "transportboard:48",
@@ -35299,6 +35797,13 @@
           "url": "https://transit246.com/routes/city-circle",
           "route_number_in_source": "33"
         }
+      },
+      "through_partner": null,
+      "return_kind": "none",
+      "return_partner": null,
+      "return_overlap": null,
+      "return_evidence": {
+        "kind": "declared_loop"
       }
     },
     {
@@ -35353,6 +35858,13 @@
           "bus_id": 553,
           "name": "Southern Circle"
         }
+      },
+      "through_partner": null,
+      "return_kind": "none",
+      "return_partner": null,
+      "return_overlap": null,
+      "return_evidence": {
+        "kind": "declared_loop"
       }
     },
     {
@@ -35684,7 +36196,11 @@
           "url": "https://transit246.com/routes/princess-alice-terminal-to-white-hill",
           "route_number_in_source": "3A"
         }
-      }
+      },
+      "through_partner": null,
+      "return_kind": "reverse",
+      "return_partner": "transportboard:179",
+      "return_overlap": 0.62
     },
     {
       "id": "transportboard:179",
@@ -35976,7 +36492,11 @@
           "url": "https://transit246.com/routes/white-hill-towards-princess-alice-terminal",
           "route_number_in_source": "3A"
         }
-      }
+      },
+      "through_partner": null,
+      "return_kind": "reverse",
+      "return_partner": "transportboard:16",
+      "return_overlap": 0.62
     },
     {
       "id": "transit246:princess-alice-terminal-towards-grantley-adams-secondary-school",
@@ -36083,7 +36603,12 @@
           "url": "https://transit246.com/routes/princess-alice-terminal-towards-grantley-adams-secondary-school",
           "route_number_in_source": "4"
         }
-      }
+      },
+      "through_partner": null,
+      "return_kind": "none",
+      "return_partner": null,
+      "return_overlap": null,
+      "return_evidence": null
     },
     {
       "id": "transportboard:17",
@@ -36471,7 +36996,11 @@
           "url": "https://transit246.com/routes/princess-alice-terminal-towards-shorey-village",
           "route_number_in_source": "4"
         }
-      }
+      },
+      "through_partner": null,
+      "return_kind": "different_road",
+      "return_partner": "transportboard:169",
+      "return_overlap": 0.43
     },
     {
       "id": "transportboard:169",
@@ -36877,7 +37406,11 @@
           "url": "https://transit246.com/routes/shorey-village-towards-princess-alice-terminal",
           "route_number_in_source": "4"
         }
-      }
+      },
+      "through_partner": null,
+      "return_kind": "different_road",
+      "return_partner": "transportboard:17",
+      "return_overlap": 0.43
     },
     {
       "id": "transportboard:72",
@@ -37178,7 +37711,11 @@
           "url": "https://transit246.com/routes/princess-alice-terminal-towards-sturges",
           "route_number_in_source": "4A"
         }
-      }
+      },
+      "through_partner": null,
+      "return_kind": "different_road",
+      "return_partner": "transportboard:175",
+      "return_overlap": 0.4
     },
     {
       "id": "transportboard:175",
@@ -37544,7 +38081,11 @@
           "url": "https://transit246.com/routes/sturges-towards-princess-alice-terminal",
           "route_number_in_source": "4A"
         }
-      }
+      },
+      "through_partner": null,
+      "return_kind": "different_road",
+      "return_partner": "transportboard:72",
+      "return_overlap": 0.4
     },
     {
       "id": "transportboard:568",
@@ -37860,7 +38401,11 @@
           "url": "https://transit246.com/routes/baxter-s-bridge-towards-princess-alice-bus-terminal",
           "route_number_in_source": "4BX"
         }
-      }
+      },
+      "through_partner": null,
+      "return_kind": "reverse",
+      "return_partner": "transportboard:567",
+      "return_overlap": 1.0
     },
     {
       "id": "transportboard:567",
@@ -38175,7 +38720,11 @@
           "url": "https://transit246.com/routes/princess-alice-bus-terminal-towards-baxter-s-bridge",
           "route_number_in_source": "4BX"
         }
-      }
+      },
+      "through_partner": null,
+      "return_kind": "reverse",
+      "return_partner": "transportboard:568",
+      "return_overlap": 1.0
     },
     {
       "id": "transportboard:46",
@@ -38387,7 +38936,12 @@
           "url": "https://transit246.com/routes/princess-alice-bus-terminal-to-jackson-warrens-shop-hill",
           "route_number_in_source": "50"
         }
-      }
+      },
+      "through_partner": null,
+      "return_kind": "none",
+      "return_partner": null,
+      "return_overlap": null,
+      "return_evidence": null
     },
     {
       "id": "transportboard:138",
@@ -38572,7 +39126,12 @@
           "url": "https://transit246.com/routes/bridgetown-shuttle-fairchild-street-terminal-towards-princess-alice-terminal",
           "route_number_in_source": "51"
         }
-      }
+      },
+      "through_partner": null,
+      "return_kind": "none",
+      "return_partner": null,
+      "return_overlap": null,
+      "return_evidence": null
     },
     {
       "id": "transportboard:111",
@@ -38963,7 +39522,11 @@
           "url": "https://transit246.com/routes/abc-highway-oistins-terminal-to-speightstown-terminal",
           "route_number_in_source": "54-R"
         }
-      }
+      },
+      "through_partner": null,
+      "return_kind": "different_road",
+      "return_partner": "transportboard:110",
+      "return_overlap": 0.5
     },
     {
       "id": "transportboard:110",
@@ -39297,7 +39860,11 @@
           "url": "https://transit246.com/routes/abc-highway-speightstown-terminal-to-oistins",
           "route_number_in_source": "54"
         }
-      }
+      },
+      "through_partner": null,
+      "return_kind": "different_road",
+      "return_partner": "transportboard:111",
+      "return_overlap": 0.5
     },
     {
       "id": "transportboard:547",
@@ -39647,7 +40214,11 @@
           "url": "https://transit246.com/routes/airport-towards-speightstown-terminal-via-abc-highway",
           "route_number_in_source": "54C-R"
         }
-      }
+      },
+      "through_partner": null,
+      "return_kind": "reverse",
+      "return_partner": "transportboard:549",
+      "return_overlap": 0.9
     },
     {
       "id": "transportboard:549",
@@ -40013,7 +40584,11 @@
           "url": "https://transit246.com/routes/speightstown-terminal-towards-airport-via-coverley",
           "route_number_in_source": "54C"
         }
-      }
+      },
+      "through_partner": null,
+      "return_kind": "reverse",
+      "return_partner": "transportboard:547",
+      "return_overlap": 0.9
     },
     {
       "id": "transportboard:472",
@@ -40243,7 +40818,11 @@
           "url": "https://transit246.com/routes/warrens-via-six-roads-to-wellhouse",
           "route_number_in_source": "55"
         }
-      }
+      },
+      "through_partner": null,
+      "return_kind": "reverse",
+      "return_partner": "transportboard:471",
+      "return_overlap": 0.95
     },
     {
       "id": "transportboard:471",
@@ -40465,7 +41044,11 @@
           "url": "https://transit246.com/routes/wellhouse-to-warrens",
           "route_number_in_source": "55"
         }
-      }
+      },
+      "through_partner": null,
+      "return_kind": "reverse",
+      "return_partner": "transportboard:472",
+      "return_overlap": 0.95
     },
     {
       "id": "transportboard:544",
@@ -40831,7 +41414,11 @@
           "url": "https://transit246.com/routes/bayleys-primary-school-towards-holetown",
           "route_number_in_source": "56"
         }
-      }
+      },
+      "through_partner": null,
+      "return_kind": "reverse",
+      "return_partner": "transportboard:543",
+      "return_overlap": 0.79
     },
     {
       "id": "transportboard:543",
@@ -41221,7 +41808,11 @@
           "url": "https://transit246.com/routes/holetown-towards-bayleys-primary-school",
           "route_number_in_source": "56"
         }
-      }
+      },
+      "through_partner": null,
+      "return_kind": "reverse",
+      "return_partner": "transportboard:544",
+      "return_overlap": 0.79
     },
     {
       "id": "transportboard:477",
@@ -41523,7 +42114,11 @@
           "url": "https://transit246.com/routes/bridgetown-towards-warrens",
           "route_number_in_source": "57"
         }
-      }
+      },
+      "through_partner": null,
+      "return_kind": "reverse",
+      "return_partner": "transportboard:478",
+      "return_overlap": 0.68
     },
     {
       "id": "transportboard:478",
@@ -41833,7 +42428,11 @@
           "url": "https://transit246.com/routes/warrens-towards-bridgetown",
           "route_number_in_source": "57"
         }
-      }
+      },
+      "through_partner": null,
+      "return_kind": "reverse",
+      "return_partner": "transportboard:477",
+      "return_overlap": 0.68
     },
     {
       "id": "transportboard:475",
@@ -42033,7 +42632,11 @@
           "url": "https://transit246.com/routes/six-roads-to-warrens",
           "route_number_in_source": "58"
         }
-      }
+      },
+      "through_partner": null,
+      "return_kind": "reverse",
+      "return_partner": "transportboard:476",
+      "return_overlap": 0.95
     },
     {
       "id": "transportboard:476",
@@ -42241,7 +42844,11 @@
           "url": "https://transit246.com/routes/warrens-to-six-roads-via-st-george-church",
           "route_number_in_source": "58"
         }
-      }
+      },
+      "through_partner": null,
+      "return_kind": "reverse",
+      "return_partner": "transportboard:475",
+      "return_overlap": 0.95
     },
     {
       "id": "transportboard:536",
@@ -42487,6 +43094,13 @@
           "url": "https://transit246.com/routes/speightstown-bus-terminal-to-warrens-loop",
           "route_number_in_source": "59"
         }
+      },
+      "through_partner": null,
+      "return_kind": "none",
+      "return_partner": null,
+      "return_overlap": null,
+      "return_evidence": {
+        "kind": "declared_loop"
       }
     },
     {
@@ -42521,7 +43135,12 @@
           "bus_id": 124,
           "name": "Airy Hill"
         }
-      }
+      },
+      "through_partner": null,
+      "return_kind": "none",
+      "return_partner": null,
+      "return_overlap": null,
+      "return_evidence": null
     },
     {
       "id": "transportboard:133",
@@ -42833,7 +43452,11 @@
           "url": "https://transit246.com/routes/chalky-mount-towards-fairchild-street-terminal",
           "route_number_in_source": "5C"
         }
-      }
+      },
+      "through_partner": null,
+      "return_kind": "reverse",
+      "return_partner": "transportboard:20",
+      "return_overlap": 0.65
     },
     {
       "id": "transportboard:20",
@@ -43131,7 +43754,11 @@
           "url": "https://transit246.com/routes/fairchild-street-terminal-towards-chalky-mount",
           "route_number_in_source": "5C"
         }
-      }
+      },
+      "through_partner": null,
+      "return_kind": "reverse",
+      "return_partner": "transportboard:133",
+      "return_overlap": 0.65
     },
     {
       "id": "transportboard:19",
@@ -43419,7 +44046,11 @@
           "url": "https://transit246.com/routes/fairchild-street-terminal-towards-sugar-hill",
           "route_number_in_source": "5G"
         }
-      }
+      },
+      "through_partner": null,
+      "return_kind": "reverse",
+      "return_partner": "transportboard:176",
+      "return_overlap": 0.77
     },
     {
       "id": "transportboard:176",
@@ -43735,7 +44366,11 @@
           "url": "https://transit246.com/routes/sugar-hill-towards-fairchild-street-terminal",
           "route_number_in_source": "5G"
         }
-      }
+      },
+      "through_partner": null,
+      "return_kind": "reverse",
+      "return_partner": "transportboard:19",
+      "return_overlap": 0.77
     },
     {
       "id": "transportboard:125",
@@ -44083,7 +44718,11 @@
           "url": "https://transit246.com/routes/bathsheba-towards-fairchild-street-terminal",
           "route_number_in_source": "6"
         }
-      }
+      },
+      "through_partner": null,
+      "return_kind": "reverse",
+      "return_partner": "transportboard:22",
+      "return_overlap": 0.77
     },
     {
       "id": "transportboard:22",
@@ -44433,7 +45072,11 @@
           "url": "https://transit246.com/routes/fairchild-street-terminal-towards-bathsheba",
           "route_number_in_source": "6"
         }
-      }
+      },
+      "through_partner": null,
+      "return_kind": "reverse",
+      "return_partner": "transportboard:125",
+      "return_overlap": 0.77
     },
     {
       "id": "transportboard:546",
@@ -44697,7 +45340,11 @@
           "url": "https://transit246.com/routes/bridgefield-towards-oistins-via-green-gill",
           "route_number_in_source": "60"
         }
-      }
+      },
+      "through_partner": null,
+      "return_kind": "reverse",
+      "return_partner": "transportboard:545",
+      "return_overlap": 1.0
     },
     {
       "id": "transportboard:545",
@@ -44961,7 +45608,11 @@
           "url": "https://transit246.com/routes/oistins-towards-bridgefield-via-green-gill",
           "route_number_in_source": "60"
         }
-      }
+      },
+      "through_partner": null,
+      "return_kind": "reverse",
+      "return_partner": "transportboard:546",
+      "return_overlap": 1.0
     },
     {
       "id": "transportboard:562",
@@ -45016,7 +45667,11 @@
           "bus_id": 562,
           "name": "Gall Hill to Six Roads"
         }
-      }
+      },
+      "through_partner": null,
+      "return_kind": "reverse",
+      "return_partner": "transportboard:561",
+      "return_overlap": null
     },
     {
       "id": "transportboard:561",
@@ -45071,7 +45726,11 @@
           "bus_id": 561,
           "name": "Six Roads to Gall Hill"
         }
-      }
+      },
+      "through_partner": null,
+      "return_kind": "reverse",
+      "return_partner": "transportboard:562",
+      "return_overlap": null
     },
     {
       "id": "transportboard:23",
@@ -45419,7 +46078,11 @@
           "url": "https://transit246.com/routes/fairchild-street-terminal-to-martin-s-bay",
           "route_number_in_source": "6A"
         }
-      }
+      },
+      "through_partner": null,
+      "return_kind": "different_road",
+      "return_partner": "transportboard:160",
+      "return_overlap": 0.59
     },
     {
       "id": "transportboard:160",
@@ -45727,7 +46390,11 @@
           "url": "https://transit246.com/routes/martin-s-bay-to-fairchild-street-terminal",
           "route_number_in_source": "6A"
         }
-      }
+      },
+      "through_partner": null,
+      "return_kind": "different_road",
+      "return_partner": "transportboard:23",
+      "return_overlap": 0.59
     },
     {
       "id": "transportboard:136",
@@ -45941,7 +46608,11 @@
           "url": "https://transit246.com/routes/clifton-hall-towards-fairchild-street-terminal",
           "route_number_in_source": "6C"
         }
-      }
+      },
+      "through_partner": null,
+      "return_kind": "reverse",
+      "return_partner": "transportboard:24",
+      "return_overlap": 0.71
     },
     {
       "id": "transportboard:24",
@@ -46171,7 +46842,11 @@
           "url": "https://transit246.com/routes/fairchild-street-terminal-towards-clifton-hall",
           "route_number_in_source": "6C"
         }
-      }
+      },
+      "through_partner": null,
+      "return_kind": "reverse",
+      "return_partner": "transportboard:136",
+      "return_overlap": 0.71
     },
     {
       "id": "transportboard:25",
@@ -46619,7 +47294,11 @@
           "url": "https://transit246.com/routes/fairchild-street-terminal-towards-sargeant-street",
           "route_number_in_source": "7"
         }
-      }
+      },
+      "through_partner": null,
+      "return_kind": "reverse",
+      "return_partner": "transportboard:168",
+      "return_overlap": 0.77
     },
     {
       "id": "transportboard:168",
@@ -47021,7 +47700,11 @@
           "url": "https://transit246.com/routes/sargeant-street-towards-fairchild-street-terminal",
           "route_number_in_source": "7"
         }
-      }
+      },
+      "through_partner": null,
+      "return_kind": "reverse",
+      "return_partner": "transportboard:25",
+      "return_overlap": 0.77
     },
     {
       "id": "transportboard:131",
@@ -47369,7 +48052,11 @@
           "url": "https://transit246.com/routes/bowmanston-to-fairchild-street",
           "route_number_in_source": "7A"
         }
-      }
+      },
+      "through_partner": null,
+      "return_kind": "reverse",
+      "return_partner": "transportboard:26",
+      "return_overlap": 0.72
     },
     {
       "id": "transportboard:26",
@@ -47739,7 +48426,11 @@
           "url": "https://transit246.com/routes/fairchild-street-to-bowmanston",
           "route_number_in_source": "7A"
         }
-      }
+      },
+      "through_partner": null,
+      "return_kind": "reverse",
+      "return_partner": "transportboard:131",
+      "return_overlap": 0.72
     },
     {
       "id": "transportboard:107",
@@ -48031,7 +48722,11 @@
           "url": "https://transit246.com/routes/bath-towards-princess-alice-terminal",
           "route_number_in_source": "7B"
         }
-      }
+      },
+      "through_partner": null,
+      "return_kind": "reverse",
+      "return_partner": "transportboard:106",
+      "return_overlap": 0.81
     },
     {
       "id": "transportboard:106",
@@ -48305,7 +49000,11 @@
           "url": "https://transit246.com/routes/princess-alice-terminal-towards-bath",
           "route_number_in_source": "7B"
         }
-      }
+      },
+      "through_partner": null,
+      "return_kind": "reverse",
+      "return_partner": "transportboard:107",
+      "return_overlap": 0.81
     },
     {
       "id": "transportboard:121",
@@ -48579,6 +49278,16 @@
           "url": "https://transit246.com/routes/greens-st-judes-towards-fairchild-street-terminal",
           "route_number_in_source": "8AB"
         }
+      },
+      "through_partner": null,
+      "return_kind": "none",
+      "return_partner": null,
+      "return_overlap": null,
+      "return_evidence": {
+        "kind": "reverse_under_another_number",
+        "route_id": "transportboard:30",
+        "route_number": "8B",
+        "overlap": 0.5
       }
     },
     {
@@ -48861,7 +49570,11 @@
           "url": "https://transit246.com/routes/fairchild-street-terminal-towards-workmans",
           "route_number_in_source": "8B"
         }
-      }
+      },
+      "through_partner": null,
+      "return_kind": "reverse",
+      "return_partner": "transportboard:180",
+      "return_overlap": 0.7
     },
     {
       "id": "transportboard:180",
@@ -49151,7 +49864,11 @@
           "url": "https://transit246.com/routes/workmans-towards-fairchild-street-terminal",
           "route_number_in_source": "8B"
         }
-      }
+      },
+      "through_partner": null,
+      "return_kind": "reverse",
+      "return_partner": "transportboard:30",
+      "return_overlap": 0.7
     },
     {
       "id": "transportboard:145",
@@ -49461,7 +50178,11 @@
           "url": "https://transit246.com/routes/drax-hall-to-fairchild-street",
           "route_number_in_source": "8D"
         }
-      }
+      },
+      "through_partner": null,
+      "return_kind": "reverse",
+      "return_partner": "transportboard:27",
+      "return_overlap": 0.77
     },
     {
       "id": "transportboard:27",
@@ -49771,7 +50492,11 @@
           "url": "https://transit246.com/routes/faircild-street-terminal-to-drax-hall",
           "route_number_in_source": "8D"
         }
-      }
+      },
+      "through_partner": null,
+      "return_kind": "reverse",
+      "return_partner": "transportboard:145",
+      "return_overlap": 0.77
     },
     {
       "id": "transportboard:28",
@@ -50029,7 +50754,11 @@
           "url": "https://transit246.com/routes/fairchild-street-bus-terminal-towards-flat-rock",
           "route_number_in_source": "8F"
         }
-      }
+      },
+      "through_partner": null,
+      "return_kind": "reverse",
+      "return_partner": "transportboard:149",
+      "return_overlap": 0.65
     },
     {
       "id": "transportboard:149",
@@ -50275,7 +51004,11 @@
           "url": "https://transit246.com/routes/flat-rock-towards-fairchild-street-terminal",
           "route_number_in_source": "8F"
         }
-      }
+      },
+      "through_partner": null,
+      "return_kind": "reverse",
+      "return_partner": "transportboard:28",
+      "return_overlap": 0.65
     },
     {
       "id": "transportboard:137",
@@ -50669,7 +51402,11 @@
           "url": "https://transit246.com/routes/college-savannah-towards-fairchild-street-terminal",
           "route_number_in_source": "9"
         }
-      }
+      },
+      "through_partner": null,
+      "return_kind": "reverse",
+      "return_partner": "transportboard:31",
+      "return_overlap": 0.74
     },
     {
       "id": "transportboard:31",
@@ -51087,7 +51824,11 @@
           "url": "https://transit246.com/routes/fairchild-street-terminal-towards-college-savannah",
           "route_number_in_source": "9"
         }
-      }
+      },
+      "through_partner": null,
+      "return_kind": "reverse",
+      "return_partner": "transportboard:137",
+      "return_overlap": 0.74
     },
     {
       "id": "transportboard:32",
@@ -51495,7 +52236,11 @@
           "url": "https://transit246.com/routes/fairchild-street-bus-terminal-to-society",
           "route_number_in_source": "9A"
         }
-      }
+      },
+      "through_partner": null,
+      "return_kind": "reverse",
+      "return_partner": "transportboard:171",
+      "return_overlap": 0.77
     },
     {
       "id": "transportboard:171",
@@ -51881,7 +52626,11 @@
           "url": "https://transit246.com/routes/society-to-fairchild-street-bus-terminal",
           "route_number_in_source": "9A"
         }
-      }
+      },
+      "through_partner": null,
+      "return_kind": "reverse",
+      "return_partner": "transportboard:32",
+      "return_overlap": 0.77
     },
     {
       "id": "transportboard:496",
@@ -52149,7 +52898,11 @@
           "url": "https://transit246.com/routes/church-village-towards-fairchild-street-terminal",
           "route_number_in_source": "9C"
         }
-      }
+      },
+      "through_partner": null,
+      "return_kind": "reverse",
+      "return_partner": "transportboard:497",
+      "return_overlap": 0.7
     },
     {
       "id": "transportboard:86",
@@ -52188,7 +52941,11 @@
           "bus_id": 86,
           "name": "Church Village"
         }
-      }
+      },
+      "through_partner": null,
+      "return_kind": "reverse",
+      "return_partner": "transportboard:497",
+      "return_overlap": null
     },
     {
       "id": "transportboard:497",
@@ -52466,7 +53223,11 @@
           "url": "https://transit246.com/routes/fairchild-street-terminal-towards-church-village",
           "route_number_in_source": "9C"
         }
-      }
+      },
+      "through_partner": null,
+      "return_kind": "reverse",
+      "return_partner": "transportboard:496",
+      "return_overlap": 0.7
     },
     {
       "id": "transit246:tasi-edey-village-towards-fairchild-street-terminal",
@@ -52700,7 +53461,11 @@
           "url": "https://transit246.com/routes/tasi-edey-village-towards-fairchild-street-terminal",
           "route_number_in_source": "T11"
         }
-      }
+      },
+      "through_partner": null,
+      "return_kind": "reverse",
+      "return_partner": "transit246:fairchild-street-terminal-to-tasi-edey-village",
+      "return_overlap": 0.61
     }
   ]
 }
