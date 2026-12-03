@@ -11,7 +11,7 @@
 </svelte:head>
 
 <div class="page">
-  <a class="topbar" href="/">BBBR <span>bus routes</span></a>
+  <div class="topbar"><a href="/">BBBR <span>bus routes</span></a><span class="topbar-nav"><a href="/routes/">Routes</a><a href="/stops/">Stops</a></span></div>
   <div class="doc">
     <div class="badge">{route.number}</div>
     <h1>{route.from} → {route.to}</h1>

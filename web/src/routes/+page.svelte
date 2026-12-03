@@ -1,6 +1,6 @@
 <script>
   import { onMount } from 'svelte';
-  import Map from '$lib/Map.svelte';
+  import MapView from '$lib/Map.svelte';
   import { every, plural, span, nearestStop, haversine, walkMinutes } from '$lib/format.js';
 
   const FALLBACK = { lat: 13.0734, lon: -59.584, label: 'Worthing, Christ Church' };
@@ -14,11 +14,17 @@
   let query = $state('');
   let startQuery = $state('');
   let browsingStart = $state(false);
+  let editingDestination = $state(true);
   let journey = $state(null);
   let options = $state([]);
   let error = $state(null);
   let busy = $state(false);
   let mapFailed = $state(false);
+  let placeRows = $state([]);
+  let placeBusy = $state(false);
+
+  const placeCache = new Map();
+  let searchToken = 0;
 
   let startMatches = $derived(
     startQuery.trim()
@@ -35,6 +41,16 @@
           .slice(0, 8)
       : []
   );
+
+  $effect(() => {
+    const text = query.trim();
+    if (text.length < 3) {
+      placeRows = [];
+      return;
+    }
+    const timer = setTimeout(() => lookupPlaces(text), 350);
+    return () => clearTimeout(timer);
+  });
 
   let walks = $derived(journey ? journey.legs.filter((leg) => leg.type === 'walk').length + (from && from.walk_minutes ? 1 : 0) : 0);
 
@@ -122,6 +138,46 @@
     );
   }
 
+  // A typed place name is not a stop: ask MapKit where it is, then use the
+  // stop you would actually walk to from there.
+  async function lookupPlaces(text) {
+    if (typeof window === 'undefined' || !window.mapkit || placeCache.has(text)) {
+      if (placeCache.has(text)) placeRows = placeCache.get(text);
+      return;
+    }
+    const token = ++searchToken;
+    placeBusy = true;
+    try {
+      const region = new window.mapkit.CoordinateRegion(
+        new window.mapkit.Coordinate(13.19, -59.54),
+        new window.mapkit.CoordinateSpan(0.4, 0.34)
+      );
+      const search = new window.mapkit.Search({ region });
+      const result = await new Promise((resolve, reject) => {
+        search.search(text, (error, value) => (error ? reject(error) : resolve(value)));
+      });
+      const seen = new Set();
+      const rows = [];
+      for (const place of (result && result.places) || []) {
+        const coordinate = place.coordinate;
+        if (!coordinate) continue;
+        const { latitude, longitude } = coordinate;
+        if (latitude < 13.0 || latitude > 13.36 || longitude < -59.72 || longitude > -59.38) continue;
+        const stop = nearestStop(stops, latitude, longitude);
+        if (!stop || stop.metres > 1500 || seen.has(stop.id)) continue;
+        seen.add(stop.id);
+        rows.push({ place: place.name, stop, metres: stop.metres, minutes: stop.minutes });
+        if (rows.length >= 4) break;
+      }
+      placeCache.set(text, rows);
+      if (token === searchToken) placeRows = rows;
+    } catch (cause) {
+      if (token === searchToken) placeRows = [];
+    } finally {
+      if (token === searchToken) placeBusy = false;
+    }
+  }
+
   async function plan() {
     if (!from || !to) return;
     if (from.id === to.id) {
@@ -152,10 +208,11 @@
     }
   }
 
-  function chooseDestination(stop) {
-    to = stop;
+  function chooseDestination(stop, place = null) {
+    to = { ...stop, place };
     query = '';
     browsingStart = false;
+    editingDestination = false;
     plan();
   }
 
@@ -185,6 +242,7 @@
     options = [];
     error = null;
     query = '';
+    editingDestination = true;
   }
 </script>
 
@@ -194,11 +252,13 @@
 </svelte:head>
 
 <div class="app">
-  <Map {view} onTap={tapMap} onError={() => (mapFailed = true)} />
+  <MapView {view} onTap={tapMap} onError={() => (mapFailed = true)} />
 
   <div class="chrome">
     <a class="brand" href="/">BBBR <span>bus routes</span></a>
     <div class="chrome-right">
+      <a class="pill-btn" href="/routes/">Routes</a>
+      <a class="pill-btn" href="/stops/">Stops</a>
       <button class="pill-btn" onclick={useMyLocation}>Use my location</button>
     </div>
   </div>
@@ -215,15 +275,26 @@
           </span>
           <span class="slot-change">change</span>
         </button>
-        <label class="slot" class:on={!browsingStart}>
-          <span class="dot end"></span>
-          <input bind:value={query} placeholder="Any stop, or tap the map" />
-          {#if to}
-            <button class="slot-change" onclick={clearDestination}>clear</button>
-          {:else}
-            <span class="slot-change">on the map</span>
-          {/if}
-        </label>
+        {#if to && !editingDestination}
+          <button class="slot on" onclick={() => (editingDestination = true)}>
+            <span class="dot end"></span>
+            <span style="flex:1">
+              <b>{to.name}</b>
+              <small>{to.place ? 'nearest stop to ' + to.place : 'destination'}</small>
+            </span>
+            <span class="slot-change" onclick={(event) => { event.stopPropagation(); clearDestination(); }}>clear</span>
+          </button>
+        {:else}
+          <label class="slot" class:on={!browsingStart}>
+            <span class="dot end"></span>
+            <input bind:value={query} placeholder="Any stop, place, or tap the map" />
+            {#if to}
+              <button class="slot-change" onclick={clearDestination}>clear</button>
+            {:else}
+              <span class="slot-change">on the map</span>
+            {/if}
+          </label>
+        {/if}
       </div>
     </div>
 
@@ -233,7 +304,9 @@
       {/if}
 
       {#if query.trim()}
-        <div class="label">{plural(matches.length, 'stop', 'stops')} <em>tap to plan</em></div>
+        {#if matches.length}
+          <div class="label">{plural(matches.length, 'stop', 'stops')} <em>tap to plan</em></div>
+        {/if}
         {#each matches as stop (stop.id)}
           <button class="row" onclick={() => chooseDestination(stop)}>
             <span class="tag">{stop.numbers.length}</span>
@@ -244,6 +317,24 @@
             <span class="right"></span>
           </button>
         {/each}
+
+        {#if placeRows.length}
+          <div class="label">Near a place <em>nearest stop to it</em></div>
+          {#each placeRows as row (row.stop.id + row.place)}
+            <button class="row" onclick={() => chooseDestination(row.stop, row.place)}>
+              <span class="walkbadge">{row.minutes}<small>min</small></span>
+              <span>
+                <span class="name">{row.place}</span>
+                <span class="meta">nearest stop · {row.stop.name} · {row.metres} m</span>
+              </span>
+              <span class="right"></span>
+            </button>
+          {/each}
+        {:else if placeBusy}
+          <div class="label">Looking for stops near that place</div>
+        {:else if !matches.length}
+          <div class="note"><strong>Nothing found for that.</strong> Try a longer name; place names resolve to the closest stop.</div>
+        {/if}
       {:else if browsingStart}
         <div class="label">Start from <em>any stop, or one near {origin.label}</em></div>
         <div class="searchbox" style="margin-bottom:10px">

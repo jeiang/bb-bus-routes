@@ -40,13 +40,18 @@ either).
 | --- | --- |
 | `crates/core` | loads the merged dataset, round-based search (RAPTOR style), JSON shapes |
 | `crates/server` | `bbbr`: axum API, MapKit tokens, static site |
-| `web` | SvelteKit with adapter-static: planner at `/`, prerendered `/route/:id` and `/stop/:id` |
+| `web` | SvelteKit with adapter-static: planner at `/`, indexes at `/routes` and `/stops`, prerendered `/route/:id` and `/stop/:id` |
 | `prototype/` | the throwaway design prototype the planner's language came from |
 
 Search semantics: earliest arrival, at most four rides, walking allowed only as
 an access step, an egress step, or one hop between rides. Times stay fractional
 while searching and round half-to-even on output, so a trip renders the same
 minute here as in `journey.py`.
+
+Place names resolve to stops: the destination box matches stop names locally
+first, then asks MapKit where the typed place is and offers the stop you would
+walk to from there (`prior park` → Hoytes Village, 528 m). The destination is
+always a stop; no address is ever invented.
 
 ### Build and run
 
