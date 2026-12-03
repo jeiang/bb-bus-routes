@@ -87,6 +87,8 @@ coordinates, and links to the return route and a PDF timetable.
 
 Timetable keys come from the column headings, so a route with fewer columns
 gets fewer keys. A departure after midnight stays as printed (`00:05`).
+`duration_minutes` is the page's own end-to-end estimate ("About 55 min end to
+end"), present for routes that have a timetable.
 
 ## Cross-reference
 
@@ -130,35 +132,61 @@ Board's school services.
 
 ## Transfer graph
 
-`graph.py` turns the merged routes into a graph: stops are nodes, and every
-consecutive pair on a route is an edge. The 619 stops form a single component
-across 168 routes, with 545 stops served by more than one route — those are the
-places a change is possible. The 14 Transport Board routes without a stop path
+`graph.py` turns the merged routes into a graph. Stops are nodes; consecutive
+stops on a route are ride edges, and stops within walking distance are walk
+edges, so a change can happen across the street rather than only at the same
+kerb. The 619 stops form a single component across 168 routes, with 545 stops
+served by more than one route. The 14 Transport Board routes without a stop path
 appear in `routes_without_stops` and cannot be part of a journey.
 
-`journey.py` searches that graph breadth-first, so a journey is a chain of legs
-with a change at each shared stop. Options are ordered by changes, then by stops
-travelled:
+| Setting | Default | Meaning |
+| --- | --- | --- |
+| `--walk-metres` | 400 | stops this close can be reached on foot (about 5 minutes) |
+| `--walk-kmh` | 4.8 | walking speed, used to turn metres into minutes |
+| `--bus-kmh` | 20 | fallback speed for routes with no published duration |
+
+Walkable stops also form **clusters**: 398 groups covering the 619 stops, each
+built around a seed stop so that a junction is one place. All four `Six Roads`
+stops share cluster 292.
+
+Each route carries `offsets`, the number of minutes from its origin to every
+stop, scaled so the final offset equals the route's published end-to-end
+duration. That is what turns a timetable of terminal departures into the
+estimated time the bus reaches a stop further along. 124 of 168 routes have a
+duration from Transit246; the rest are estimated from distance at `--bus-kmh`.
+
+## Journey planning
+
+`journey.py` runs a round-based search: each round boards the next departure the
+current arrivals allow, rides to any later stop on that route, then walks at
+most one hop to a nearby stop.
 
 ```sh
-python3 journey.py --from "Six Roads" --to "Speightstown Terminal"
-# 1. 2 changes, 28 stops
-#    10     Six Roads          → Beulah              3 stops
-#    55     Beulah             → Bussa Roundabout    9 stops
-#    54C    Bussa Roundabout   → Speightstown        16 stops
+python3 journey.py --from "Fairchild Street Terminal" --to "Oistins Terminal" --time 08:00
+# Fairchild Street Terminal → Oistins Terminal, weekday, leaving 08:00
+# arrive 08:26 (26 min, 1 ride)
+#    12A  Fairchild Street Terminal → Oistins Terminal  26 min  (08:00 → 08:26)
 ```
 
-Two rules keep the results honest. A route that already reaches the destination
-is never combined with a second route, because riding on beats a manufactured
-connection. And boarding a second record of the same route number is not counted
-as a change, since the two records are the same service.
+| Flag | Default | Meaning |
+| --- | --- | --- |
+| `--time` | now | leaving time, `HH:MM` |
+| `--day` | today | `weekday`, `saturday` or `sunday` |
+| `--schedule` | `auto` | `transportboard`, `transit246`, or `auto` (Transport Board when it has times that day, Transit246 otherwise) |
+| `--max-rides` | 3 | vehicles boarded |
 
-Stop names are matched ignoring punctuation, exact names first and substrings
-otherwise, so `St. Lucy Church` finds `St Lucy Church`. Where a junction has
-several stops (`Six Roads`, `Six Roads (1)`, `Six Roads (27)`), the exact name
-wins; ask for the named stop you actually want.
+Options are ordered by arrival time, then by fewest rides. A departure is only
+considered within four hours of the requested time, so a timetable that has
+finished for the day reports no journey instead of a bus the next morning.
+Times past the origin terminal are estimates, since only terminal departures are
+published.
 
-Search covers up to three changes (`--max-transfers`) and ignores the clock
-entirely: a journey is offered because the stops connect, not because a bus
-leaves at a usable time. Combining it with the timetables in `data/routes.json`
-is the next step.
+Three rules keep the results honest. A route that already reaches the
+destination is never combined with a second route. Boarding a second record of
+the same route number is not a change, since the two records are the same
+service. And a walk is at most one hop, so the planner cannot wander.
+
+Stop names are matched ignoring punctuation and apostrophes, exact names first
+and then the shortest substring match, so `St. Lucy Church` finds
+`St Lucy Church` and `Sam Lords Castle` finds `Sam Lord's Castle` where that
+stop exists.
