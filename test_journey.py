@@ -162,6 +162,40 @@ class JourneyTest(unittest.TestCase):
         self.assertEqual([leg["route_number"] for leg in found["legs"]], ["8", "9"])
 
 
+
+ONE_WAY = route("w", "7", [stop(30, "P30", 0.0), stop(31, "Q31", 0.01), stop(32, "R32", 0.02)], weekday=("08:00",), duration=10)
+ONE_WAY_NETWORK = graph.build([ONE_WAY])
+ONE_WAY_TIMETABLES = {"w": dict(ONE_WAY, return_kind="none", return_evidence={"kind": "declared_loop"})}
+
+
+class InferredReturnTest(unittest.TestCase):
+    def test_no_return_without_the_flag(self):
+        self.assertIsNone(journey.search(ONE_WAY_NETWORK, ONE_WAY_TIMETABLES, 32, 30, journey.to_minutes("08:00")))
+
+    def test_return_is_inferred_from_the_published_trip(self):
+        found = journey.search(ONE_WAY_NETWORK, ONE_WAY_TIMETABLES, 32, 30, journey.to_minutes("08:00"), inferred=True)
+        self.assertEqual([leg["route_number"] for leg in found["legs"]], ["7"])
+        self.assertTrue(found["legs"][0]["inferred"])
+        self.assertEqual(found["legs"][0]["depart"], "08:15")
+        self.assertEqual(found["legs"][0]["minutes"], 10)
+        self.assertEqual(found["arrive"], "08:25")
+
+    def test_records_without_evidence_are_left_alone(self):
+        plain = {"w": dict(ONE_WAY, return_kind="none", return_evidence=None)}
+        self.assertIsNone(journey.search(ONE_WAY_NETWORK, plain, 32, 30, journey.to_minutes("08:00"), inferred=True))
+
+    def test_reversed_path_mirrors_the_published_duration(self):
+        routes, _ = journey.inferred_routes(ONE_WAY_NETWORK["routes"], ONE_WAY_TIMETABLES)
+        synthetic = routes["w#return"]
+        self.assertEqual(synthetic["stops"], [32, 31, 30])
+        self.assertEqual(synthetic["offsets"], [0.0, 5.0, 10.0])
+
+    def test_inferred_departures_wait_for_the_bus_to_arrive(self):
+        _, timetables = journey.inferred_routes(ONE_WAY_NETWORK["routes"], ONE_WAY_TIMETABLES)
+        times, _ = journey.departures(timetables["w#return"], "weekday", "auto")
+        self.assertEqual([journey.to_clock(value) for value in times], ["08:15"])
+
+
 class ClockTest(unittest.TestCase):
     def test_departure_lookup_wraps_past_midnight(self):
         self.assertEqual(journey.next_departure([10], 23 * 60 + 55), 10 + 24 * 60)
