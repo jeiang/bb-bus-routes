@@ -153,6 +153,11 @@ is never combined with a second route, because riding on beats a manufactured
 connection. And boarding a second record of the same route number is not counted
 as a change, since the two records are the same service.
 
+Stop names are matched ignoring punctuation, exact names first and substrings
+otherwise, so `St. Lucy Church` finds `St Lucy Church`. Where a junction has
+several stops (`Six Roads`, `Six Roads (1)`, `Six Roads (27)`), the exact name
+wins; ask for the named stop you actually want.
+
 Search covers up to three changes (`--max-transfers`) and ignores the clock
 entirely: a journey is offered because the stops connect, not because a bus
 leaves at a usable time. Combining it with the timetables in `data/routes.json`
