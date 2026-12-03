@@ -27,6 +27,10 @@ ISLAND = route("d", "4", [stop(6, "Island A"), stop(7, "Island B")])
 SAME_NUMBER = route("e", "1", [stop(2, "Beta"), stop(8, "Zeta")])
 ROUTES = [ALPHA_TO_GAMMA, GAMMA_TO_DELTA, DELTA_TO_EPSILON, ISLAND, SAME_NUMBER]
 NETWORK = graph.build(ROUTES)
+LATE_BOARDING = [
+    route("g", "8", [stop(10, "S"), stop(11, "P"), stop(12, "Q")]),
+    route("h", "9", [stop(12, "Q"), stop(13, "Z"), stop(11, "P")]),
+]
 
 
 class GraphTest(unittest.TestCase):
@@ -65,6 +69,20 @@ class JourneyTest(unittest.TestCase):
 
     def test_same_route_number_is_not_a_change(self):
         self.assertEqual(self.numbers(1, 8), [])
+
+    def test_boarding_earlier_on_a_route_dominates(self):
+        # Route 9 is reachable at P (its last stop) before Q (its first), so boarding at P
+        # can never reach Z. The search must still consider boarding at Q.
+        network = graph.build(LATE_BOARDING)
+        journeys = journey.search(network, 10, 13)
+        self.assertEqual([[leg["route_number"] for leg in found["legs"]] for found in journeys], [["8", "9"]])
+
+    def test_stop_names_ignore_punctuation(self):
+        self.assertEqual(journey.normalize("St. Lucy Church"), "st lucy church")
+
+    def test_exact_stop_name_wins_then_substring(self):
+        self.assertEqual([entry["name"] for entry in journey.match_stops(NETWORK, "gamma")], ["Gamma"])
+        self.assertEqual([entry["name"] for entry in journey.match_stops(NETWORK, "amm")], ["Gamma"])
 
     def test_journey_reports_stops_travelled(self):
         found = journey.search(NETWORK, 1, 4)[0]

@@ -8,6 +8,7 @@ changes, then by stops travelled; times are not considered yet.
 import argparse
 import json
 import os
+import re
 import sys
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
@@ -21,13 +22,18 @@ def load(path=GRAPH):
         return json.load(handle)
 
 
+def normalize(value):
+    """Lower case with punctuation and spacing flattened, so "St. Lucy" matches "St Lucy"."""
+    return re.sub(r"[^a-z0-9]+", " ", value.lower()).strip()
+
+
 def match_stops(graph, query, limit=5):
     """Stops whose name matches the query, exact matches first."""
-    wanted = query.strip().lower()
-    exact = [stop for stop in graph["stops"] if stop["name"].lower() == wanted]
+    wanted = normalize(query)
+    exact = [stop for stop in graph["stops"] if normalize(stop["name"]) == wanted]
     if exact:
         return exact[:limit]
-    return [stop for stop in graph["stops"] if wanted in stop["name"].lower()][:limit]
+    return [stop for stop in graph["stops"] if wanted in normalize(stop["name"])][:limit]
 
 
 def indexes(graph):
@@ -48,9 +54,9 @@ def search(graph, start, goal, max_transfers=MAX_TRANSFERS, limit=RESULT_LIMIT, 
         return []
 
     frontier = [(route_id, place[route_id][start], ()) for route_id in serving.get(start, [])]
-    seen = {}
-    for route_id, board, _ in frontier:
-        seen[route_id] = 0
+    # route id -> (changes needed to board it, earliest boarding position seen). Boarding earlier
+    # dominates boarding later on the same route, so only an improvement earns another visit.
+    seen = {route_id: (0, place[route_id][start]) for route_id in serving.get(start, [])}
 
     for level in range(max_transfers + 1):
         found = []
@@ -71,10 +77,12 @@ def search(graph, start, goal, max_transfers=MAX_TRANSFERS, limit=RESULT_LIMIT, 
                     # Two records of one route number are the same service, so boarding the other is not a change.
                     if routes[next_id]["route_number"] == routes[route_id]["route_number"]:
                         continue
-                    if seen.get(next_id, max_transfers + 1) <= level + 1:
+                    boarding = place[next_id][stop_id]
+                    previous = seen.get(next_id)
+                    if previous is not None and (previous[0] < level + 1 or (previous[0] == level + 1 and previous[1] <= boarding)):
                         continue
-                    seen[next_id] = level + 1
-                    next_frontier.append((next_id, place[next_id][stop_id], chain + ((route_id, board, position),)))
+                    seen[next_id] = (level + 1, boarding)
+                    next_frontier.append((next_id, boarding, chain + ((route_id, board, position),)))
         if found:
             return [_journey(graph, names, chain, changes) for chain, changes in sorted(found, key=lambda item: _total(item[0]))[:limit]]
         frontier = next_frontier
