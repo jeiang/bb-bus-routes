@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-03T19:26:18Z",
+  "generated_at": "2026-12-03T19:43:37Z",
   "sources": {
     "transportboard": "/Users/aidanp/Projects/bb-bus-routes/data/transportboard.json",
     "transit246": "/Users/aidanp/Projects/bb-bus-routes/data/transit246.json",
@@ -18,6 +18,9 @@
       "from": "Princess Alice Terminal",
       "to": "Indian Ground / Boscobelle",
       "stops": [],
+      "path_evidence": null,
+      "path_covers": null,
+      "duration_minutes": null,
       "timetable": {
         "transportboard": {
           "mon_fri": [
@@ -257,6 +260,12 @@
           "slug": "speightstown-terminal"
         }
       ],
+      "path_evidence": "same",
+      "path_covers": {
+        "from": true,
+        "to": true
+      },
+      "duration_minutes": 49,
       "timetable": {
         "transportboard": {
           "mon_fri": [
@@ -509,6 +518,12 @@
           "slug": "princess-alice-bus-terminal"
         }
       ],
+      "path_evidence": "same",
+      "path_covers": {
+        "from": true,
+        "to": true
+      },
+      "duration_minutes": null,
       "timetable": {
         "transportboard": {
           "mon_fri": [
@@ -893,6 +908,12 @@
           "slug": "fairchild-street-terminal"
         }
       ],
+      "path_evidence": "same",
+      "path_covers": {
+        "from": true,
+        "to": true
+      },
+      "duration_minutes": 60,
       "timetable": {
         "transportboard": {
           "mon_fri": [
@@ -1329,6 +1350,12 @@
           "slug": "bayfield"
         }
       ],
+      "path_evidence": "same",
+      "path_covers": {
+        "from": true,
+        "to": true
+      },
+      "duration_minutes": 72,
       "timetable": {
         "transportboard": {
           "mon_fri": [
@@ -1679,6 +1706,12 @@
           "slug": "fairchild-street-terminal"
         }
       ],
+      "path_evidence": "same",
+      "path_covers": {
+        "from": true,
+        "to": true
+      },
+      "duration_minutes": null,
       "timetable": {
         "transit246": {
           "weekday": [
@@ -1986,6 +2019,12 @@
           "slug": "wellhouse"
         }
       ],
+      "path_evidence": "same",
+      "path_covers": {
+        "from": true,
+        "to": true
+      },
+      "duration_minutes": null,
       "timetable": {
         "transportboard": {
           "mon_fri": [
@@ -2218,6 +2257,12 @@
           "slug": "fairchild-street-terminal"
         }
       ],
+      "path_evidence": "same",
+      "path_covers": {
+        "from": true,
+        "to": true
+      },
+      "duration_minutes": 49,
       "timetable": {
         "transportboard": {
           "mon_fri": [
@@ -2444,6 +2489,12 @@
           "slug": "six-roads-27-"
         }
       ],
+      "path_evidence": "departure",
+      "path_covers": {
+        "from": true,
+        "to": false
+      },
+      "duration_minutes": null,
       "timetable": {
         "transportboard": {
           "mon_fri": [
@@ -2664,6 +2715,12 @@
           "slug": "fairchild-street-terminal"
         }
       ],
+      "path_evidence": "arrival",
+      "path_covers": {
+        "from": false,
+        "to": true
+      },
+      "duration_minutes": null,
       "timetable": {
         "transportboard": {
           "mon_fri": [
@@ -2996,6 +3053,12 @@
           "slug": "merricks"
         }
       ],
+      "path_evidence": "departure",
+      "path_covers": {
+        "from": true,
+        "to": true
+      },
+      "duration_minutes": 111,
       "timetable": {
         "transportboard": {
           "mon_fri": [
@@ -3306,6 +3369,12 @@
           "slug": "fairchild-street-terminal"
         }
       ],
+      "path_evidence": "same",
+      "path_covers": {
+        "from": true,
+        "to": true
+      },
+      "duration_minutes": 87,
       "timetable": {
         "transportboard": {
           "mon_fri": [
@@ -3345,6 +3414,9 @@
       "from": "Edey Village",
       "to": "Fairchild Street Terminal",
       "stops": [],
+      "path_evidence": null,
+      "path_covers": null,
+      "duration_minutes": null,
       "timetable": {
         "transportboard": {
           "mon_fri": [
@@ -3575,6 +3647,12 @@
           "slug": "lower-greys"
         }
       ],
+      "path_evidence": "departure",
+      "path_covers": {
+        "from": true,
+        "to": true
+      },
+      "duration_minutes": 72,
       "timetable": {
         "transportboard": {
           "mon_fri": [
@@ -3859,6 +3937,12 @@
           "slug": "lower-greys"
         }
       ],
+      "path_evidence": "same",
+      "path_covers": {
+        "from": true,
+        "to": true
+      },
+      "duration_minutes": 49,
       "timetable": {
         "transit246": {
           "weekday": [
@@ -4196,6 +4280,12 @@
           "slug": "bayleys-primary-school"
         }
       ],
+      "path_evidence": "departure",
+      "path_covers": {
+        "from": true,
+        "to": false
+      },
+      "duration_minutes": 74,
       "timetable": {
         "transportboard": {
           "mon_fri": [
@@ -4631,6 +4721,12 @@
           "slug": "bay-street-2"
         }
       ],
+      "path_evidence": "none",
+      "path_covers": {
+        "from": false,
+        "to": true
+      },
+      "duration_minutes": 75,
       "timetable": {
         "transportboard": {
           "mon_fri": [
@@ -5017,6 +5113,12 @@
           "slug": "crane"
         }
       ],
+      "path_evidence": "departure",
+      "path_covers": {
+        "from": true,
+        "to": false
+      },
+      "duration_minutes": null,
       "timetable": {
         "transportboard": {
           "mon_fri": [
@@ -5245,6 +5347,12 @@
           "slug": "fairchild-street-terminal"
         }
       ],
+      "path_evidence": "arrival",
+      "path_covers": {
+        "from": false,
+        "to": true
+      },
+      "duration_minutes": null,
       "timetable": {
         "transportboard": {
           "mon_fri": [
@@ -5465,6 +5573,12 @@
           "slug": "royal-police-training-centre"
         }
       ],
+      "path_evidence": "departure",
+      "path_covers": {
+        "from": true,
+        "to": true
+      },
+      "duration_minutes": 61,
       "timetable": {
         "transportboard": {
           "mon_fri": [
@@ -5747,6 +5861,12 @@
           "slug": "fairchild-street-terminal"
         }
       ],
+      "path_evidence": "arrival",
+      "path_covers": {
+        "from": false,
+        "to": true
+      },
+      "duration_minutes": 43,
       "timetable": {
         "transportboard": {
           "mon_fri": [
@@ -6041,6 +6161,12 @@
           "slug": "fairchild-street-terminal"
         }
       ],
+      "path_evidence": "same",
+      "path_covers": {
+        "from": true,
+        "to": true
+      },
+      "duration_minutes": null,
       "timetable": {
         "transit246": {
           "weekday": [
@@ -6165,6 +6291,12 @@
           "slug": "walls"
         }
       ],
+      "path_evidence": "departure",
+      "path_covers": {
+        "from": true,
+        "to": true
+      },
+      "duration_minutes": null,
       "timetable": {
         "transportboard": {
           "mon_fri": [],
@@ -6405,6 +6537,12 @@
           "slug": "fairchild-street-terminal"
         }
       ],
+      "path_evidence": "arrival",
+      "path_covers": {
+        "from": true,
+        "to": true
+      },
+      "duration_minutes": null,
       "timetable": {
         "transportboard": {
           "mon_fri": [
@@ -6537,6 +6675,12 @@
           "slug": "oistins-terminal"
         }
       ],
+      "path_evidence": "arrival",
+      "path_covers": {
+        "from": true,
+        "to": true
+      },
+      "duration_minutes": null,
       "timetable": {
         "transportboard": {
           "mon_fri": [],
@@ -6785,6 +6929,12 @@
           "slug": "fairchild-street-terminal"
         }
       ],
+      "path_evidence": "arrival",
+      "path_covers": {
+        "from": false,
+        "to": true
+      },
+      "duration_minutes": null,
       "timetable": {
         "transportboard": {
           "mon_fri": [],
@@ -7097,6 +7247,12 @@
           "slug": "four-roads"
         }
       ],
+      "path_evidence": "departure",
+      "path_covers": {
+        "from": true,
+        "to": true
+      },
+      "duration_minutes": 78,
       "timetable": {
         "transportboard": {
           "mon_fri": [
@@ -7497,6 +7653,12 @@
           "slug": "fairchild-street-terminal"
         }
       ],
+      "path_evidence": "arrival",
+      "path_covers": {
+        "from": true,
+        "to": true
+      },
+      "duration_minutes": 57,
       "timetable": {
         "transportboard": {
           "mon_fri": [
@@ -7875,6 +8037,12 @@
           "slug": "dolphin-park"
         }
       ],
+      "path_evidence": "departure",
+      "path_covers": {
+        "from": true,
+        "to": true
+      },
+      "duration_minutes": null,
       "timetable": {
         "transportboard": {
           "mon_fri": [
@@ -8143,6 +8311,12 @@
           "slug": "fairchild-street-terminal"
         }
       ],
+      "path_evidence": "arrival",
+      "path_covers": {
+        "from": false,
+        "to": true
+      },
+      "duration_minutes": null,
       "timetable": {
         "transportboard": {
           "mon_fri": [
@@ -8383,6 +8557,12 @@
           "slug": "gemswick"
         }
       ],
+      "path_evidence": "departure",
+      "path_covers": {
+        "from": true,
+        "to": true
+      },
+      "duration_minutes": 58,
       "timetable": {
         "transportboard": {
           "mon_fri": [
@@ -8679,6 +8859,12 @@
           "slug": "fairchild-street-terminal"
         }
       ],
+      "path_evidence": "arrival",
+      "path_covers": {
+        "from": true,
+        "to": true
+      },
+      "duration_minutes": 42,
       "timetable": {
         "transportboard": {
           "mon_fri": [
@@ -8814,6 +9000,9 @@
       "from": "Fairchild Street Terminal",
       "to": "Gemswick",
       "stops": [],
+      "path_evidence": null,
+      "path_covers": null,
+      "duration_minutes": null,
       "timetable": {
         "transportboard": {
           "mon_fri": [
@@ -8858,6 +9047,9 @@
       "from": "Gemswick",
       "to": "Bridgetown",
       "stops": [],
+      "path_evidence": null,
+      "path_covers": null,
+      "duration_minutes": null,
       "timetable": {
         "transportboard": {
           "mon_fri": [
@@ -9007,6 +9199,12 @@
           "slug": "fairchild-street-terminal"
         }
       ],
+      "path_evidence": "same",
+      "path_covers": {
+        "from": true,
+        "to": true
+      },
+      "duration_minutes": 29,
       "timetable": {
         "transportboard": {
           "mon_fri": [
@@ -9221,6 +9419,12 @@
           "slug": "dash-valley"
         }
       ],
+      "path_evidence": "same",
+      "path_covers": {
+        "from": true,
+        "to": true
+      },
+      "duration_minutes": 24,
       "timetable": {
         "transportboard": {
           "mon_fri": [
@@ -9473,6 +9677,12 @@
           "slug": "church-village"
         }
       ],
+      "path_evidence": "departure",
+      "path_covers": {
+        "from": true,
+        "to": true
+      },
+      "duration_minutes": 71,
       "timetable": {
         "transportboard": {
           "mon_fri": [
@@ -9594,6 +9804,9 @@
       "from": "Kendal",
       "to": "Fairchild Street Terminal",
       "stops": [],
+      "path_evidence": null,
+      "path_covers": null,
+      "duration_minutes": null,
       "timetable": {
         "transportboard": {
           "mon_fri": [
@@ -9753,6 +9966,12 @@
           "slug": "speightstown-terminal"
         }
       ],
+      "path_evidence": "arrival",
+      "path_covers": {
+        "from": false,
+        "to": true
+      },
+      "duration_minutes": 27,
       "timetable": {
         "transportboard": {
           "mon_fri": [
@@ -10043,6 +10262,12 @@
           "slug": "princess-alice-bus-terminal"
         }
       ],
+      "path_evidence": "arrival",
+      "path_covers": {
+        "from": false,
+        "to": true
+      },
+      "duration_minutes": 71,
       "timetable": {
         "transportboard": {
           "mon_fri": [
@@ -10383,6 +10608,12 @@
           "slug": "date-tree-hill"
         }
       ],
+      "path_evidence": "same",
+      "path_covers": {
+        "from": true,
+        "to": true
+      },
+      "duration_minutes": 119,
       "timetable": {
         "transit246": {
           "weekday": [
@@ -10694,6 +10925,12 @@
           "slug": "date-tree-hill"
         }
       ],
+      "path_evidence": "same",
+      "path_covers": {
+        "from": true,
+        "to": true
+      },
+      "duration_minutes": 103,
       "timetable": {
         "transit246": {
           "weekday": [
@@ -11005,6 +11242,12 @@
           "slug": "date-tree-hill"
         }
       ],
+      "path_evidence": "departure",
+      "path_covers": {
+        "from": true,
+        "to": false
+      },
+      "duration_minutes": 120,
       "timetable": {
         "transportboard": {
           "mon_fri": [
@@ -11108,6 +11351,9 @@
       "from": "Speightstown Terminal",
       "to": "Boscobelle",
       "stops": [],
+      "path_evidence": null,
+      "path_covers": null,
+      "duration_minutes": null,
       "timetable": {
         "transportboard": {
           "mon_fri": [
@@ -11214,6 +11460,12 @@
           "slug": "speightstown-terminal"
         }
       ],
+      "path_evidence": "arrival",
+      "path_covers": {
+        "from": false,
+        "to": true
+      },
+      "duration_minutes": 19,
       "timetable": {
         "transportboard": {
           "mon_fri": [
@@ -11462,6 +11714,12 @@
           "slug": "princess-alice-bus-terminal"
         }
       ],
+      "path_evidence": "arrival",
+      "path_covers": {
+        "from": false,
+        "to": true
+      },
+      "duration_minutes": 107,
       "timetable": {
         "transportboard": {
           "mon_fri": [
@@ -11750,6 +12008,12 @@
           "slug": "french-village-tp"
         }
       ],
+      "path_evidence": "departure",
+      "path_covers": {
+        "from": true,
+        "to": false
+      },
+      "duration_minutes": 83,
       "timetable": {
         "transportboard": {
           "mon_fri": [
@@ -11885,6 +12149,12 @@
           "slug": "french-village-tp"
         }
       ],
+      "path_evidence": "departure",
+      "path_covers": {
+        "from": true,
+        "to": false
+      },
+      "duration_minutes": null,
       "timetable": {
         "transportboard": {
           "mon_fri": [
@@ -12035,6 +12305,12 @@
           "slug": "speightstown-terminal"
         }
       ],
+      "path_evidence": "arrival",
+      "path_covers": {
+        "from": true,
+        "to": true
+      },
+      "duration_minutes": 22,
       "timetable": {
         "transportboard": {
           "mon_fri": [
@@ -12351,6 +12627,12 @@
           "slug": "princess-alice-bus-terminal"
         }
       ],
+      "path_evidence": "arrival",
+      "path_covers": {
+        "from": true,
+        "to": true
+      },
+      "duration_minutes": 89,
       "timetable": {
         "transportboard": {
           "mon_fri": [
@@ -12680,6 +12962,12 @@
           "slug": "date-tree-hill"
         }
       ],
+      "path_evidence": "departure",
+      "path_covers": {
+        "from": true,
+        "to": true
+      },
+      "duration_minutes": 136,
       "timetable": {
         "transportboard": {
           "mon_fri": [
@@ -12875,6 +13163,12 @@
           "slug": "date-tree-hill"
         }
       ],
+      "path_evidence": "departure",
+      "path_covers": {
+        "from": true,
+        "to": true
+      },
+      "duration_minutes": null,
       "timetable": {
         "transportboard": {
           "mon_fri": [
@@ -13201,6 +13495,12 @@
           "slug": "hincks-street"
         }
       ],
+      "path_evidence": "none",
+      "path_covers": {
+        "from": true,
+        "to": true
+      },
+      "duration_minutes": 79,
       "timetable": {
         "transportboard": {
           "mon_fri": [
@@ -13665,6 +13965,12 @@
           "slug": "rock-hall-1"
         }
       ],
+      "path_evidence": "same",
+      "path_covers": {
+        "from": true,
+        "to": true
+      },
+      "duration_minutes": 102,
       "timetable": {
         "transit246": {
           "weekday": [
@@ -14027,6 +14333,12 @@
           "slug": "harrises"
         }
       ],
+      "path_evidence": "departure",
+      "path_covers": {
+        "from": true,
+        "to": true
+      },
+      "duration_minutes": 114,
       "timetable": {
         "transportboard": {
           "mon_fri": [
@@ -14290,6 +14602,12 @@
           "slug": "speightstown-terminal"
         }
       ],
+      "path_evidence": "arrival",
+      "path_covers": {
+        "from": true,
+        "to": true
+      },
+      "duration_minutes": null,
       "timetable": {
         "transportboard": {
           "mon_fri": [
@@ -14614,6 +14932,12 @@
           "slug": "princess-alice-bus-terminal"
         }
       ],
+      "path_evidence": "arrival",
+      "path_covers": {
+        "from": true,
+        "to": true
+      },
+      "duration_minutes": 88,
       "timetable": {
         "transportboard": {
           "mon_fri": [
@@ -14958,6 +15282,12 @@
           "slug": "rock-hall-1"
         }
       ],
+      "path_evidence": "departure",
+      "path_covers": {
+        "from": true,
+        "to": true
+      },
+      "duration_minutes": 86,
       "timetable": {
         "transportboard": {
           "mon_fri": [
@@ -15264,6 +15594,12 @@
           "slug": "princess-alice-bus-terminal"
         }
       ],
+      "path_evidence": "arrival",
+      "path_covers": {
+        "from": false,
+        "to": true
+      },
+      "duration_minutes": 94,
       "timetable": {
         "transportboard": {
           "mon_fri": [
@@ -15618,6 +15954,12 @@
           "slug": "rock-hall-1"
         }
       ],
+      "path_evidence": "same",
+      "path_covers": {
+        "from": true,
+        "to": true
+      },
+      "duration_minutes": null,
       "timetable": {
         "transit246": {
           "weekday": [
@@ -15949,6 +16291,12 @@
           "slug": "date-tree-hill"
         }
       ],
+      "path_evidence": "departure",
+      "path_covers": {
+        "from": true,
+        "to": false
+      },
+      "duration_minutes": 129,
       "timetable": {
         "transportboard": {
           "mon_fri": [
@@ -16262,6 +16610,12 @@
           "slug": "princess-alice-bus-terminal"
         }
       ],
+      "path_evidence": "arrival",
+      "path_covers": {
+        "from": false,
+        "to": true
+      },
+      "duration_minutes": 72,
       "timetable": {
         "transportboard": {
           "mon_fri": [
@@ -16564,6 +16918,12 @@
           "slug": "airy-cot"
         }
       ],
+      "path_evidence": "departure",
+      "path_covers": {
+        "from": true,
+        "to": false
+      },
+      "duration_minutes": 84,
       "timetable": {
         "transportboard": {
           "mon_fri": [
@@ -16861,6 +17221,12 @@
           "slug": "speightstown-terminal"
         }
       ],
+      "path_evidence": "same",
+      "path_covers": {
+        "from": true,
+        "to": true
+      },
+      "duration_minutes": 55,
       "timetable": {
         "transportboard": {
           "mon_fri": [
@@ -17133,6 +17499,12 @@
           "slug": "bathsheba"
         }
       ],
+      "path_evidence": "same",
+      "path_covers": {
+        "from": true,
+        "to": true
+      },
+      "duration_minutes": 50,
       "timetable": {
         "transportboard": {
           "mon_fri": [
@@ -17228,6 +17600,9 @@
       "from": "Princess Alice Terminal",
       "to": "St. Lucy Church",
       "stops": [],
+      "path_evidence": null,
+      "path_covers": null,
+      "duration_minutes": null,
       "timetable": {
         "transportboard": {
           "mon_fri": [
@@ -17372,6 +17747,12 @@
           "slug": "harrises"
         }
       ],
+      "path_evidence": "departure",
+      "path_covers": {
+        "from": true,
+        "to": true
+      },
+      "duration_minutes": null,
       "timetable": {
         "transportboard": {
           "mon_fri": [
@@ -17530,6 +17911,12 @@
           "slug": "speightstown-terminal"
         }
       ],
+      "path_evidence": "arrival",
+      "path_covers": {
+        "from": true,
+        "to": true
+      },
+      "duration_minutes": null,
       "timetable": {
         "transportboard": {
           "mon_fri": [
@@ -17826,6 +18213,12 @@
           "slug": "harrises"
         }
       ],
+      "path_evidence": "arrival",
+      "path_covers": {
+        "from": true,
+        "to": true
+      },
+      "duration_minutes": 107,
       "timetable": {
         "transportboard": {
           "mon_fri": [
@@ -18122,6 +18515,12 @@
           "slug": "st-albans"
         }
       ],
+      "path_evidence": "same",
+      "path_covers": {
+        "from": true,
+        "to": true
+      },
+      "duration_minutes": 76,
       "timetable": {
         "transportboard": {
           "mon_fri": [
@@ -18445,6 +18844,12 @@
           "slug": "princess-alice-bus-terminal"
         }
       ],
+      "path_evidence": "same",
+      "path_covers": {
+        "from": true,
+        "to": true
+      },
+      "duration_minutes": 70,
       "timetable": {
         "transportboard": {
           "mon_fri": [
@@ -18769,6 +19174,12 @@
           "slug": "princess-alice-bus-terminal"
         }
       ],
+      "path_evidence": "arrival",
+      "path_covers": {
+        "from": false,
+        "to": true
+      },
+      "duration_minutes": 63,
       "timetable": {
         "transportboard": {
           "mon_fri": [
@@ -19039,6 +19450,12 @@
           "slug": "royal-westmoreland"
         }
       ],
+      "path_evidence": "departure",
+      "path_covers": {
+        "from": true,
+        "to": false
+      },
+      "duration_minutes": 56,
       "timetable": {
         "transportboard": {
           "mon_fri": [
@@ -19243,6 +19660,12 @@
           "slug": "speightstown-terminal"
         }
       ],
+      "path_evidence": "same",
+      "path_covers": {
+        "from": true,
+        "to": true
+      },
+      "duration_minutes": null,
       "timetable": {
         "transportboard": {
           "mon_fri": [],
@@ -19451,6 +19874,12 @@
           "slug": "fairchild-street-terminal"
         }
       ],
+      "path_evidence": "same",
+      "path_covers": {
+        "from": true,
+        "to": true
+      },
+      "duration_minutes": null,
       "timetable": {
         "transportboard": {
           "mon_fri": [],
@@ -19691,6 +20120,12 @@
           "slug": "rock-hall-2"
         }
       ],
+      "path_evidence": "departure",
+      "path_covers": {
+        "from": true,
+        "to": false
+      },
+      "duration_minutes": 59,
       "timetable": {
         "transportboard": {
           "mon_fri": [
@@ -20037,6 +20472,12 @@
           "slug": "princess-alice-bus-terminal"
         }
       ],
+      "path_evidence": "arrival",
+      "path_covers": {
+        "from": false,
+        "to": true
+      },
+      "duration_minutes": 66,
       "timetable": {
         "transportboard": {
           "mon_fri": [
@@ -20349,6 +20790,12 @@
           "slug": "constitution-road"
         }
       ],
+      "path_evidence": "departure",
+      "path_covers": {
+        "from": true,
+        "to": false
+      },
+      "duration_minutes": null,
       "timetable": {
         "transportboard": {
           "mon_fri": [
@@ -20575,6 +21022,12 @@
           "slug": "constitution-road"
         }
       ],
+      "path_evidence": "arrival",
+      "path_covers": {
+        "from": false,
+        "to": true
+      },
+      "duration_minutes": null,
       "timetable": {
         "transportboard": {
           "mon_fri": [
@@ -20739,6 +21192,12 @@
           "slug": "princess-alice-bus-terminal"
         }
       ],
+      "path_evidence": "arrival",
+      "path_covers": {
+        "from": false,
+        "to": true
+      },
+      "duration_minutes": null,
       "timetable": {
         "transportboard": {
           "mon_fri": [
@@ -20985,6 +21444,12 @@
           "slug": "princess-alice-bus-terminal"
         }
       ],
+      "path_evidence": "arrival",
+      "path_covers": {
+        "from": true,
+        "to": true
+      },
+      "duration_minutes": 37,
       "timetable": {
         "transportboard": {
           "mon_fri": [
@@ -21227,6 +21692,12 @@
           "slug": "princess-alice-bus-terminal"
         }
       ],
+      "path_evidence": "departure",
+      "path_covers": {
+        "from": true,
+        "to": true
+      },
+      "duration_minutes": 28,
       "timetable": {
         "transportboard": {
           "mon_fri": [
@@ -21440,6 +21911,12 @@
           "slug": "princess-alice-bus-terminal"
         }
       ],
+      "path_evidence": "same",
+      "path_covers": {
+        "from": true,
+        "to": true
+      },
+      "duration_minutes": 28,
       "timetable": {
         "transportboard": {
           "mon_fri": [
@@ -21682,6 +22159,12 @@
           "slug": "holders-hill"
         }
       ],
+      "path_evidence": "same",
+      "path_covers": {
+        "from": true,
+        "to": true
+      },
+      "duration_minutes": 71,
       "timetable": {
         "transportboard": {
           "mon_fri": [
@@ -21949,6 +22432,12 @@
           "slug": "arch-hall"
         }
       ],
+      "path_evidence": "none",
+      "path_covers": {
+        "from": false,
+        "to": true
+      },
+      "duration_minutes": 48,
       "timetable": {
         "transportboard": {
           "mon_fri": [
@@ -22193,6 +22682,12 @@
           "slug": "old-public-library"
         }
       ],
+      "path_evidence": "none",
+      "path_covers": {
+        "from": true,
+        "to": false
+      },
+      "duration_minutes": null,
       "timetable": {
         "transportboard": {
           "mon_fri": [
@@ -22431,6 +22926,12 @@
           "slug": "princess-alice-bus-terminal"
         }
       ],
+      "path_evidence": "arrival",
+      "path_covers": {
+        "from": false,
+        "to": true
+      },
+      "duration_minutes": null,
       "timetable": {
         "transportboard": {
           "mon_fri": [
@@ -22637,6 +23138,12 @@
           "slug": "wavell-avenue"
         }
       ],
+      "path_evidence": "none",
+      "path_covers": {
+        "from": false,
+        "to": false
+      },
+      "duration_minutes": 48,
       "timetable": {
         "transportboard": {
           "mon_fri": [
@@ -22933,6 +23440,12 @@
           "slug": "hincks-street"
         }
       ],
+      "path_evidence": "arrival",
+      "path_covers": {
+        "from": false,
+        "to": true
+      },
+      "duration_minutes": 87,
       "timetable": {
         "transportboard": {
           "mon_fri": [
@@ -23293,6 +23806,12 @@
           "slug": "oistins-terminal"
         }
       ],
+      "path_evidence": "same",
+      "path_covers": {
+        "from": true,
+        "to": true
+      },
+      "duration_minutes": 52,
       "timetable": {
         "transportboard": {
           "mon_fri": [
@@ -23633,6 +24152,12 @@
           "slug": "college-savannah"
         }
       ],
+      "path_evidence": "same",
+      "path_covers": {
+        "from": true,
+        "to": true
+      },
+      "duration_minutes": 116,
       "timetable": {
         "transportboard": {
           "mon_fri": [
@@ -24101,6 +24626,12 @@
           "slug": "speightstown-terminal"
         }
       ],
+      "path_evidence": "same",
+      "path_covers": {
+        "from": true,
+        "to": true
+      },
+      "duration_minutes": 82,
       "timetable": {
         "transportboard": {
           "mon_fri": [
@@ -24627,6 +25158,12 @@
           "slug": "speightstown-terminal"
         }
       ],
+      "path_evidence": "same",
+      "path_covers": {
+        "from": true,
+        "to": true
+      },
+      "duration_minutes": 104,
       "timetable": {
         "transit246": {
           "weekday": [
@@ -25026,6 +25563,12 @@
           "slug": "speightstown-terminal"
         }
       ],
+      "path_evidence": "same",
+      "path_covers": {
+        "from": true,
+        "to": true
+      },
+      "duration_minutes": 91,
       "timetable": {
         "transportboard": {
           "mon_fri": [
@@ -25526,6 +26069,12 @@
           "slug": "roadview"
         }
       ],
+      "path_evidence": "departure",
+      "path_covers": {
+        "from": true,
+        "to": false
+      },
+      "duration_minutes": 98,
       "timetable": {
         "transportboard": {
           "mon_fri": [
@@ -25862,6 +26411,12 @@
           "slug": "speightstown-terminal"
         }
       ],
+      "path_evidence": "same",
+      "path_covers": {
+        "from": true,
+        "to": true
+      },
+      "duration_minutes": null,
       "timetable": {
         "transportboard": {
           "mon_fri": [
@@ -26408,6 +26963,12 @@
           "slug": "speightstown-terminal"
         }
       ],
+      "path_evidence": "arrival",
+      "path_covers": {
+        "from": true,
+        "to": true
+      },
+      "duration_minutes": 145,
       "timetable": {
         "transportboard": {
           "mon_fri": [
@@ -26796,6 +27357,12 @@
           "slug": "airport"
         }
       ],
+      "path_evidence": "same",
+      "path_covers": {
+        "from": true,
+        "to": true
+      },
+      "duration_minutes": 83,
       "timetable": {
         "transportboard": {
           "mon_fri": [
@@ -27266,6 +27833,12 @@
           "slug": "kirtons"
         }
       ],
+      "path_evidence": "same",
+      "path_covers": {
+        "from": true,
+        "to": true
+      },
+      "duration_minutes": 137,
       "timetable": {
         "transportboard": {
           "mon_fri": [
@@ -27670,6 +28243,12 @@
           "slug": "oistins-terminal"
         }
       ],
+      "path_evidence": "same",
+      "path_covers": {
+        "from": true,
+        "to": true
+      },
+      "duration_minutes": 104,
       "timetable": {
         "transportboard": {
           "mon_fri": [
@@ -28222,6 +28801,12 @@
           "slug": "silver-sands"
         }
       ],
+      "path_evidence": "same",
+      "path_covers": {
+        "from": true,
+        "to": true
+      },
+      "duration_minutes": 107,
       "timetable": {
         "transportboard": {
           "mon_fri": [
@@ -28708,6 +29293,12 @@
           "slug": "long-bay"
         }
       ],
+      "path_evidence": "none",
+      "path_covers": {
+        "from": true,
+        "to": false
+      },
+      "duration_minutes": null,
       "timetable": {
         "transportboard": {
           "mon_fri": [
@@ -29044,6 +29635,12 @@
           "slug": "buffy-restaurant-tp-"
         }
       ],
+      "path_evidence": "none",
+      "path_covers": {
+        "from": true,
+        "to": true
+      },
+      "duration_minutes": null,
       "timetable": {
         "transportboard": {
           "mon_fri": [
@@ -29348,6 +29945,12 @@
           "slug": "oistins-terminal"
         }
       ],
+      "path_evidence": "arrival",
+      "path_covers": {
+        "from": true,
+        "to": true
+      },
+      "duration_minutes": 87,
       "timetable": {
         "transportboard": {
           "mon_fri": [
@@ -29684,6 +30287,12 @@
           "slug": "fairchild-street-terminal"
         }
       ],
+      "path_evidence": "departure",
+      "path_covers": {
+        "from": true,
+        "to": true
+      },
+      "duration_minutes": 84,
       "timetable": {
         "transportboard": {
           "mon_fri": [
@@ -29990,6 +30599,12 @@
           "slug": "silver-sands"
         }
       ],
+      "path_evidence": "departure",
+      "path_covers": {
+        "from": true,
+        "to": true
+      },
+      "duration_minutes": 93,
       "timetable": {
         "transportboard": {
           "mon_fri": [
@@ -30218,6 +30833,12 @@
           "slug": "speightstown-terminal"
         }
       ],
+      "path_evidence": "arrival",
+      "path_covers": {
+        "from": false,
+        "to": true
+      },
+      "duration_minutes": 66,
       "timetable": {
         "transportboard": {
           "mon_fri": [
@@ -30478,6 +31099,12 @@
           "slug": "rock-hall-2"
         }
       ],
+      "path_evidence": "departure",
+      "path_covers": {
+        "from": true,
+        "to": false
+      },
+      "duration_minutes": 66,
       "timetable": {
         "transportboard": {
           "mon_fri": [
@@ -30792,6 +31419,12 @@
           "slug": "bakers"
         }
       ],
+      "path_evidence": "departure",
+      "path_covers": {
+        "from": true,
+        "to": true
+      },
+      "duration_minutes": 79,
       "timetable": {
         "transportboard": {
           "mon_fri": [
@@ -31067,6 +31700,12 @@
           "slug": "princess-alice-bus-terminal"
         }
       ],
+      "path_evidence": "arrival",
+      "path_covers": {
+        "from": true,
+        "to": true
+      },
+      "duration_minutes": null,
       "timetable": {
         "transportboard": {
           "mon_fri": [
@@ -31387,6 +32026,12 @@
           "slug": "st-simons-tp"
         }
       ],
+      "path_evidence": "departure",
+      "path_covers": {
+        "from": true,
+        "to": false
+      },
+      "duration_minutes": 75,
       "timetable": {
         "transportboard": {
           "mon_fri": [
@@ -31794,6 +32439,12 @@
           "slug": "princess-alice-bus-terminal"
         }
       ],
+      "path_evidence": "arrival",
+      "path_covers": {
+        "from": false,
+        "to": true
+      },
+      "duration_minutes": 75,
       "timetable": {
         "transportboard": {
           "mon_fri": [
@@ -32286,6 +32937,12 @@
           "slug": "silver-sands"
         }
       ],
+      "path_evidence": "same",
+      "path_covers": {
+        "from": true,
+        "to": true
+      },
+      "duration_minutes": null,
       "timetable": {
         "transportboard": {
           "mon_fri": [
@@ -32642,6 +33299,12 @@
           "slug": "rock-dundo"
         }
       ],
+      "path_evidence": "same",
+      "path_covers": {
+        "from": true,
+        "to": true
+      },
+      "duration_minutes": null,
       "timetable": {
         "transportboard": {
           "mon_fri": [
@@ -32940,6 +33603,12 @@
           "slug": "st-judes-primary"
         }
       ],
+      "path_evidence": "departure",
+      "path_covers": {
+        "from": true,
+        "to": true
+      },
+      "duration_minutes": 70,
       "timetable": {
         "transportboard": {
           "mon_fri": [
@@ -33244,6 +33913,12 @@
           "slug": "silver-sands"
         }
       ],
+      "path_evidence": "same",
+      "path_covers": {
+        "from": true,
+        "to": true
+      },
+      "duration_minutes": 118,
       "timetable": {
         "transportboard": {
           "mon_fri": [
@@ -33762,6 +34437,12 @@
           "slug": "rock-hall-2"
         }
       ],
+      "path_evidence": "none",
+      "path_covers": {
+        "from": true,
+        "to": false
+      },
+      "duration_minutes": null,
       "timetable": {
         "transportboard": {
           "mon_fri": [
@@ -33801,6 +34482,9 @@
       "from": "Rock Hall",
       "to": "Oistins",
       "stops": [],
+      "path_evidence": null,
+      "path_covers": null,
+      "duration_minutes": null,
       "timetable": {
         "transportboard": {
           "mon_fri": [
@@ -34213,6 +34897,12 @@
           "slug": "white-hill"
         }
       ],
+      "path_evidence": "arrival",
+      "path_covers": {
+        "from": true,
+        "to": true
+      },
+      "duration_minutes": null,
       "timetable": {
         "transportboard": {
           "mon_fri": [
@@ -34252,6 +34942,9 @@
       "from": "White Hill",
       "to": "Oistins",
       "stops": [],
+      "path_evidence": null,
+      "path_covers": null,
+      "duration_minutes": null,
       "timetable": {
         "transportboard": {
           "mon_fri": [
@@ -34473,6 +35166,12 @@
           "slug": "hincks-street"
         }
       ],
+      "path_evidence": "departure",
+      "path_covers": {
+        "from": true,
+        "to": true
+      },
+      "duration_minutes": 63,
       "timetable": {
         "transportboard": {
           "mon_fri": [
@@ -34608,6 +35307,9 @@
       "from": "Oistins",
       "to": "Oistins",
       "stops": [],
+      "path_evidence": null,
+      "path_covers": null,
+      "duration_minutes": null,
       "timetable": {
         "transportboard": {
           "mon_fri": [
@@ -34876,6 +35578,12 @@
           "slug": "white-hill-tp"
         }
       ],
+      "path_evidence": "departure",
+      "path_covers": {
+        "from": true,
+        "to": true
+      },
+      "duration_minutes": 66,
       "timetable": {
         "transportboard": {
           "mon_fri": [
@@ -35209,6 +35917,12 @@
           "slug": "princess-alice-bus-terminal"
         }
       ],
+      "path_evidence": "arrival",
+      "path_covers": {
+        "from": true,
+        "to": true
+      },
+      "duration_minutes": 54,
       "timetable": {
         "transportboard": {
           "mon_fri": [
@@ -35343,6 +36057,12 @@
           "slug": "grantley-adams"
         }
       ],
+      "path_evidence": "same",
+      "path_covers": {
+        "from": true,
+        "to": true
+      },
+      "duration_minutes": null,
       "timetable": {
         "transit246": {
           "weekday": [
@@ -35604,6 +36324,12 @@
           "slug": "haggatts"
         }
       ],
+      "path_evidence": "departure",
+      "path_covers": {
+        "from": true,
+        "to": false
+      },
+      "duration_minutes": 78,
       "timetable": {
         "transportboard": {
           "mon_fri": [
@@ -36002,6 +36728,12 @@
           "slug": "princess-alice-bus-terminal"
         }
       ],
+      "path_evidence": "same",
+      "path_covers": {
+        "from": true,
+        "to": true
+      },
+      "duration_minutes": 92,
       "timetable": {
         "transportboard": {
           "mon_fri": [
@@ -36314,6 +37046,12 @@
           "slug": "harrison-cave"
         }
       ],
+      "path_evidence": "departure",
+      "path_covers": {
+        "from": true,
+        "to": false
+      },
+      "duration_minutes": 61,
       "timetable": {
         "transportboard": {
           "mon_fri": [
@@ -36625,6 +37363,12 @@
           "slug": "princess-alice-bus-terminal"
         }
       ],
+      "path_evidence": "arrival",
+      "path_covers": {
+        "from": true,
+        "to": true
+      },
+      "duration_minutes": 38,
       "timetable": {
         "transportboard": {
           "mon_fri": [
@@ -36977,6 +37721,12 @@
           "slug": "princess-alice-bus-terminal"
         }
       ],
+      "path_evidence": "arrival",
+      "path_covers": {
+        "from": false,
+        "to": true
+      },
+      "duration_minutes": 61,
       "timetable": {
         "transportboard": {
           "mon_fri": [
@@ -37287,6 +38037,12 @@
           "slug": "bruce-vale"
         }
       ],
+      "path_evidence": "departure",
+      "path_covers": {
+        "from": true,
+        "to": false
+      },
+      "duration_minutes": 54,
       "timetable": {
         "transportboard": {
           "mon_fri": [
@@ -37572,6 +38328,12 @@
           "slug": "shop-hill"
         }
       ],
+      "path_evidence": "departure",
+      "path_covers": {
+        "from": true,
+        "to": false
+      },
+      "duration_minutes": 70,
       "timetable": {
         "transportboard": {
           "mon_fri": [
@@ -37738,6 +38500,12 @@
           "slug": "spring-garden-1"
         }
       ],
+      "path_evidence": "departure",
+      "path_covers": {
+        "from": true,
+        "to": true
+      },
+      "duration_minutes": 33,
       "timetable": {
         "transportboard": {
           "mon_fri": [
@@ -38069,6 +38837,12 @@
           "slug": "speightstown-terminal"
         }
       ],
+      "path_evidence": "same",
+      "path_covers": {
+        "from": true,
+        "to": true
+      },
+      "duration_minutes": 84,
       "timetable": {
         "transportboard": {
           "mon_fri": [
@@ -38398,6 +39172,12 @@
           "slug": "oistins-terminal"
         }
       ],
+      "path_evidence": "same",
+      "path_covers": {
+        "from": true,
+        "to": true
+      },
+      "duration_minutes": 109,
       "timetable": {
         "transportboard": {
           "mon_fri": [
@@ -38822,6 +39602,12 @@
           "slug": "speightstown-terminal"
         }
       ],
+      "path_evidence": "same",
+      "path_covers": {
+        "from": true,
+        "to": true
+      },
+      "duration_minutes": null,
       "timetable": {
         "transportboard": {
           "mon_fri": [
@@ -39182,6 +39968,12 @@
           "slug": "airport"
         }
       ],
+      "path_evidence": "same",
+      "path_covers": {
+        "from": true,
+        "to": true
+      },
+      "duration_minutes": 120,
       "timetable": {
         "transportboard": {
           "mon_fri": [
@@ -39398,6 +40190,12 @@
           "slug": "wellhouse"
         }
       ],
+      "path_evidence": "arrival",
+      "path_covers": {
+        "from": false,
+        "to": true
+      },
+      "duration_minutes": 66,
       "timetable": {
         "transportboard": {
           "mon_fri": [
@@ -39614,6 +40412,12 @@
           "slug": "welches"
         }
       ],
+      "path_evidence": "departure",
+      "path_covers": {
+        "from": true,
+        "to": false
+      },
+      "duration_minutes": 84,
       "timetable": {
         "transportboard": {
           "mon_fri": [
@@ -39958,6 +40762,12 @@
           "slug": "holetown"
         }
       ],
+      "path_evidence": "same",
+      "path_covers": {
+        "from": true,
+        "to": true
+      },
+      "duration_minutes": 93,
       "timetable": {
         "transportboard": {
           "mon_fri": [
@@ -40342,6 +41152,12 @@
           "slug": "bayleys-primary-school"
         }
       ],
+      "path_evidence": "same",
+      "path_covers": {
+        "from": true,
+        "to": true
+      },
+      "duration_minutes": 142,
       "timetable": {
         "transportboard": {
           "mon_fri": [
@@ -40638,6 +41454,12 @@
           "slug": "welches"
         }
       ],
+      "path_evidence": "none",
+      "path_covers": {
+        "from": false,
+        "to": false
+      },
+      "duration_minutes": 71,
       "timetable": {
         "transportboard": {
           "mon_fri": [
@@ -40942,6 +41764,12 @@
           "slug": "fairchild-street-terminal"
         }
       ],
+      "path_evidence": "none",
+      "path_covers": {
+        "from": true,
+        "to": false
+      },
+      "duration_minutes": 64,
       "timetable": {
         "transportboard": {
           "mon_fri": [
@@ -41166,6 +41994,12 @@
           "slug": "warrens"
         }
       ],
+      "path_evidence": "arrival",
+      "path_covers": {
+        "from": false,
+        "to": true
+      },
+      "duration_minutes": null,
       "timetable": {
         "transportboard": {
           "mon_fri": [
@@ -41368,6 +42202,12 @@
           "slug": "six-roads-1"
         }
       ],
+      "path_evidence": "departure",
+      "path_covers": {
+        "from": true,
+        "to": false
+      },
+      "duration_minutes": null,
       "timetable": {
         "transportboard": {
           "mon_fri": [
@@ -41586,6 +42426,12 @@
           "slug": "welches"
         }
       ],
+      "path_evidence": "departure",
+      "path_covers": {
+        "from": true,
+        "to": true
+      },
+      "duration_minutes": 67,
       "timetable": {
         "transportboard": {
           "mon_fri": [
@@ -41649,6 +42495,9 @@
       "from": "Airy Hill",
       "to": "Fairchild Street Terminal",
       "stops": [],
+      "path_evidence": null,
+      "path_covers": null,
+      "duration_minutes": null,
       "timetable": {
         "transportboard": {
           "mon_fri": [
@@ -41841,6 +42690,12 @@
           "slug": "fairchild-street-terminal"
         }
       ],
+      "path_evidence": "same",
+      "path_covers": {
+        "from": true,
+        "to": true
+      },
+      "duration_minutes": 68,
       "timetable": {
         "transportboard": {
           "mon_fri": [
@@ -42131,6 +42986,12 @@
           "slug": "chalky-mount"
         }
       ],
+      "path_evidence": "same",
+      "path_covers": {
+        "from": true,
+        "to": true
+      },
+      "duration_minutes": 76,
       "timetable": {
         "transportboard": {
           "mon_fri": [
@@ -42423,6 +43284,12 @@
           "slug": "grantley-adams-1"
         }
       ],
+      "path_evidence": "departure",
+      "path_covers": {
+        "from": true,
+        "to": true
+      },
+      "duration_minutes": 69,
       "timetable": {
         "transportboard": {
           "mon_fri": [
@@ -42729,6 +43596,12 @@
           "slug": "fairchild-street-terminal"
         }
       ],
+      "path_evidence": "arrival",
+      "path_covers": {
+        "from": true,
+        "to": true
+      },
+      "duration_minutes": 48,
       "timetable": {
         "transportboard": {
           "mon_fri": [
@@ -43055,6 +43928,12 @@
           "slug": "fairchild-street-terminal"
         }
       ],
+      "path_evidence": "same",
+      "path_covers": {
+        "from": true,
+        "to": true
+      },
+      "duration_minutes": 41,
       "timetable": {
         "transportboard": {
           "mon_fri": [
@@ -43397,6 +44276,12 @@
           "slug": "bathsheba"
         }
       ],
+      "path_evidence": "same",
+      "path_covers": {
+        "from": true,
+        "to": true
+      },
+      "duration_minutes": 49,
       "timetable": {
         "transportboard": {
           "mon_fri": [
@@ -43773,6 +44658,12 @@
           "slug": "oistins-terminal"
         }
       ],
+      "path_evidence": "same",
+      "path_covers": {
+        "from": true,
+        "to": true
+      },
+      "duration_minutes": null,
       "timetable": {
         "transportboard": {
           "mon_fri": [
@@ -44031,6 +44922,12 @@
           "slug": "bridgefield"
         }
       ],
+      "path_evidence": "same",
+      "path_covers": {
+        "from": true,
+        "to": true
+      },
+      "duration_minutes": null,
       "timetable": {
         "transportboard": {
           "mon_fri": [
@@ -44072,6 +44969,9 @@
       "from": "Gall Hill",
       "to": "Six Roads",
       "stops": [],
+      "path_evidence": null,
+      "path_covers": null,
+      "duration_minutes": null,
       "timetable": {
         "transportboard": {
           "mon_fri": [
@@ -44124,6 +45024,9 @@
       "from": "Six Roads",
       "to": "Gall Hill",
       "stops": [],
+      "path_evidence": null,
+      "path_covers": null,
+      "duration_minutes": null,
       "timetable": {
         "transportboard": {
           "mon_fri": [
@@ -44369,6 +45272,12 @@
           "slug": "foster-hall"
         }
       ],
+      "path_evidence": "departure",
+      "path_covers": {
+        "from": true,
+        "to": false
+      },
+      "duration_minutes": 74,
       "timetable": {
         "transportboard": {
           "mon_fri": [
@@ -44671,6 +45580,12 @@
           "slug": "fairchild-street-terminal"
         }
       ],
+      "path_evidence": "arrival",
+      "path_covers": {
+        "from": false,
+        "to": true
+      },
+      "duration_minutes": 66,
       "timetable": {
         "transportboard": {
           "mon_fri": [
@@ -44981,6 +45896,12 @@
           "slug": "fairchild-street-terminal"
         }
       ],
+      "path_evidence": "arrival",
+      "path_covers": {
+        "from": false,
+        "to": true
+      },
+      "duration_minutes": 60,
       "timetable": {
         "transportboard": {
           "mon_fri": [
@@ -45197,6 +46118,12 @@
           "slug": "clifton-hall-ch-"
         }
       ],
+      "path_evidence": "departure",
+      "path_covers": {
+        "from": true,
+        "to": false
+      },
+      "duration_minutes": null,
       "timetable": {
         "transportboard": {
           "mon_fri": [
@@ -45525,6 +46452,12 @@
           "slug": "fortesque"
         }
       ],
+      "path_evidence": "departure",
+      "path_covers": {
+        "from": true,
+        "to": true
+      },
+      "duration_minutes": 62,
       "timetable": {
         "transportboard": {
           "mon_fri": [
@@ -45919,6 +46852,12 @@
           "slug": "fairchild-street-terminal"
         }
       ],
+      "path_evidence": "arrival",
+      "path_covers": {
+        "from": true,
+        "to": true
+      },
+      "duration_minutes": 60,
       "timetable": {
         "transportboard": {
           "mon_fri": [
@@ -46299,6 +47238,12 @@
           "slug": "fairchild-street-terminal"
         }
       ],
+      "path_evidence": "arrival",
+      "path_covers": {
+        "from": false,
+        "to": true
+      },
+      "duration_minutes": 48,
       "timetable": {
         "transportboard": {
           "mon_fri": [
@@ -46665,6 +47610,12 @@
           "slug": "massiah-street"
         }
       ],
+      "path_evidence": "departure",
+      "path_covers": {
+        "from": true,
+        "to": false
+      },
+      "duration_minutes": 55,
       "timetable": {
         "transportboard": {
           "mon_fri": [
@@ -47037,6 +47988,12 @@
           "slug": "princess-alice-bus-terminal"
         }
       ],
+      "path_evidence": "arrival",
+      "path_covers": {
+        "from": false,
+        "to": true
+      },
+      "duration_minutes": 47,
       "timetable": {
         "transportboard": {
           "mon_fri": [],
@@ -47307,6 +48264,12 @@
           "slug": "bath-beach"
         }
       ],
+      "path_evidence": "departure",
+      "path_covers": {
+        "from": true,
+        "to": false
+      },
+      "duration_minutes": 63,
       "timetable": {
         "transportboard": {
           "mon_fri": [],
@@ -47527,6 +48490,12 @@
           "slug": "fairchild-street-terminal"
         }
       ],
+      "path_evidence": "arrival",
+      "path_covers": {
+        "from": false,
+        "to": true
+      },
+      "duration_minutes": 55,
       "timetable": {
         "transportboard": {
           "mon_fri": [
@@ -47779,6 +48748,12 @@
           "slug": "jordans"
         }
       ],
+      "path_evidence": "departure",
+      "path_covers": {
+        "from": true,
+        "to": false
+      },
+      "duration_minutes": 36,
       "timetable": {
         "transportboard": {
           "mon_fri": [
@@ -48047,6 +49022,12 @@
           "slug": "fairchild-street-terminal"
         }
       ],
+      "path_evidence": "arrival",
+      "path_covers": {
+        "from": false,
+        "to": true
+      },
+      "duration_minutes": 25,
       "timetable": {
         "transportboard": {
           "mon_fri": [
@@ -48363,6 +49344,12 @@
           "slug": "fairchild-street-terminal"
         }
       ],
+      "path_evidence": "same",
+      "path_covers": {
+        "from": true,
+        "to": true
+      },
+      "duration_minutes": 41,
       "timetable": {
         "transportboard": {
           "mon_fri": [
@@ -48667,6 +49654,12 @@
           "slug": "drax-hall"
         }
       ],
+      "path_evidence": "same",
+      "path_covers": {
+        "from": true,
+        "to": true
+      },
+      "duration_minutes": 48,
       "timetable": {
         "transportboard": {
           "mon_fri": [
@@ -48923,6 +49916,12 @@
           "slug": "fisher-pond"
         }
       ],
+      "path_evidence": "departure",
+      "path_covers": {
+        "from": true,
+        "to": true
+      },
+      "duration_minutes": 63,
       "timetable": {
         "transportboard": {
           "mon_fri": [
@@ -49167,6 +50166,12 @@
           "slug": "fairchild-street-terminal"
         }
       ],
+      "path_evidence": "arrival",
+      "path_covers": {
+        "from": true,
+        "to": true
+      },
+      "duration_minutes": 31,
       "timetable": {
         "transportboard": {
           "mon_fri": [
@@ -49511,6 +50516,12 @@
           "slug": "fairchild-street-terminal"
         }
       ],
+      "path_evidence": "arrival",
+      "path_covers": {
+        "from": false,
+        "to": true
+      },
+      "duration_minutes": 55,
       "timetable": {
         "transportboard": {
           "mon_fri": [
@@ -49923,6 +50934,12 @@
           "slug": "college-savannah"
         }
       ],
+      "path_evidence": "same",
+      "path_covers": {
+        "from": true,
+        "to": true
+      },
+      "duration_minutes": 73,
       "timetable": {
         "transportboard": {
           "mon_fri": [
@@ -50335,6 +51352,12 @@
           "slug": "codrington-school"
         }
       ],
+      "path_evidence": "departure",
+      "path_covers": {
+        "from": true,
+        "to": false
+      },
+      "duration_minutes": 69,
       "timetable": {
         "transportboard": {
           "mon_fri": [
@@ -50721,6 +51744,12 @@
           "slug": "fairchild-street-terminal"
         }
       ],
+      "path_evidence": "arrival",
+      "path_covers": {
+        "from": false,
+        "to": true
+      },
+      "duration_minutes": 61,
       "timetable": {
         "transportboard": {
           "mon_fri": [
@@ -51061,6 +52090,12 @@
           "slug": "fairchild-street-terminal"
         }
       ],
+      "path_evidence": "arrival",
+      "path_covers": {
+        "from": true,
+        "to": true
+      },
+      "duration_minutes": null,
       "timetable": {
         "transportboard": {
           "mon_fri": [
@@ -51122,6 +52157,9 @@
       "from": "Church Village",
       "to": "Fairchild Street Terminal",
       "stops": [],
+      "path_evidence": null,
+      "path_covers": null,
+      "duration_minutes": null,
       "timetable": {
         "transportboard": {
           "mon_fri": [
@@ -51367,6 +52405,12 @@
           "slug": "church-village-ha"
         }
       ],
+      "path_evidence": "departure",
+      "path_covers": {
+        "from": true,
+        "to": true
+      },
+      "duration_minutes": null,
       "timetable": {
         "transportboard": {
           "mon_fri": [
@@ -51567,6 +52611,12 @@
           "slug": "fairchild-street-terminal"
         }
       ],
+      "path_evidence": "same",
+      "path_covers": {
+        "from": true,
+        "to": true
+      },
+      "duration_minutes": 39,
       "timetable": {
         "transit246": {
           "weekday": [

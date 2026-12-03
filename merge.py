@@ -59,6 +59,25 @@ def stop_path(route_246, index):
     return path
 
 
+def path_evidence(tb_route, route_246):
+    if not route_246 or not route_246["stops"]:
+        return None
+    described = tb_route or route_246
+    return crossref.evidence({"from": described["from"], "to": described["to"]}, route_246)
+
+
+def path_covers(tb_route, route_246):
+    """Whether each named terminal appears anywhere in Transit246's stop path."""
+    if not route_246 or not route_246["stops"]:
+        return None
+    described = tb_route or route_246
+    names = {crossref.normalize_endpoint(stop["name"]) for stop in route_246["stops"]}
+    return {
+        "from": crossref.normalize_endpoint(described["from"]) in names,
+        "to": crossref.normalize_endpoint(described["to"]) in names,
+    }
+
+
 def record(route_id, tb_route, route_246, index):
     source = route_246 or tb_route
     day_verdicts = {}
@@ -78,6 +97,10 @@ def record(route_id, tb_route, route_246, index):
         "from": tb_route["from"] if tb_route else route_246["from"],
         "to": tb_route["to"] if tb_route else route_246["to"],
         "stops": stop_path(route_246, index) if route_246 else [],
+        # Does Transit246's stop path actually start and end at the named terminals?
+        "path_evidence": path_evidence(tb_route, route_246),
+        "path_covers": path_covers(tb_route, route_246),
+        "duration_minutes": route_246.get("duration_minutes") if route_246 else None,
         "timetable": timetable,
         "agreement": day_verdicts,
         "sources": {},

@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-03T19:17:12Z",
+  "generated_at": "2026-12-03T19:41:17Z",
   "sources": {
     "transportboard": "/Users/aidanp/Projects/bb-bus-routes/data/transportboard.json",
     "transit246": "/Users/aidanp/Projects/bb-bus-routes/data/transit246.json"
@@ -7030,11 +7030,60 @@
   ],
   "unmatched_transit246": [
     {
-      "slug": "princess-alice-terminal-towards-connel-town-josey-hill",
-      "route_number": "1C",
-      "from": "Princess Alice Bus Terminal",
-      "to": "Rock Hall (1)",
-      "has_timetable": true
+      "slug": "alleyne-school-via-chalky-mount-to-bridgetown",
+      "route_number": "SCH 156",
+      "from": "Alleyne",
+      "to": "Fairchild Street Terminal",
+      "has_timetable": false
+    },
+    {
+      "slug": "alleyne-school-via-chalky-mount-to-bridgetown-200",
+      "route_number": "SCH 157",
+      "from": "Alleyne",
+      "to": "Fairchild Street Terminal",
+      "has_timetable": false
+    },
+    {
+      "slug": "springer-school-to-bayfield-via-parkinson-school",
+      "route_number": "SCH 158",
+      "from": "Springer School",
+      "to": "Marley Vale",
+      "has_timetable": false
+    },
+    {
+      "slug": "springer-garrison-to-sam-lords-castle",
+      "route_number": "SCH 162",
+      "from": "Springer School",
+      "to": "Long Bay",
+      "has_timetable": false
+    },
+    {
+      "slug": "alleyne-school-via-st-george-church-bridge-cot",
+      "route_number": "SCH 219",
+      "from": "Alleyne",
+      "to": "Fairchild Street Terminal",
+      "has_timetable": false
+    },
+    {
+      "slug": "tweedside-road-to-alleyne-school-via-st-george-church-bridge-cot",
+      "route_number": "SCH 219",
+      "from": "Fairchild Street Terminal",
+      "to": "Alleyne",
+      "has_timetable": false
+    },
+    {
+      "slug": "lester-vaughan-school-to-bridgetown-via-charles-rowe-bridge",
+      "route_number": "SCH 247",
+      "from": "Cane Garden",
+      "to": "Fairchild Street Terminal",
+      "has_timetable": false
+    },
+    {
+      "slug": "deighton-griffith-to-sam-lord-s-castle-bayfield",
+      "route_number": "SCH 305",
+      "from": "Kingsland (1)",
+      "to": "Merricks",
+      "has_timetable": false
     },
     {
       "slug": "fairchild-street-terminal-to-tasi-edey-village",
@@ -7044,17 +7093,17 @@
       "has_timetable": true
     },
     {
-      "slug": "fairy-valley-towards-fairchild-street-terminal",
-      "route_number": "12F",
-      "from": "Royal Police Training Centre",
-      "to": "Fairchild Street Terminal",
-      "has_timetable": true
-    },
-    {
       "slug": "tasi-edey-village-towards-fairchild-street-terminal",
       "route_number": "T11",
       "from": "Lower Greys",
       "to": "Fairchild Street Terminal",
+      "has_timetable": true
+    },
+    {
+      "slug": "princess-alice-terminal-towards-connel-town-josey-hill",
+      "route_number": "1C",
+      "from": "Princess Alice Bus Terminal",
+      "to": "Rock Hall (1)",
       "has_timetable": true
     },
     {
@@ -7083,6 +7132,13 @@
       "route_number": "1A",
       "from": "Princess Alice Bus Terminal",
       "to": "Date Tree Hill",
+      "has_timetable": true
+    },
+    {
+      "slug": "fairy-valley-towards-fairchild-street-terminal",
+      "route_number": "12F",
+      "from": "Royal Police Training Centre",
+      "to": "Fairchild Street Terminal",
       "has_timetable": true
     },
     {
@@ -7289,27 +7345,6 @@
       "has_timetable": false
     },
     {
-      "slug": "alleyne-school-via-chalky-mount-to-bridgetown",
-      "route_number": "SCH 156",
-      "from": "Alleyne",
-      "to": "Fairchild Street Terminal",
-      "has_timetable": false
-    },
-    {
-      "slug": "alleyne-school-via-chalky-mount-to-bridgetown-200",
-      "route_number": "SCH 157",
-      "from": "Alleyne",
-      "to": "Fairchild Street Terminal",
-      "has_timetable": false
-    },
-    {
-      "slug": "springer-school-to-bayfield-via-parkinson-school",
-      "route_number": "SCH 158",
-      "from": "Springer School",
-      "to": "Marley Vale",
-      "has_timetable": false
-    },
-    {
       "slug": "fairchild-street-to-lodge-school-via-oistins-160",
       "route_number": "SCH 159",
       "from": "Fairchild Street Terminal",
@@ -7328,13 +7363,6 @@
       "route_number": "SCH 161",
       "from": "Lodge",
       "to": "Fairchild Street Terminal",
-      "has_timetable": false
-    },
-    {
-      "slug": "springer-garrison-to-sam-lords-castle",
-      "route_number": "SCH 162",
-      "from": "Springer School",
-      "to": "Long Bay",
       "has_timetable": false
     },
     {
@@ -7534,20 +7562,6 @@
       "has_timetable": false
     },
     {
-      "slug": "alleyne-school-via-st-george-church-bridge-cot",
-      "route_number": "SCH 219",
-      "from": "Alleyne",
-      "to": "Fairchild Street Terminal",
-      "has_timetable": false
-    },
-    {
-      "slug": "tweedside-road-to-alleyne-school-via-st-george-church-bridge-cot",
-      "route_number": "SCH 219",
-      "from": "Fairchild Street Terminal",
-      "to": "Alleyne",
-      "has_timetable": false
-    },
-    {
       "slug": "princess-alice-terminal-to-st-james-secondary-via-holders-hill",
       "route_number": "SCH 220",
       "from": "Princess Alice Bus Terminal",
@@ -7615,13 +7629,6 @@
       "route_number": "SCH 246",
       "from": "Fairchild Street Terminal",
       "to": "Market Hill",
-      "has_timetable": false
-    },
-    {
-      "slug": "lester-vaughan-school-to-bridgetown-via-charles-rowe-bridge",
-      "route_number": "SCH 247",
-      "from": "Cane Garden",
-      "to": "Fairchild Street Terminal",
       "has_timetable": false
     },
     {
@@ -7699,13 +7706,6 @@
       "route_number": "SCH 304",
       "from": "Alleyne",
       "to": "Fairchild Street Terminal",
-      "has_timetable": false
-    },
-    {
-      "slug": "deighton-griffith-to-sam-lord-s-castle-bayfield",
-      "route_number": "SCH 305",
-      "from": "Kingsland (1)",
-      "to": "Merricks",
       "has_timetable": false
     }
   ],
