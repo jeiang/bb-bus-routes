@@ -1,42 +1,57 @@
 # UI prototype
 
-Throwaway. Three structural directions for the three screens of
-bbbr.jeiang.dev, switchable with `?variant=`. The point is to choose a
-direction before the SvelteKit app exists.
+Throwaway. Three planning flows in one visual language, on the real Apple
+basemap. The question this answers: how should someone standing somewhere in
+Barbados get from "here" to a place, when the timetable only says roughly
+when buses run.
 
-    python3 -m http.server 8787 -d prototype
+    MAPKIT_KEY=~/Downloads/AuthKey_XXXXXXXXXX.p8 python3 prototype/serve.py
     # then open http://localhost:8787/
 
-Arrow keys or the floating bar cycle variants; the bar also jumps between
-screens. All state lives in the query string, so any view is linkable:
-`?variant=b&screen=stop&s=0&day=saturday`.
+The floating bar at the bottom cycles variants with the arrow keys, or clicks
+D, E and F directly.
 
-| Variant | Direction | Primary affordance |
+| Variant | Flow | Primary affordance |
 | --- | --- | --- |
-| A | Map fills the screen, everything else in a bottom sheet | the map |
-| B | Printed ledger: timetable columns and a departure board | the schedule |
-| C | Line diagram: the route as a metro-style spine | the line |
+| D | You are here → nearest stops → pick a destination → journey | the sheet |
+| E | Two pins: tap the map to drop a destination, then plan | the map |
+| F | What you can reach from here, straight through, no changes | the destination index |
 
-Screens are shared across variants:
+All three keep clock times in a supporting role: the headline is the walk to
+the stop, the ride, the change and how often the bus runs.
 
-- **route** — one route drawn, its times for a chosen day, its stop sequence
-  with minutes from the origin, and what happens when the published path stops
-  short of the terminal it is named for.
-- **stop** — the routes that call at a stop with their next departures, plus
-  stops within walking distance.
-- **plan** — a saved origin-destination journey, leg by leg, and the state shown
-  when the destination has no stop in the data at all.
+## Server
+
+`serve.py` is the prototype's backend and needs only the standard library
+plus the `openssl` binary:
+
+| Route | Returns |
+| --- | --- |
+| `GET /` | static files from this directory |
+| `GET /token` | a MapKit JS token, ES256-signed with `MAPKIT_KEY` |
+| `GET /plan?fromId=&toId=&time=08:00` | a journey between two stops (or `from=lat,lon` for dropped pins) |
+| `GET /route?id=` | one route: stops, offsets, headway |
+| `GET /stop?id=` | what you can reach directly from a stop |
+
+The Maps key never enters the repository: `serve.py` reads `MAPKIT_KEY` on
+each mint and signs a 30 minute token bound to the requesting origin.
 
 ## Data
 
-`data.js` is generated from the real dataset by `extract.py`:
+`data.js` is generated from the real dataset by `extract.py`
+(`python3 prototype/extract.py`): the three detailed routes, three detailed
+stops, all 619 stops for nearest-stop maths, and the demo location.
 
-    python3 prototype/extract.py
+Real: stop positions, route paths, walk links, timetables, headways, journey
+search.
 
-Three routes (1, 12A, 10), three stops (Fairchild Street Terminal, Six Roads,
-Sandy Lane Hotel) and three journeys, including one destination with no stop
-(Sam Lords Castle). The 08:00 weekday clock is frozen so screenshots and
-reviews stay stable.
+Not real, on purpose:
 
-Not real: the basemap is the Natural Earth Barbados outline (35 points), not
-MapKit; times are the departures published for that day, not live positions.
+- **The clock.** Every plan leaves 08:00 on a weekday. There is no live bus
+  position data, so exact departures would be a claim the data cannot support;
+  headways ("every 30 min") are what the timetable can support.
+- **Your location.** A fixed demo point 285 m from Worthing, not geolocation.
+- **The basemap** is Apple's, served by MapKit JS under your Maps ID. If the
+  token fails, the page falls back to a flat coastline drawing.
+
+`coast.json` is a Natural Earth outline used only by that fallback.
