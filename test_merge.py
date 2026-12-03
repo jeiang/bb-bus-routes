@@ -28,5 +28,12 @@ class AgreementTest(unittest.TestCase):
         self.assertEqual(merge.agreement([], []), "no_times")
 
 
+class PathCoversTest(unittest.TestCase):
+    def test_terminals_are_matched_against_the_stop_path(self):
+        route_246 = {"from": "Alpha", "to": "Gamma", "stops": [{"name": "Alpha"}, {"name": "Beta"}]}
+        covered = merge.path_covers({"from": "Alpha", "to": "Gamma"}, route_246)
+        self.assertEqual(covered, {"from": True, "to": False})
+
+
 if __name__ == "__main__":
     unittest.main()
