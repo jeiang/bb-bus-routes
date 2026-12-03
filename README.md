@@ -228,6 +228,7 @@ python3 journey.py --from "Fairchild Street Terminal" --to "Oistins Terminal" --
 | `--day` | today | `weekday`, `saturday` or `sunday` |
 | `--schedule` | `auto` | `transportboard`, `transit246`, or `auto` (Transport Board when it has times that day, Transit246 otherwise) |
 | `--max-rides` | 3 | vehicles boarded |
+| `--allow-inferred-reverse` | off | let a one-way record with evidence run back |
 
 Options are ordered by arrival time, then by fewest rides. A departure is only
 considered within four hours of the requested time, so a timetable that has
@@ -239,6 +240,15 @@ Three rules keep the results honest. A route that already reaches the
 destination is never combined with a second route. Boarding a second record of
 the same route number is not a change, since the two records are the same
 service. And a walk is at most one hop, so the planner cannot wander.
+
+By default a one-way record cannot be used to come back. With
+`--allow-inferred-reverse` it can: the recorded path is reversed and the
+return departs the far end after the route's own duration plus a five minute
+turnaround, on the theory that a vehicle reaching its terminal has to come back.
+Only records with `return_evidence` get this, and an inferred leg is marked
+`"inferred": true` in the output. On the real network it mostly fills gaps
+rather than improving plans, because detours through town are often faster:
+route 33's Hincks Street to Baxters Road is 22 minutes without it and 12 with it.
 
 Stop names are matched ignoring punctuation and apostrophes, exact names first
 and then the shortest substring match, so `St. Lucy Church` finds
