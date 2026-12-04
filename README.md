@@ -45,6 +45,11 @@ either).
 | `web` | SvelteKit with adapter-static: one map that never unloads, and a panel beside it holding the planner at `/`, the indexes at `/routes` and `/stops`, and the prerendered `/route/:id` and `/stop/:id` |
 | `prototype/` | the throwaway design prototype the planner's language came from |
 
+A trip with no departure time is planned for the whole day (`when=any`): the
+search boards each route that reaches the start as a first ride and keeps the
+best plan for each set of route numbers, so the list is every way to make the
+trip, fastest first, with no clock times and no wait before the first bus.
+
 Search semantics: earliest arrival, at most four rides, walking allowed only as
 an access step, an egress step, or one hop between rides. Times stay fractional
 while searching and round half-to-even on output, so a trip renders the same
@@ -58,10 +63,12 @@ eight, or the nearest one when none is that close); the journey starts from and
 ends at whichever gets there first, the walk is counted in the arrival time, and
 each option reports it as `access` and `egress`.
 
-The map shows every stop as a dot. A stop's page draws each route through it,
-and tapping a line opens that route. The planner keeps its trip in the address
-bar (`/?from=54&to=13.0745,-59.4925&time=08:00&day=weekday`), so a journey can
-be linked; without `time` it leaves now.
+The map shows every stop as a dot, named when you hover it or zoom to street
+level. A stop's page draws each route through it, and tapping a line opens that
+route; every line follows the road the bus actually takes rather than cutting
+across the fields between stops. The planner keeps its trip in the address bar
+(`/?from=54&to=13.0745,-59.4925&time=08:00&day=weekday`), so a journey can be
+linked; without `time` it leaves now.
 
 ### Build and run
 
@@ -152,10 +159,16 @@ coordinates, and links to the return route and a PDF timetable.
   "stops": [
     { "name": "Fairchild Street Terminal", "parish": "St. Michael", "lat": 13.0961, "lon": -59.6122 }
   ],
+  "path": "yz|nApwyjJo@{@MUI[CU@WBKFQJUj@cAFKp@mAd@eAJc@DY@IBa@?YC_@Ie@Mc@S_@[",
   "return_route_slug": "bowmanston-to-fairchild-street",
   "timetable_pdf_url": "https://transit246.com/routes/fairchild-street-to-bowmanston/timetable.pdf"
 }
 ```
+
+`path` is the road the bus follows, as the page's own Google-encoded polyline at
+precision 5, taken from the markers of the route map. All 255 routes publish one,
+about 2.3 KB each, and a stop on the route sits a few metres from the line on
+average, so the path is the road rather than a guess between stops.
 
 Timetable keys come from the column headings, so a route with fewer columns
 gets fewer keys. A departure after midnight stays as printed (`00:05`).
@@ -183,10 +196,11 @@ identical timetables in both sources.
 
 ## Merged dataset
 
-`data/routes.json` holds one record per route direction. The stop path comes
-from Transit246, which is the only source with coordinates. Both schedules are
-kept verbatim and every day carries a verdict, so the merged file never invents
-a departure:
+`data/routes.json` holds one record per route direction. The stop path and the
+road between those stops both come from Transit246, which is the only source
+with coordinates; `path` is null on the 14 records without a stop list. Both
+schedules are kept verbatim and every day carries a verdict, so the merged file
+never invents a departure:
 
 | Verdict | Meaning |
 | --- | --- |

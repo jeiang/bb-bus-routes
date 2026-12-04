@@ -50,6 +50,13 @@ class Transit246Test(unittest.TestCase):
         self.assertEqual(timetable["weekday"][0], "06:15")
         self.assertEqual(timetable["weekday"][-1], "00:05")
 
+    def test_road_path(self):
+        path = self.route["path"]
+        if not isinstance(path, str):
+            self.fail("the route page should carry its road path")
+        self.assertGreater(len(path), 1000)
+        self.assertNotIn(" ", path)
+
     def test_stops_and_links(self):
         self.assertEqual(len(self.route["stops"]), 29)
         self.assertEqual(self.route["stops"][0]["parish"], "St. Michael")

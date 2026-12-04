@@ -35,9 +35,12 @@
         trip.when = 'at';
         trip.time = params.get('time');
         if (['weekday', 'saturday', 'sunday'].includes(params.get('day'))) trip.day = params.get('day');
+      } else if (params.get('when') === 'any') {
+        trip.when = 'any';
       }
       plan();
     }
+    if (!trip.from) locate({ quiet: true });
     ready = true;
   });
 
@@ -52,6 +55,8 @@
     if (trip.when === 'at') {
       params.set('time', trip.time);
       params.set('day', trip.day);
+    } else if (trip.when === 'any') {
+      params.set('when', 'any');
     }
     const search = params.toString();
     replaceState(search ? '?' + search : location.pathname, {});
@@ -77,7 +82,7 @@
     if (trip.to) pins.push({ lat: trip.to.lat, lon: trip.to.lon, cls: 'end', label: trip.to.name });
     if (shell.pin) pins.push({ lat: shell.pin.lat, lon: shell.pin.lon, cls: 'change', label: 'Dropped pin' });
     shell.view = {
-      key: option ? ['trip', endParam(trip.from), endParam(trip.to), trip.pick, option.arrive].join(':') : 'idle',
+      key: option ? ['trip', endParam(trip.from), endParam(trip.to), trip.pick, option.arrive ?? option.minutes].join(':') : 'idle',
       lines,
       pins,
       fit: option ? fit(points) : null
@@ -143,9 +148,13 @@
     shell.picking = which;
   }
 
-  function locate() {
-    locationFailed = !navigator.geolocation;
-    if (locationFailed) return;
+  // Defaulting the start to where the visitor is is a convenience, so a refusal is only worth
+  // reporting when they asked for their location.
+  function locate({ quiet = false } = {}) {
+    if (!navigator.geolocation) {
+      locationFailed = !quiet;
+      return;
+    }
     locating = true;
     navigator.geolocation.getCurrentPosition(
       (position) => {
@@ -154,7 +163,7 @@
       },
       () => {
         locating = false;
-        locationFailed = true;
+        locationFailed = !quiet;
       },
       { timeout: 8000 }
     );
@@ -163,7 +172,10 @@
   const apart = () => haversine(trip.from.lat, trip.from.lon, trip.to.lat, trip.to.lon);
 
   const rideIndex = (index) => option.legs.slice(0, index).filter((leg) => leg.type === 'ride').length;
+  // The first bus of an option: how often it runs is what a traveller without a departure time needs.
+  const lead = (candidate) => candidate.legs.find((leg) => leg.type === 'ride');
   const numbers = (candidate) => candidate.legs.filter((leg) => leg.type === 'ride').map((leg) => leg.route_number);
+  const rideWhen = (leg) => (leg.depart ? `${leg.depart} → ${leg.arrive} · ` : '') + `${leg.minutes} min ride`;
 </script>
 
 <svelte:head>
@@ -203,6 +215,7 @@
     <select bind:value={trip.when} onchange={plan} aria-label="When to leave">
       <option value="now">Leave now</option>
       <option value="at">Leave at…</option>
+      <option value="any">Any time</option>
     </select>
     {#if trip.when === 'at'}
       <input type="time" bind:value={trip.time} onchange={plan} aria-label="Departure time" />
@@ -276,7 +289,11 @@
 {:else if trip.error === 'none' && apart() < 1000}
   <div class="note"><strong>Close enough to walk.</strong> {trip.from.name} and {trip.to.name} are about {walkMinutes(apart())} minutes apart on foot, and no bus gets there sooner.</div>
 {:else if trip.error === 'none'}
-  <div class="empty"><b>No bus journey</b>Nothing connects {trip.from.name} and {trip.to.name} at that time. Try another time, or a start closer to a main road.</div>
+  {#if trip.when === 'any'}
+    <div class="empty"><b>No bus journey</b>No bus connects {trip.from.name} and {trip.to.name}. Try a start closer to a main road.</div>
+  {:else}
+    <div class="empty"><b>No bus journey</b>Nothing connects {trip.from.name} and {trip.to.name} at that time. Try another time, or a start closer to a main road.</div>
+  {/if}
 {:else if trip.error}
   <div class="empty"><b>Something went wrong</b>{trip.error}</div>
 {:else if option}
@@ -285,7 +302,7 @@
     {#each trip.options as candidate, index (index)}
       <button class="option" aria-pressed={trip.pick === index} onclick={() => (trip.pick = index)}>
         <b>{span(candidate.minutes)}</b>
-        <span class="meta">arrive {candidate.arrive}</span>
+        <span class="meta">{candidate.arrive ? 'arrive ' + candidate.arrive : every(lead(candidate)?.headway)}</span>
         <span class="tags">
           {#each numbers(candidate) as number, at (at)}<span class="tag">{number}</span>{/each}
           {#each badges(candidate, trip.options) as badge (badge)}<span class="freq">{badge}</span>{/each}
@@ -318,7 +335,7 @@
         <div>
           <div class="leg-top"><b>{leg.route_number}</b><span>{every(leg.headway)}</span></div>
           <div class="leg-main">{leg.from} → <b>{leg.to}</b></div>
-          <div class="leg-when">{leg.depart} → {leg.arrive} · {leg.minutes} min ride</div>
+          <div class="leg-when">{rideWhen(leg)}</div>
           <a class="link" href={'/route/' + encodeURIComponent(leg.route_id) + '/'}>See the whole route</a>
         </div>
       </div>

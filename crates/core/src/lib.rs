@@ -6,7 +6,7 @@ pub mod json;
 pub mod raptor;
 
 pub use data::{clock, parse_clock, Data, Day, Nearby, Route, Stop, StopIndex};
-pub use raptor::{search, search_between, Plan, Reach, Step};
+pub use raptor::{search, search_anytime, search_between, Plan, Reach, Step};
 
 #[cfg(test)]
 mod tests;

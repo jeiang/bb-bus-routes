@@ -2,7 +2,8 @@
 
 use serde_json::{json, Value};
 
-use crate::data::{clock, Data, Day, StopIndex};
+use crate::data::{clock, Data, Day, Route, StopIndex};
+use crate::geo;
 use crate::raptor::{Plan, Reach, Step};
 
 pub fn stop_ref(data: &Data, index: StopIndex) -> Value {
@@ -29,7 +30,9 @@ pub fn numbers(data: &Data, index: StopIndex) -> Vec<String> {
     numbers
 }
 
-pub fn plan_json(data: &Data, plan: &Plan, day: Day) -> Value {
+/// A plan as the site renders it. A day-wide plan carries no clock times, since
+/// it describes a way to make the trip rather than one particular departure.
+pub fn plan_json(data: &Data, plan: &Plan, day: Day, anytime: bool) -> Value {
     let legs: Vec<Value> = plan
         .legs
         .iter()
@@ -46,13 +49,7 @@ pub fn plan_json(data: &Data, plan: &Plan, day: Day) -> Value {
             }),
             Step::Ride { route, board, alight, depart, arrive } => {
                 let route = &data.routes[*route];
-                let path: Vec<Value> = route.stops[..]
-                    .iter()
-                    .enumerate()
-                    .filter(|(position, _)| *position >= index_of(route.stops.as_slice(), *board) && *position <= index_of(route.stops.as_slice(), *alight))
-                    .map(|(_, stop)| stop_ref(data, *stop))
-                    .collect();
-                json!({
+                let mut leg = json!({
                     "type": "ride",
                     "route_id": route.id,
                     "route_number": route.number,
@@ -60,25 +57,94 @@ pub fn plan_json(data: &Data, plan: &Plan, day: Day) -> Value {
                     "to": data.stops[*alight].name,
                     "from_id": data.stops[*board].id,
                     "to_id": data.stops[*alight].id,
-                    "depart": clock(depart.round_ties_even() as u32),
-                    "arrive": clock(arrive.round_ties_even() as u32),
-                    "minutes": (arrive - depart).round_ties_even() as u32,
                     "headway": route.headway(day),
-                    "path": path,
-                })
+                    "path": points(&road_between(data, route, *board, *alight)),
+                });
+                leg["minutes"] = json!((arrive - depart).round_ties_even() as u32);
+                if !anytime {
+                    leg["depart"] = json!(clock(depart.round_ties_even() as u32));
+                    leg["arrive"] = json!(clock(arrive.round_ties_even() as u32));
+                }
+                leg
             }
         })
         .collect();
 
-    json!({
-        "depart": clock(plan.depart),
-        "arrive": clock(plan.arrive.round_ties_even() as u32),
+    let mut value = json!({
         "minutes": plan.minutes(),
         "rides": plan.rides,
         "access": reach_json(data, plan.access),
         "egress": reach_json(data, plan.egress),
         "legs": legs,
-    })
+    });
+    if anytime {
+        value["anytime"] = json!(true);
+    } else {
+        value["depart"] = json!(clock(plan.depart));
+        value["arrive"] = json!(clock(plan.arrive.round_ties_even() as u32));
+    }
+    value
+}
+
+/// The road a ride follows, between two of the route's stops.
+///
+/// Transit246's path runs in the order the stops are called at, so the stretch
+/// between them is the slice of the path nearest to each. A route without a
+/// path falls back to a straight line through the stops it calls at.
+fn road_between(data: &Data, route: &Route, board: StopIndex, alight: StopIndex) -> Vec<(f64, f64)> {
+    if route.path.len() < 2 {
+        return stops_between(data, route, board, alight);
+    }
+    let board_stop = &data.stops[board];
+    let alight_stop = &data.stops[alight];
+    let start = nearest_vertex(&route.path, board_stop.lat, board_stop.lon);
+    let end = nearest_vertex(&route.path, alight_stop.lat, alight_stop.lon);
+    if start == end {
+        return stops_between(data, route, board, alight);
+    }
+    let (low, high, reversed) = if start < end { (start, end, false) } else { (end, start, true) };
+    let mut points = route.path[low..=high].to_vec();
+    if reversed {
+        points.reverse();
+    }
+    points
+}
+
+fn nearest_vertex(points: &[(f64, f64)], lat: f64, lon: f64) -> usize {
+    let mut best = 0;
+    let mut best_metres = f64::INFINITY;
+    for (index, (point_lat, point_lon)) in points.iter().enumerate() {
+        let metres = geo::haversine(lat, lon, *point_lat, *point_lon);
+        if metres < best_metres {
+            best_metres = metres;
+            best = index;
+        }
+    }
+    best
+}
+
+fn stops_between(data: &Data, route: &Route, board: StopIndex, alight: StopIndex) -> Vec<(f64, f64)> {
+    let from = route.stops.iter().position(|stop| *stop == board).unwrap_or(0);
+    let to = route.stops.iter().position(|stop| *stop == alight).unwrap_or(route.stops.len() - 1);
+    route.stops[from..=to]
+        .iter()
+        .map(|stop| {
+            let stop = &data.stops[*stop];
+            (stop.lat, stop.lon)
+        })
+        .collect()
+}
+
+fn points(points: &[(f64, f64)]) -> Vec<Value> {
+    points
+        .iter()
+        .map(|(lat, lon)| {
+            json!({
+                "lat": (lat * 100000.0).round() / 100000.0,
+                "lon": (lon * 100000.0).round() / 100000.0,
+            })
+        })
+        .collect()
 }
 
 /// The walk between a place and the stop used for it; null when the place is that stop.
@@ -91,10 +157,6 @@ fn reach_json(data: &Data, reach: Reach) -> Value {
         "minutes": reach.minutes,
         "metres": reach.metres,
     })
-}
-
-fn index_of(stops: &[StopIndex], stop: StopIndex) -> usize {
-    stops.iter().position(|candidate| *candidate == stop).unwrap_or(0)
 }
 
 pub fn route_json(data: &Data, route_index: usize, day: Day) -> Value {
@@ -118,6 +180,7 @@ pub fn route_json(data: &Data, route_index: usize, day: Day) -> Value {
         "headway": route.headway(day),
         "covers_to": route.covers_to,
         "stops": stops,
+        "path": points(&route.path),
     })
 }
 

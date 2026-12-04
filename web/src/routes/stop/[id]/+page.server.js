@@ -18,7 +18,7 @@ export function load({ params }) {
         from: route.from,
         to: route.to,
         headway: route.headway,
-        path: route.stops.map((call) => ({ lat: call.lat, lon: call.lon }))
+        path: route.path.length ? route.path : route.stops.map((call) => ({ lat: call.lat, lon: call.lon }))
       }))
   };
 }
