@@ -4,7 +4,8 @@
   import { every, plural, span, nearestStop, haversine, walkMinutes } from '$lib/format.js';
 
   const FALLBACK = { lat: 13.0734, lon: -59.584, label: 'Worthing, Christ Church' };
-  const LINES = ['#0f766e', '#c0392b', '#2f6fed', '#a3541f'];
+  // Mid-tone so a line reads on both the light and the dark basemap.
+  const LINES = ['#0d9488', '#e11d48', '#3b82f6', '#d97706'];
 
   let stops = $state([]);
   let origin = $state(FALLBACK);
@@ -385,7 +386,7 @@
             </div>
           {:else}
             <div class="leg">
-              <span class="bar" style="--c:{LINES[index % LINES.length]}"></span>
+              <span class="bar" style="--c:{LINES[journey.legs.slice(0, index).filter((before) => before.type === 'ride').length % LINES.length]}"></span>
               <div>
                 <div class="leg-top"><b>{leg.route_number}</b><span>{every(leg.headway)}</span></div>
                 <div class="leg-main">{leg.from} → <b>{leg.to}</b></div>

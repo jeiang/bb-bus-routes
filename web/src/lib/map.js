@@ -66,6 +66,7 @@ export function createMap(element, handlers = {}) {
     map = new window.mapkit.Map(element, {
       center: new window.mapkit.Coordinate(13.1, -59.58),
       zoom: 11,
+      colorScheme: window.mapkit.Map.ColorSchemes.Adaptive,
       showsCompass: false,
       showsScale: false
     });

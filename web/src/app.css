@@ -1,6 +1,7 @@
 /* bbbr: Barbados bus routes. Map first, sheet second, headways over clocks. */
 
 :root {
+  color-scheme: light dark;
   --bg: #fff;
   --bg-sunk: #f1f3f5;
   --bg-float: rgb(255 255 255 / .95);
@@ -32,6 +33,34 @@
   --fs-3: 1rem;
   --fs-4: 1.375rem;
   --fs-5: 1.75rem;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #14181c;
+    --bg-sunk: #1f252b;
+    --bg-float: rgb(20 24 28 / .92);
+    --bg-map: #1b2a30;
+    --line: #262d34;
+    --line-strong: #3a444d;
+    --text: #e8ecef;
+    --text-2: #a3afb9;
+    --accent: #2dd4bf;
+    --on-accent: #04201d;
+    --accent-text: #5eead4;
+    --accent-soft: #16302d;
+    --warn-bg: #2e2616;
+    --warn-line: #4a3d1f;
+    --warn-text: #f3d9a4;
+    --warn-strong: #fbe7c0;
+    --bad-bg: #321c1c;
+    --bad-line: #552c2c;
+    --bad-text: #f5b8b8;
+    --me: #5b8ff5;
+    --end: #e5604f;
+    --shadow: 0 1px 4px rgb(0 0 0 / .5);
+    --shadow-sheet: 0 -8px 30px rgb(0 0 0 / .4);
+  }
 }
 
 *, *::before, *::after { box-sizing: border-box; }
