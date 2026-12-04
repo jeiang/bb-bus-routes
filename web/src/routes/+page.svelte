@@ -106,6 +106,8 @@
     }
     await loadNear(origin);
     const params = new URLSearchParams(location.search);
+    const start = stops.find((candidate) => candidate.id === Number(params.get('from')));
+    if (start) chooseStart(start);
     const wanted = Number(params.get('to'));
     if (wanted) {
       const stop = stops.find((candidate) => candidate.id === wanted);

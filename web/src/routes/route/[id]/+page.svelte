@@ -62,7 +62,7 @@
         <section>
           <h2>Plan a trip</h2>
           <p class="lede">
-            <a class="link" href={"/?to=" + route.stops[0].id}>Start from {route.stops[0].name}</a> ·
+            <a class="link" href={"/?from=" + route.stops[0].id}>Start from {route.stops[0].name}</a> ·
             <a class="link" href={"/?to=" + route.stops[route.stops.length - 1].id}>End at {route.stops[route.stops.length - 1].name}</a>
           </p>
         </section>
