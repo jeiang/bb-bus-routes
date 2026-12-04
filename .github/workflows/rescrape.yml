@@ -28,6 +28,7 @@ jobs:
           python3 canonical.py
           python3 crossref.py
           python3 merge.py
+          python3 snap_paths.py
           python3 graph.py
 
       - name: Test the parsers

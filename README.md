@@ -13,6 +13,7 @@ sources. Each script writes one JSON file and touches nothing else.
 | `graph.py` | `data/routes.json` | `data/graph.json` |
 | `journey.py` | `data/graph.json` | prints journeys |
 | `merge.py` | both route files, stop file | `data/routes.json` |
+| `snap_paths.py` | `data/routes.json`, OSRM | `path_snapped` on lines the source draws coarsely |
 
 Python 3.9, standard library only. Both sites allow these paths in robots.txt;
 the scrapers use a 0.3s delay between requests and a descriptive User-Agent.
@@ -24,6 +25,7 @@ python3 scrape_transit246_stops.py        # 645 stops, about 13 minutes
 python3 canonical.py                      # sort what the crawl order decides
 python3 crossref.py                       # pair the sources, write the audit
 python3 merge.py                          # write the merged dataset
+python3 snap_paths.py                     # route coarse lines through their stops
 python3 graph.py                          # stops, interchanges and components
 python3 journey.py --from "Bath Beach" --to "Airport"
 python3 scrape_transportboard.py --limit 5 --output /tmp/check.json
@@ -201,6 +203,14 @@ road between those stops both come from Transit246, which is the only source
 with coordinates; `path` is null on the 14 records without a stop list. Both
 schedules are kept verbatim and every day carries a verdict, so the merged file
 never invents a departure:
+
+`path_snapped` appears only where the published line is too coarse to follow the
+road. Route 4 is the one such service: its line carries 134 m between points
+where the rest of the network carries 26-35 m, so `snap_paths.py` asks OSRM for
+the road through that route's own stop sequence and keeps the answer beside the
+published line. The site draws the snapped line and says so on the route page;
+the published line stays as the source gave it. OSRM is needed only when that
+script runs, never when the site is built.
 
 | Verdict | Meaning |
 | --- | --- |
