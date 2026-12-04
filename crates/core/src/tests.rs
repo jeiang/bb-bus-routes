@@ -95,6 +95,22 @@ fn a_place_ends_at_the_stop_that_arrives_first_with_its_walk_counted() {
 }
 
 #[test]
+fn a_stop_in_reach_of_both_ends_does_not_hide_the_ride_between_them() {
+    let data = toy();
+    let alpha = stop(&data, "Alpha");
+    let near_bravo = [
+        Reach { stop: alpha, minutes: 9, metres: 720 },
+        Reach { stop: stop(&data, "Bravo"), minutes: 1, metres: 80 },
+    ];
+    let plans = search_between(&data, &[Reach::at(alpha)], &near_bravo, 8 * 60, Day::Weekday, 4);
+    assert_eq!(plans.len(), 1);
+    assert_eq!(plans[0].rides, 1);
+    assert_eq!(plans[0].egress.stop, stop(&data, "Bravo"));
+    assert_eq!(plans[0].arrive.round(), (8 * 60 + 11) as f64);
+    assert!(search(&data, alpha, alpha, 8 * 60, Day::Weekday, 4).is_empty());
+}
+
+#[test]
 fn a_walk_to_a_stop_is_not_followed_by_a_walk_to_its_neighbour() {
     let data = toy();
     // From Alpha itself the best start is a 2 minute walk to Echo; a place 4 minutes from Alpha has used its walk.

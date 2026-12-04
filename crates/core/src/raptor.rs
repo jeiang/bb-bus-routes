@@ -73,9 +73,6 @@ pub fn search(data: &Data, from: StopIndex, to: StopIndex, depart: u32, day: Day
 /// Every option worth showing between two places, earliest arrival first.
 /// Each place is the set of stops in walking reach of it.
 pub fn search_between(data: &Data, from: &[Reach], to: &[Reach], depart: u32, day: Day, max_rides: usize) -> Vec<Plan> {
-    if from.iter().any(|source| to.iter().any(|target| target.stop == source.stop)) {
-        return Vec::new();
-    }
     let n = data.stops.len();
     let mut tau: Vec<Vec<f64>> = vec![vec![f64::INFINITY; n]; max_rides + 1];
     let mut pred: Vec<Vec<Option<Step>>> = vec![vec![None; n]; max_rides + 1];
@@ -173,6 +170,8 @@ pub fn search_between(data: &Data, from: &[Reach], to: &[Reach], depart: u32, da
 
         let reached = to
             .iter()
+            // Only a stop a ride got to sooner: one reached on foot from the start is not a bus journey.
+            .filter(|target| tau[round][target.stop] < tau[0][target.stop])
             // A walk between stops may not be followed by the walk to the destination.
             .filter(|target| target.metres == 0 || !matches!(last_step(&pred, target.stop, round), Some(Step::Walk { .. })))
             .map(|target| (*target, tau[round][target.stop] + target.minutes as f64))
