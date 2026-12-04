@@ -32,6 +32,22 @@ function once() {
 export function createMap(element, handlers = {}) {
   let map = null;
   let pending = null;
+  let inset = {};
+  // Set by a gesture on the map, so a resize of the sheet does not undo the user's pan or zoom.
+  let moved = false;
+
+  function fit() {
+    if (!pending || !pending.center) return;
+    const view = pending;
+    map.padding = new window.mapkit.Padding(inset.top || 0, inset.right || 0, inset.bottom || 0, inset.left || 0);
+    map.setRegionAnimated(
+      new window.mapkit.CoordinateRegion(
+        new window.mapkit.Coordinate(view.center.lat, view.center.lon),
+        new window.mapkit.CoordinateSpan(view.center.latSpan, view.center.lonSpan)
+      ),
+      false
+    );
+  }
 
   function apply(view) {
     if (!view) return;
@@ -65,17 +81,8 @@ export function createMap(element, handlers = {}) {
         )
       );
     }
-    if (view.center) {
-      const inset = view.padding || {};
-      map.padding = new window.mapkit.Padding(inset.top || 0, inset.right || 0, inset.bottom || 0, inset.left || 0);
-      map.setRegionAnimated(
-        new window.mapkit.CoordinateRegion(
-          new window.mapkit.Coordinate(view.center.lat, view.center.lon),
-          new window.mapkit.CoordinateSpan(view.center.latSpan, view.center.lonSpan)
-        ),
-        false
-      );
-    }
+    moved = false;
+    fit();
   }
 
   if (once()) {
@@ -86,6 +93,8 @@ export function createMap(element, handlers = {}) {
       showsCompass: false,
       showsScale: false
     });
+    element.addEventListener('pointerdown', () => (moved = true));
+    element.addEventListener('wheel', () => (moved = true), { passive: true });
     map.addEventListener('single-tap', (event) => {
       if (!handlers.onTap || !event.pointOnPage) return;
       const coordinate = map.convertPointOnPageToCoordinate(event.pointOnPage);
@@ -100,6 +109,10 @@ export function createMap(element, handlers = {}) {
     show(view) {
       pending = view;
       if (map) apply(view);
+    },
+    pad(padding) {
+      inset = padding || {};
+      if (map && !moved) fit();
     },
     destroy() {
       if (map) map.destroy();

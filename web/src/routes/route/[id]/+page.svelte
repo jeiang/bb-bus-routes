@@ -14,7 +14,6 @@
       const terminal = index === 0 || index === route.stops.length - 1;
       return { lat: stop.lat, lon: stop.lon, cls: terminal ? '' : 'dot', label: terminal ? stop.name : null };
     }),
-    padding: { top: 32, right: 32, bottom: 32, left: 32 },
     center: fit(route.stops)
   });
 </script>
@@ -28,7 +27,7 @@
   <Topbar />
   <div class="split">
     {#if !mapFailed}
-      <div class="sidemap"><MapView {view} onError={() => (mapFailed = true)} /></div>
+      <div class="sidemap"><MapView {view} padding={{ top: 32, right: 32, bottom: 32, left: 32 }} onError={() => (mapFailed = true)} /></div>
     {/if}
     <div class="doc">
       <div class="badge">{route.number}</div>

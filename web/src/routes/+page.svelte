@@ -87,16 +87,14 @@
       if (from) pins.push({ lat: from.lat, lon: from.lon, cls: 'end' });
       if (to) pins.push({ lat: to.lat, lon: to.lon, cls: 'end', label: to.name });
     }
-    return {
-      pins,
-      paths,
-      padding:
-        sheetWidth < windowWidth
-          ? { top: 16, right: 16, bottom: 16, left: sheetWidth + 16 }
-          : { top: 64, right: 16, bottom: sheetHeight + 16, left: 16 },
-      center: fit(points)
-    };
+    return { pins, paths, center: fit(points) };
   });
+
+  let padding = $derived(
+    sheetWidth < windowWidth
+      ? { top: 16, right: 16, bottom: 16, left: sheetWidth + 16 }
+      : { top: 64, right: 16, bottom: sheetHeight + 16, left: 16 }
+  );
 
   onMount(async () => {
     try {
@@ -265,7 +263,7 @@
 <svelte:window bind:innerWidth={windowWidth} />
 
 <div class="app">
-  <MapView {view} onTap={tapMap} onError={() => (mapFailed = true)} />
+  <MapView {view} {padding} onTap={tapMap} onError={() => (mapFailed = true)} />
 
   <div class="chrome">
     <a class="brand" href="/">BBBR <span>bus routes</span></a>

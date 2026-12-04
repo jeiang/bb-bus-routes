@@ -136,7 +136,7 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .pill-btn svg + span { margin-left: 6px; }
 
 @media (max-width: 479px) {
-  .brand span, .pill-btn svg + span { display: none; }
+  .brand span, .pill-btn:not(:disabled) svg + span { display: none; }
 }
 
 .pill-btn {
