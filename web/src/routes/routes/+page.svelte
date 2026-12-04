@@ -41,7 +41,7 @@
           <span class="tag">{route.number}</span>
           <span>
             <span class="name">{route.from} → {route.to}</span>
-            <span class="meta">{route.stops} stops · {every(route.headway)}</span>
+            <span class="meta">{route.stops} stops · {every(route.headway)}{route.duration ? ' · ' + route.duration + ' min' : ''}</span>
           </span>
           <span class="right"></span>
         </a>

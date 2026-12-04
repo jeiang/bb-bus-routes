@@ -8,6 +8,7 @@ export function load() {
       from: route.from,
       to: route.to,
       headway: route.headway,
+      duration: route.duration,
       stops: route.stops.length
     }))
   };
