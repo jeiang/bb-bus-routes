@@ -98,6 +98,7 @@ export function createMap(element, handlers = {}) {
 
   map.addEventListener('region-change-end', () => {
     element.classList.toggle('street', map.region.span.latitudeDelta < STREET_SPAN);
+    element.classList.toggle('far', map.region.span.latitudeDelta > FAR_SPAN);
   });
 
   return {

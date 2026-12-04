@@ -118,6 +118,7 @@ button { font: inherit; color: inherit; cursor: pointer; }
 /* A fingertip-sized target around a 9px dot. */
 .stop-dot::before { content: ""; position: absolute; inset: -10px; }
 .stop-dot.on { background: var(--end); }
+.far .stop-dot { width: 6px; height: 6px; border-width: 1px; }
 .street .stop-dot { width: 13px; height: 13px; }
 .street .stop-dot::after {
   content: attr(data-name); position: absolute; left: 16px; top: -4px; white-space: nowrap; pointer-events: none;
