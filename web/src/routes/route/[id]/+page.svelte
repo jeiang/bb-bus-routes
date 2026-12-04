@@ -10,7 +10,7 @@
   $effect(() => {
     shell.view = {
       key: 'route:' + route.id,
-      lines: [{ points: route.stops, color: LINES[0], width: 5 }],
+      lines: [{ points: route.path.length ? route.path : route.stops, color: LINES[0], width: 5 }],
       pins: route.stops.map((stop, index) => {
         const terminal = index === 0 || index === route.stops.length - 1;
         return { lat: stop.lat, lon: stop.lon, cls: terminal ? '' : 'dot', label: terminal ? stop.name : null };

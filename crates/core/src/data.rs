@@ -85,6 +85,8 @@ pub struct Route {
     pub from: String,
     pub to: String,
     pub stops: Vec<StopIndex>,
+    /// The road the bus follows, in the order the stops are called at, as Transit246 published it.
+    pub path: Vec<(f64, f64)>,
     /// Minutes from the route origin, kept fractional so a stop time rounds like the pipeline's.
     pub offsets: Vec<f64>,
     /// Departures from the route's origin, minutes after midnight, one list per day.
@@ -160,6 +162,8 @@ struct RawRecord {
     to: String,
     #[serde(default)]
     duration_minutes: Option<f64>,
+    #[serde(default)]
+    path: Option<String>,
     #[serde(default)]
     path_covers: Option<PathCovers>,
     #[serde(default)]
@@ -263,6 +267,7 @@ impl Data {
                 from: record.from.clone(),
                 to: record.to.clone(),
                 stops: stops_of_route,
+                path: record.path.as_deref().map(geo::decode_polyline).unwrap_or_default(),
                 offsets: raw.offsets.clone(),
                 departures,
                 duration_minutes: record.duration_minutes.or(raw.duration_minutes).map(|d| d.round() as u32),

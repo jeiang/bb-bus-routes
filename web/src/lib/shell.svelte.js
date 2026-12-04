@@ -70,8 +70,11 @@ export async function plan() {
   if (!trip.from || !trip.to) return;
   trip.busy = true;
   const { time, day } = clock();
+  const query = new URLSearchParams({ from: endParam(trip.from), to: endParam(trip.to), time, day });
+  // A day-wide plan has no departure to give the search.
+  if (trip.when === 'any') query.set('anytime', '1');
   try {
-    const response = await fetch(`/api/plan?from=${endParam(trip.from)}&to=${endParam(trip.to)}&time=${time}&day=${day}`);
+    const response = await fetch('/api/plan?' + query);
     const body = await response.json();
     if (mine !== request) return;
     if (body.error) trip.error = body.error;
@@ -101,12 +104,16 @@ export const walkMetres = (option) =>
   (option.access ? option.access.metres : 0) +
   (option.egress ? option.egress.metres : 0);
 
-// Which of the options is best at what; empty when there is nothing to compare.
+// Which of the options is best at what; a badge only when it tells options apart.
 export function badges(option, options) {
   if (options.length < 2) return [];
   const out = [];
-  if (option.minutes === Math.min(...options.map((other) => other.minutes))) out.push('Fastest');
-  if (option.rides === Math.min(...options.map((other) => other.rides))) out.push('Fewest changes');
-  if (walkMetres(option) === Math.min(...options.map(walkMetres))) out.push('Least walking');
+  const award = (label, value, all) => {
+    const low = Math.min(...all);
+    if (value === low && all.some((other) => other > low)) out.push(label);
+  };
+  award('Fastest', option.minutes, options.map((other) => other.minutes));
+  award('Fewest changes', option.rides, options.map((other) => other.rides));
+  award('Least walking', walkMetres(option), options.map(walkMetres));
   return out;
 }

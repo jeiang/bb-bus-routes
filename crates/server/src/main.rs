@@ -12,7 +12,7 @@ use axum::routing::get;
 use axum::{Json, Router};
 use bbbr_core::data::{clock, parse_clock, Day};
 use bbbr_core::json;
-use bbbr_core::{search_between, Data, Reach};
+use bbbr_core::{search_anytime, search_between, Data, Reach};
 use serde_json::{json, Value};
 use tower_http::services::{ServeDir, ServeFile};
 use tower_http::trace::TraceLayer;
@@ -136,8 +136,13 @@ async fn plan(State(app): State<Shared>, Query(params): Query<HashMap<String, St
         .and_then(|value| value.parse::<usize>().ok())
         .unwrap_or(bbbr_core::raptor::MAX_RIDES);
 
-    let plans = search_between(&app.data, &from, &to, departure, day, max_rides);
-    let options: Vec<Value> = plans.iter().map(|plan| json::plan_json(&app.data, plan, day)).collect();
+    let anytime = params.get("anytime").is_some_and(|value| value == "1" || value == "true");
+    let plans = if anytime {
+        search_anytime(&app.data, &from, &to, day, max_rides)
+    } else {
+        search_between(&app.data, &from, &to, departure, day, max_rides)
+    };
+    let options: Vec<Value> = plans.iter().map(|plan| json::plan_json(&app.data, plan, day, anytime)).collect();
     // Without a journey, the nearest stop still names where each end resolved to.
     let access = plans.first().map_or(from[0], |plan| plan.access);
     let egress = plans.first().map_or(to[0], |plan| plan.egress);
