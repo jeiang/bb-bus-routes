@@ -38,6 +38,7 @@
       }
       plan();
     }
+    if (!trip.from) locate({ quiet: true });
     ready = true;
   });
 
@@ -143,9 +144,13 @@
     shell.picking = which;
   }
 
-  function locate() {
-    locationFailed = !navigator.geolocation;
-    if (locationFailed) return;
+  // Defaulting the start to where the visitor is is a convenience, so a refusal is only worth
+  // reporting when they asked for their location.
+  function locate({ quiet = false } = {}) {
+    if (!navigator.geolocation) {
+      locationFailed = !quiet;
+      return;
+    }
     locating = true;
     navigator.geolocation.getCurrentPosition(
       (position) => {
@@ -154,7 +159,7 @@
       },
       () => {
         locating = false;
-        locationFailed = true;
+        locationFailed = !quiet;
       },
       { timeout: 8000 }
     );
