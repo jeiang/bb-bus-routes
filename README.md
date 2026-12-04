@@ -8,6 +8,7 @@ sources. Each script writes one JSON file and touches nothing else.
 | `scrape_transportboard.py` | [transportboard.com/route-finder](https://www.transportboard.com/route-finder/) | `data/transportboard.json` |
 | `scrape_transit246.py` | [transit246.com/routes](https://transit246.com/routes) | `data/transit246.json` |
 | `scrape_transit246_stops.py` | [transit246.com/stops](https://transit246.com/stops) | `data/transit246-stops.json` |
+| `canonical.py` | the three scraped files | sorts the lists the crawl order decided |
 | `crossref.py` | both route files | `data/crossref.json` |
 | `graph.py` | `data/routes.json` | `data/graph.json` |
 | `journey.py` | `data/graph.json` | prints journeys |
@@ -20,6 +21,7 @@ the scrapers use a 0.3s delay between requests and a descriptive User-Agent.
 python3 scrape_transportboard.py          # 172 routes, about 3 minutes
 python3 scrape_transit246.py              # 255 routes, about 5 minutes
 python3 scrape_transit246_stops.py        # 645 stops, about 13 minutes
+python3 canonical.py                      # sort what the crawl order decides
 python3 crossref.py                       # pair the sources, write the audit
 python3 merge.py                          # write the merged dataset
 python3 graph.py                          # stops, interchanges and components
