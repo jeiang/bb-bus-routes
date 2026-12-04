@@ -43,6 +43,12 @@
     The last stop we can place on this route is {route.stops[route.stops.length - 1].name}.
   </div>
 {/if}
+{#if route.path_derived}
+  <div class="note">
+    <strong>This line is drawn from the stops, not from the source's own shape.</strong>
+    The published line for this route is too coarse to follow the road, so it is routed through its stops instead.
+  </div>
+{/if}
 
 <div class="label">Stops <em>minutes from the start</em></div>
 <ol class="stoplist">

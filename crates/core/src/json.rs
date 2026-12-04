@@ -181,6 +181,7 @@ pub fn route_json(data: &Data, route_index: usize, day: Day) -> Value {
         "covers_to": route.covers_to,
         "stops": stops,
         "path": points(&route.path),
+        "path_derived": route.path_derived,
     })
 }
 

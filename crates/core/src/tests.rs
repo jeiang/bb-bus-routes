@@ -25,7 +25,8 @@ fn toy() -> Data {
           "routes": {
             "r1": {"route_number": "1", "stops": [1, 2, 3], "offsets": [0, 10, 20]},
             "r2": {"route_number": "2", "stops": [3, 4], "offsets": [0, 15]},
-            "r3": {"route_number": "3", "stops": [5, 4], "offsets": [0, 25]}
+            "r3": {"route_number": "3", "stops": [5, 4], "offsets": [0, 25]},
+            "r4": {"route_number": "4", "stops": [2, 3], "offsets": [0, 10]}
           }
         }"#,
     )
@@ -38,6 +39,9 @@ fn toy() -> Data {
            "timetable": {"transportboard": {"mon_fri": ["08:00", "09:00"]}}, "path_covers": {"from": true, "to": true}},
           {"id": "r2", "route_number": "2", "from": "Charlie", "to": "Delta",
            "timetable": {"transit246": {"weekday": ["08:30"]}}, "path_covers": {"from": true, "to": true}},
+          {"id": "r4", "route_number": "4", "from": "Bravo", "to": "Charlie",
+           "path_snapped": "o_lnA~adjJwQcBwQbB_X?",
+           "timetable": {"transportboard": {"mon_fri": ["09:00"]}}, "path_covers": {"from": true, "to": true}},
           {"id": "r3", "route_number": "3", "from": "Echo", "to": "Delta",
            "timetable": {"transportboard": {"mon_fri": ["08:10"]}}, "path_covers": {"from": true, "to": true}}
         ]}"#,
@@ -145,6 +149,21 @@ fn a_route_without_a_path_keeps_its_stops() {
 }
 
 #[test]
+fn a_coarse_line_is_drawn_from_the_snapped_one() {
+    let data = toy();
+    let snapped = json::route_json(&data, data.route_index("r4").unwrap(), Day::Weekday);
+    assert_eq!(snapped["path_derived"], true);
+    assert_eq!(snapped["path"].as_array().unwrap().len(), 4);
+    let published = json::route_json(&data, data.route_index("r1").unwrap(), Day::Weekday);
+    assert_eq!(published["path_derived"], false);
+    // A ride on the snapped route draws its road, not the straight line between its two stops.
+    let plans = search(&data, stop(&data, "Bravo"), stop(&data, "Charlie"), 8 * 60 + 50, Day::Weekday, 4);
+    assert_eq!(plans[0].rides, 1);
+    let plan = json::plan_json(&data, &plans[0], Day::Weekday, false);
+    assert_eq!(plan["legs"][0]["path"].as_array().unwrap().len(), 4);
+}
+
+#[test]
 fn a_day_wide_search_lists_each_way_once() {
     let data = toy();
     let from = [Reach::at(stop(&data, "Alpha"))];
@@ -240,6 +259,23 @@ fn real_route_paths_stay_inside_the_island() {
         }
     }
     assert!(checked >= 150, "checked {checked} routes with a road path");
+}
+
+#[test]
+fn real_coarse_lines_are_drawn_from_their_snapped_road() {
+    let data = real();
+    let mut derived: Vec<&str> = data.routes.iter().filter(|route| route.path_derived).map(|route| route.id.as_str()).collect();
+    derived.sort_unstable();
+    assert_eq!(derived, vec!["transportboard:169", "transportboard:17"], "only route 4's published line is too coarse");
+    for route in data.routes.iter().filter(|route| route.path_derived) {
+        let metres: f64 = route
+            .path
+            .windows(2)
+            .map(|pair| crate::geo::haversine(pair[0].0, pair[0].1, pair[1].0, pair[1].1))
+            .sum();
+        let per_point = metres / (route.path.len() - 1) as f64;
+        assert!(per_point < 40.0, "{} draws {per_point:.0} m per point", route.id);
+    }
 }
 
 #[test]
