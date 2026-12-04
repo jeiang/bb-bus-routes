@@ -1,0 +1,56 @@
+name: Rescrape
+
+on:
+  schedule:
+    # Monthly, on the 4th at 06:00 UTC (02:00 in Barbados).
+    - cron: "0 6 4 * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pull-requests: write
+
+concurrency:
+  group: rescrape
+  cancel-in-progress: false
+
+jobs:
+  rescrape:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Scrape both sources
+        run: |
+          python3 scrape_transportboard.py
+          python3 scrape_transit246.py
+          python3 scrape_transit246_stops.py
+          python3 canonical.py
+          python3 crossref.py
+          python3 merge.py
+          python3 graph.py
+
+      - name: Test the parsers
+        run: python3 -m unittest
+
+      - name: Open a pull request when the data moved
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          # The scrape date moves every run; anything else moving is real.
+          if git diff --quiet -I 'scraped_at' -- data; then
+            echo "The sources have not changed."
+            exit 0
+          fi
+          date=$(date -u +%Y-%m-%d)
+          branch="rescrape/$date"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git switch -c "$branch"
+          git add data
+          git commit -m "data: rescrape $date"
+          git push -u origin "$branch"
+          stat=$(git show --stat --oneline HEAD)
+          gh pr create --title "data: rescrape $date" --body "$stat"
+          gh pr merge "$branch" --merge --delete-branch
