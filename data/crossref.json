@@ -1,8 +1,8 @@
 {
-  "generated_at": "2026-12-04T01:06:11Z",
+  "generated_at": "2026-12-04T14:29:26Z",
   "sources": {
-    "transportboard": "/Users/aidanp/Projects/bb-bus-routes/.worktrees/site-prototype/data/transportboard.json",
-    "transit246": "/Users/aidanp/Projects/bb-bus-routes/.worktrees/site-prototype/data/transit246.json"
+    "transportboard": "/home/runner/work/bb-bus-routes/bb-bus-routes/data/transportboard.json",
+    "transit246": "/home/runner/work/bb-bus-routes/bb-bus-routes/data/transit246.json"
   },
   "threshold": 0.5,
   "summary": {

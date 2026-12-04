@@ -1,7 +1,7 @@
 {
   "source": "transit246.com",
   "source_url": "https://transit246.com/routes",
-  "scraped_at": "2026-12-04T00:48:05Z",
+  "scraped_at": "2026-12-04T14:20:41Z",
   "route_count": 255,
   "routes": [
     {
@@ -267,7 +267,7 @@
           "lon": -59.64263551401078
         }
       ],
-      "duration_minutes": 69,
+      "duration_minutes": 74,
       "return_route_slug": null,
       "timetable_pdf_url": "https://transit246.com/routes/abc-highway-oistins-terminal-to-speightstown-terminal/timetable.pdf"
     },
@@ -488,7 +488,7 @@
           "lon": -59.54153457685672
         }
       ],
-      "duration_minutes": 75,
+      "duration_minutes": 77,
       "return_route_slug": null,
       "timetable_pdf_url": "https://transit246.com/routes/abc-highway-speightstown-terminal-to-oistins/timetable.pdf"
     },
@@ -830,7 +830,7 @@
           "lon": -59.64263551401078
         }
       ],
-      "duration_minutes": 80,
+      "duration_minutes": 71,
       "return_route_slug": "speightstown-terminal-towards-airport",
       "timetable_pdf_url": "https://transit246.com/routes/airport-towards-speightstown-terminal/timetable.pdf"
     },
@@ -2403,7 +2403,7 @@
           "lon": -59.61222746501011
         }
       ],
-      "duration_minutes": 36,
+      "duration_minutes": 39,
       "return_route_slug": "fairchild-street-terminal-towards-bathsheba",
       "timetable_pdf_url": "https://transit246.com/routes/bathsheba-towards-fairchild-street-terminal/timetable.pdf"
     },
@@ -2791,7 +2791,7 @@
           "lon": -59.62179434291275
         }
       ],
-      "duration_minutes": 57,
+      "duration_minutes": 58,
       "return_route_slug": "princess-alice-bus-terminal-towards-baxter-s-bridge",
       "timetable_pdf_url": "https://transit246.com/routes/baxter-s-bridge-towards-princess-alice-bus-terminal/timetable.pdf"
     },
@@ -3295,7 +3295,7 @@
           "lon": -59.61222746501011
         }
       ],
-      "duration_minutes": 69,
+      "duration_minutes": 72,
       "return_route_slug": "fairchild-street-terminal-towards-bayfield",
       "timetable_pdf_url": "https://transit246.com/routes/bayfield-towards-fairchild-street-terminal/timetable.pdf"
     },
@@ -3858,7 +3858,7 @@
           "lon": -59.62179434291275
         }
       ],
-      "duration_minutes": 73,
+      "duration_minutes": 85,
       "return_route_slug": null,
       "timetable_pdf_url": "https://transit246.com/routes/boscobelle-to-princess-alice-bus-terminal/timetable.pdf"
     },
@@ -4185,7 +4185,7 @@
           "lon": -59.61222746501011
         }
       ],
-      "duration_minutes": 47,
+      "duration_minutes": 53,
       "return_route_slug": "fairchild-street-to-bowmanston",
       "timetable_pdf_url": "https://transit246.com/routes/bowmanston-to-fairchild-street/timetable.pdf"
     },
@@ -4694,7 +4694,7 @@
           "lon": -59.61078644
         }
       ],
-      "duration_minutes": 57,
+      "duration_minutes": 52,
       "return_route_slug": "warrens-towards-bridgetown",
       "timetable_pdf_url": "https://transit246.com/routes/bridgetown-towards-warrens/timetable.pdf"
     },
@@ -4894,7 +4894,7 @@
           "lon": -59.61222746501011
         }
       ],
-      "duration_minutes": 75,
+      "duration_minutes": 61,
       "return_route_slug": "fairchild-street-terminal-towards-chalky-mount",
       "timetable_pdf_url": "https://transit246.com/routes/chalky-mount-towards-fairchild-street-terminal/timetable.pdf"
     },
@@ -6058,7 +6058,7 @@
           "lon": -59.61881667
         }
       ],
-      "duration_minutes": 49,
+      "duration_minutes": 59,
       "return_route_slug": null,
       "timetable_pdf_url": "https://transit246.com/routes/city-circle/timetable.pdf"
     },
@@ -6945,7 +6945,7 @@
           "lon": -59.64113276
         }
       ],
-      "duration_minutes": 159,
+      "duration_minutes": 152,
       "return_route_slug": null,
       "timetable_pdf_url": null
     },
@@ -7203,7 +7203,7 @@
           "lon": -59.61222746501011
         }
       ],
-      "duration_minutes": 61,
+      "duration_minutes": 58,
       "return_route_slug": "fairchild-street-terminal-towards-college-savannah",
       "timetable_pdf_url": "https://transit246.com/routes/college-savannah-towards-fairchild-street-terminal/timetable.pdf"
     },
@@ -7632,7 +7632,7 @@
           "lon": -59.62265
         }
       ],
-      "duration_minutes": 111,
+      "duration_minutes": 107,
       "return_route_slug": null,
       "timetable_pdf_url": null
     },
@@ -7926,7 +7926,7 @@
           "lon": -59.61881667
         }
       ],
-      "duration_minutes": 78,
+      "duration_minutes": 83,
       "return_route_slug": "princess-alice-bus-terminal-towards-connell-town",
       "timetable_pdf_url": "https://transit246.com/routes/connell-town-towards-princess-alice-bus-terminal/timetable.pdf"
     },
@@ -9472,7 +9472,7 @@
           "lon": -59.62179434291275
         }
       ],
-      "duration_minutes": 54,
+      "duration_minutes": 60,
       "return_route_slug": "princess-alice-terminal-towards-airy-cot-district-d",
       "timetable_pdf_url": "https://transit246.com/routes/district-d-to-princess-alice-terminal/timetable.pdf"
     },
@@ -9676,7 +9676,7 @@
           "lon": -59.61222746501011
         }
       ],
-      "duration_minutes": 45,
+      "duration_minutes": 46,
       "return_route_slug": "faircild-street-terminal-to-drax-hall",
       "timetable_pdf_url": "https://transit246.com/routes/drax-hall-to-fairchild-street/timetable.pdf"
     },
@@ -10468,7 +10468,7 @@
           "lon": -59.4786
         }
       ],
-      "duration_minutes": 111,
+      "duration_minutes": 70,
       "return_route_slug": "society-to-fairchild-street-bus-terminal",
       "timetable_pdf_url": "https://transit246.com/routes/fairchild-street-bus-terminal-to-society/timetable.pdf"
     },
@@ -10633,7 +10633,7 @@
           "lon": -59.55803333
         }
       ],
-      "duration_minutes": 61,
+      "duration_minutes": 47,
       "return_route_slug": "flat-rock-towards-fairchild-street-terminal",
       "timetable_pdf_url": "https://transit246.com/routes/fairchild-street-bus-terminal-towards-flat-rock/timetable.pdf"
     },
@@ -10871,7 +10871,7 @@
           "lon": -59.56955
         }
       ],
-      "duration_minutes": 27,
+      "duration_minutes": 31,
       "return_route_slug": "dash-valley-towards-fairchild-street-terminal",
       "timetable_pdf_url": "https://transit246.com/routes/fairchild-street-terminal-to-dash-valley/timetable.pdf"
     },
@@ -11047,7 +11047,7 @@
           "lon": -59.48746667
         }
       ],
-      "duration_minutes": 84,
+      "duration_minutes": 58,
       "return_route_slug": null,
       "timetable_pdf_url": "https://transit246.com/routes/fairchild-street-terminal-to-kendal/timetable.pdf"
     },
@@ -11636,7 +11636,7 @@
           "lon": -59.51238333
         }
       ],
-      "duration_minutes": 71,
+      "duration_minutes": 63,
       "return_route_slug": "martin-s-bay-to-fairchild-street-terminal",
       "timetable_pdf_url": "https://transit246.com/routes/fairchild-street-terminal-to-martin-s-bay/timetable.pdf"
     },
@@ -12079,7 +12079,7 @@
           "lon": -59.52328333
         }
       ],
-      "duration_minutes": 47,
+      "duration_minutes": 75,
       "return_route_slug": "bathsheba-towards-fairchild-street-terminal",
       "timetable_pdf_url": "https://transit246.com/routes/fairchild-street-terminal-towards-bathsheba/timetable.pdf"
     },
@@ -12368,7 +12368,7 @@
           "lon": -59.45003333
         }
       ],
-      "duration_minutes": 77,
+      "duration_minutes": 58,
       "return_route_slug": "bayfield-towards-fairchild-street-terminal",
       "timetable_pdf_url": "https://transit246.com/routes/fairchild-street-terminal-towards-bayfield/timetable.pdf"
     },
@@ -12557,7 +12557,7 @@
           "lon": -59.55305
         }
       ],
-      "duration_minutes": 68,
+      "duration_minutes": 70,
       "return_route_slug": "chalky-mount-towards-fairchild-street-terminal",
       "timetable_pdf_url": "https://transit246.com/routes/fairchild-street-terminal-towards-chalky-mount/timetable.pdf"
     },
@@ -13187,7 +13187,7 @@
           "lon": -59.46344733
         }
       ],
-      "duration_minutes": 74,
+      "duration_minutes": 62,
       "return_route_slug": null,
       "timetable_pdf_url": "https://transit246.com/routes/fairchild-street-terminal-towards-college-savannah/timetable.pdf"
     },
@@ -13373,7 +13373,7 @@
           "lon": -59.52587843
         }
       ],
-      "duration_minutes": 47,
+      "duration_minutes": 43,
       "return_route_slug": null,
       "timetable_pdf_url": "https://transit246.com/routes/fairchild-street-terminal-towards-edey-village/timetable.pdf"
     },
@@ -13569,7 +13569,7 @@
           "lon": -59.4897
         }
       ],
-      "duration_minutes": 61,
+      "duration_minutes": 42,
       "return_route_slug": "fairy-valley-to-fairchild-street-terminal",
       "timetable_pdf_url": "https://transit246.com/routes/fairchild-street-terminal-towards-fairy-valley/timetable.pdf"
     },
@@ -14264,7 +14264,7 @@
           "lon": -59.42996264
         }
       ],
-      "duration_minutes": 80,
+      "duration_minutes": 68,
       "return_route_slug": "sam-lords-castle-towards-fairchild-street-terminal",
       "timetable_pdf_url": "https://transit246.com/routes/fairchild-street-terminal-towards-sam-lords-castle/timetable.pdf"
     },
@@ -14558,7 +14558,7 @@
           "lon": -59.4624
         }
       ],
-      "duration_minutes": 54,
+      "duration_minutes": 52,
       "return_route_slug": "sargeant-street-towards-fairchild-street-terminal",
       "timetable_pdf_url": "https://transit246.com/routes/fairchild-street-terminal-towards-sargeant-street/timetable.pdf"
     },
@@ -15154,7 +15154,7 @@
           "lon": -59.47055
         }
       ],
-      "duration_minutes": 89,
+      "duration_minutes": 78,
       "return_route_slug": "st-patricks-towards-fairchild-street-terminal",
       "timetable_pdf_url": "https://transit246.com/routes/fairchild-street-terminal-towards-st-patricks/timetable.pdf"
     },
@@ -15337,7 +15337,7 @@
           "lon": -59.54396667
         }
       ],
-      "duration_minutes": 63,
+      "duration_minutes": 70,
       "return_route_slug": "sugar-hill-towards-fairchild-street-terminal",
       "timetable_pdf_url": "https://transit246.com/routes/fairchild-street-terminal-towards-sugar-hill/timetable.pdf"
     },
@@ -15713,7 +15713,7 @@
           "lon": -59.54561667
         }
       ],
-      "duration_minutes": 34,
+      "duration_minutes": 38,
       "return_route_slug": "workmans-towards-fairchild-street-terminal",
       "timetable_pdf_url": "https://transit246.com/routes/fairchild-street-terminal-towards-workmans/timetable.pdf"
     },
@@ -16105,7 +16105,7 @@
           "lon": -59.48161667
         }
       ],
-      "duration_minutes": 59,
+      "duration_minutes": 48,
       "return_route_slug": "bowmanston-to-fairchild-street",
       "timetable_pdf_url": "https://transit246.com/routes/fairchild-street-to-bowmanston/timetable.pdf"
     },
@@ -17325,7 +17325,7 @@
           "lon": -59.4729
         }
       ],
-      "duration_minutes": 53,
+      "duration_minutes": 43,
       "return_route_slug": "yorkshire-towards-fairchild-street-terminal",
       "timetable_pdf_url": "https://transit246.com/routes/fairchild-street-to-yorkshire/timetable.pdf"
     },
@@ -17529,7 +17529,7 @@
           "lon": -59.52058333
         }
       ],
-      "duration_minutes": 52,
+      "duration_minutes": 45,
       "return_route_slug": "drax-hall-to-fairchild-street",
       "timetable_pdf_url": "https://transit246.com/routes/faircild-street-terminal-to-drax-hall/timetable.pdf"
     },
@@ -18063,7 +18063,7 @@
           "lon": -59.61222746501011
         }
       ],
-      "duration_minutes": 35,
+      "duration_minutes": 44,
       "return_route_slug": "fairchild-street-bus-terminal-towards-flat-rock",
       "timetable_pdf_url": "https://transit246.com/routes/flat-rock-towards-fairchild-street-terminal/timetable.pdf"
     },
@@ -20623,7 +20623,7 @@
           "lon": -59.62179434291275
         }
       ],
-      "duration_minutes": 28,
+      "duration_minutes": 24,
       "return_route_slug": "princess-alice-terminal-towards-holders-hill",
       "timetable_pdf_url": "https://transit246.com/routes/holders-hill-towards-princess-alice-terminal/timetable.pdf"
     },
@@ -20901,7 +20901,7 @@
           "lon": -59.42996264
         }
       ],
-      "duration_minutes": 115,
+      "duration_minutes": 104,
       "return_route_slug": "bayleys-primary-school-towards-holetown",
       "timetable_pdf_url": "https://transit246.com/routes/holetown-towards-bayleys-primary-school/timetable.pdf"
     },
@@ -21250,7 +21250,7 @@
           "lon": -59.62179434291275
         }
       ],
-      "duration_minutes": 89,
+      "duration_minutes": 71,
       "return_route_slug": null,
       "timetable_pdf_url": "https://transit246.com/routes/indian-ground-to-princess-alice-bus-terminal/timetable.pdf"
     },
@@ -21725,7 +21725,7 @@
           "lon": -59.62179434291275
         }
       ],
-      "duration_minutes": 94,
+      "duration_minutes": 54,
       "return_route_slug": null,
       "timetable_pdf_url": "https://transit246.com/routes/josey-hill-pie-corner-to-princess-alice-bus-terminal/timetable.pdf"
     },
@@ -21957,7 +21957,7 @@
           "lon": -59.62179434291275
         }
       ],
-      "duration_minutes": 88,
+      "duration_minutes": 87,
       "return_route_slug": null,
       "timetable_pdf_url": "https://transit246.com/routes/josey-hill-towards-princess-alice-terminal/timetable.pdf"
     },
@@ -22643,7 +22643,7 @@
           "lon": -59.64263551401078
         }
       ],
-      "duration_minutes": 104,
+      "duration_minutes": 105,
       "return_route_slug": "speightstown-terminal-towards-kirtons",
       "timetable_pdf_url": "https://transit246.com/routes/kirtons-to-speightstown-terminal/timetable.pdf"
     },
@@ -22952,7 +22952,7 @@
           "lon": -59.64263551401078
         }
       ],
-      "duration_minutes": 86,
+      "duration_minutes": 91,
       "return_route_slug": "speightstown-terminal-towards-kirtons",
       "timetable_pdf_url": "https://transit246.com/routes/kirtons-towards-speightstown-terminal/timetable.pdf"
     },
@@ -24892,7 +24892,7 @@
           "lon": -59.61222746501011
         }
       ],
-      "duration_minutes": 60,
+      "duration_minutes": 65,
       "return_route_slug": "fairchild-street-terminal-to-martin-s-bay",
       "timetable_pdf_url": "https://transit246.com/routes/martin-s-bay-to-fairchild-street-terminal/timetable.pdf"
     },
@@ -25625,7 +25625,7 @@
           "lon": -59.46344733
         }
       ],
-      "duration_minutes": 88,
+      "duration_minutes": 102,
       "return_route_slug": "college-savannah-towards-oistins",
       "timetable_pdf_url": "https://transit246.com/routes/oistins-towards-college-savannah/timetable.pdf"
     },
@@ -27709,7 +27709,7 @@
           "lon": -59.58481667
         }
       ],
-      "duration_minutes": 136,
+      "duration_minutes": 130,
       "return_route_slug": null,
       "timetable_pdf_url": "https://transit246.com/routes/princess-alice-bus-terminal-to-pie-corner/timetable.pdf"
     },
@@ -27912,7 +27912,7 @@
           "lon": -59.56648333
         }
       ],
-      "duration_minutes": 58,
+      "duration_minutes": 56,
       "return_route_slug": "baxter-s-bridge-towards-princess-alice-bus-terminal",
       "timetable_pdf_url": "https://transit246.com/routes/princess-alice-bus-terminal-towards-baxter-s-bridge/timetable.pdf"
     },
@@ -28160,7 +28160,7 @@
           "lon": -59.58481667
         }
       ],
-      "duration_minutes": 147,
+      "duration_minutes": 97,
       "return_route_slug": "boscobelle-towards-speightstown-terminal",
       "timetable_pdf_url": "https://transit246.com/routes/princess-alice-bus-terminal-towards-boscobelle/timetable.pdf"
     },
@@ -28451,7 +28451,7 @@
           "lon": -59.61763333
         }
       ],
-      "duration_minutes": 127,
+      "duration_minutes": 113,
       "return_route_slug": "connell-town-towards-princess-alice-bus-terminal",
       "timetable_pdf_url": "https://transit246.com/routes/princess-alice-bus-terminal-towards-connell-town/timetable.pdf"
     },
@@ -28699,7 +28699,7 @@
           "lon": -59.58481667
         }
       ],
-      "duration_minutes": 144,
+      "duration_minutes": 120,
       "return_route_slug": null,
       "timetable_pdf_url": "https://transit246.com/routes/princess-alice-bus-terminal-towards-indian-ground-boscobelle/timetable.pdf"
     },
@@ -28947,7 +28947,7 @@
           "lon": -59.58481667
         }
       ],
-      "duration_minutes": 120,
+      "duration_minutes": 105,
       "return_route_slug": null,
       "timetable_pdf_url": "https://transit246.com/routes/princess-alice-bus-terminal-towards-pie-corner-boscobelle/timetable.pdf"
     },
@@ -29122,7 +29122,7 @@
           "lon": -59.64263551401078
         }
       ],
-      "duration_minutes": 49,
+      "duration_minutes": 45,
       "return_route_slug": null,
       "timetable_pdf_url": "https://transit246.com/routes/princess-alice-bus-terminal-towards-speightstown-terminal/timetable.pdf"
     },
@@ -29336,7 +29336,7 @@
           "lon": -59.61763333
         }
       ],
-      "duration_minutes": 95,
+      "duration_minutes": 89,
       "return_route_slug": null,
       "timetable_pdf_url": "https://transit246.com/routes/princess-alice-bus-terminal-towards-st-lucy-church/timetable.pdf"
     },
@@ -30403,7 +30403,7 @@
           "lon": -59.61881667
         }
       ],
-      "duration_minutes": 67,
+      "duration_minutes": 102,
       "return_route_slug": null,
       "timetable_pdf_url": "https://transit246.com/routes/princess-alice-terminal-to-cave-hill-grazettes/timetable.pdf"
     },
@@ -30972,7 +30972,7 @@
           "lon": -59.58481667
         }
       ],
-      "duration_minutes": 122,
+      "duration_minutes": 119,
       "return_route_slug": null,
       "timetable_pdf_url": "https://transit246.com/routes/princess-alice-terminal-to-josey-hill-pie-corner/timetable.pdf"
     },
@@ -32078,7 +32078,7 @@
           "lon": -59.57916667
         }
       ],
-      "duration_minutes": 66,
+      "duration_minutes": 60,
       "return_route_slug": "white-hill-towards-princess-alice-terminal",
       "timetable_pdf_url": "https://transit246.com/routes/princess-alice-terminal-to-white-hill/timetable.pdf"
     },
@@ -32288,7 +32288,7 @@
           "lon": -59.58336667
         }
       ],
-      "duration_minutes": 54,
+      "duration_minutes": 55,
       "return_route_slug": "district-d-to-princess-alice-terminal",
       "timetable_pdf_url": "https://transit246.com/routes/princess-alice-terminal-towards-airy-cot-district-d/timetable.pdf"
     },
@@ -33038,7 +33038,7 @@
           "lon": -59.6369
         }
       ],
-      "duration_minutes": 75,
+      "duration_minutes": 77,
       "return_route_slug": "holders-hill-towards-princess-alice-terminal",
       "timetable_pdf_url": "https://transit246.com/routes/princess-alice-terminal-towards-holders-hill/timetable.pdf"
     },
@@ -33244,7 +33244,7 @@
           "lon": -59.60873333
         }
       ],
-      "duration_minutes": 83,
+      "duration_minutes": 77,
       "return_route_slug": null,
       "timetable_pdf_url": "https://transit246.com/routes/princess-alice-terminal-towards-indian-ground/timetable.pdf"
     },
@@ -33739,7 +33739,7 @@
           "lon": -59.59891667
         }
       ],
-      "duration_minutes": 58,
+      "duration_minutes": 59,
       "return_route_slug": "rock-hall-towards-princess-alice-terminal",
       "timetable_pdf_url": "https://transit246.com/routes/princess-alice-terminal-towards-rock-hall/timetable.pdf"
     },
@@ -33993,7 +33993,7 @@
           "lon": -59.5635
         }
       ],
-      "duration_minutes": 65,
+      "duration_minutes": 72,
       "return_route_slug": "shorey-village-towards-princess-alice-terminal",
       "timetable_pdf_url": "https://transit246.com/routes/princess-alice-terminal-towards-shorey-village/timetable.pdf"
     },
@@ -34253,7 +34253,7 @@
           "lon": -59.57706667
         }
       ],
-      "duration_minutes": 71,
+      "duration_minutes": 69,
       "return_route_slug": "st-andrew-s-church-towards-princess-alice-terminal",
       "timetable_pdf_url": "https://transit246.com/routes/princess-alice-terminal-towards-st-andrew-s-church/timetable.pdf"
     },
@@ -34446,7 +34446,7 @@
           "lon": -59.572689647726605
         }
       ],
-      "duration_minutes": 48,
+      "duration_minutes": 55,
       "return_route_slug": "sturges-towards-princess-alice-terminal",
       "timetable_pdf_url": "https://transit246.com/routes/princess-alice-terminal-towards-sturges/timetable.pdf"
     },
@@ -34813,7 +34813,7 @@
           "lon": -59.63146667
         }
       ],
-      "duration_minutes": 56,
+      "duration_minutes": 58,
       "return_route_slug": "westmoreland-to-princess-alice-terminal",
       "timetable_pdf_url": "https://transit246.com/routes/princess-alice-terninal-to-porters-westmoreand/timetable.pdf"
     },
@@ -36514,7 +36514,7 @@
           "lon": -59.62179434291275
         }
       ],
-      "duration_minutes": 62,
+      "duration_minutes": 65,
       "return_route_slug": "princess-alice-terminal-towards-rock-hall",
       "timetable_pdf_url": "https://transit246.com/routes/rock-hall-towards-princess-alice-terminal/timetable.pdf"
     },
@@ -36696,7 +36696,7 @@
           "lon": -59.64263551401078
         }
       ],
-      "duration_minutes": 66,
+      "duration_minutes": 71,
       "return_route_slug": "speightstown-terminal-towards-rock-hall",
       "timetable_pdf_url": "https://transit246.com/routes/rock-hall-towards-speightstown-terminal/timetable.pdf"
     },
@@ -36982,7 +36982,7 @@
           "lon": -59.60768333
         }
       ],
-      "duration_minutes": 70,
+      "duration_minutes": 76,
       "return_route_slug": "fairchild-street-terminal-towards-sam-lords-castle",
       "timetable_pdf_url": "https://transit246.com/routes/sam-lords-castle-towards-fairchild-street-terminal/timetable.pdf"
     },
@@ -37241,7 +37241,7 @@
           "lon": -59.61222746501011
         }
       ],
-      "duration_minutes": 66,
+      "duration_minutes": 69,
       "return_route_slug": "fairchild-street-terminal-towards-sargeant-street",
       "timetable_pdf_url": "https://transit246.com/routes/sargeant-street-towards-fairchild-street-terminal/timetable.pdf"
     },
@@ -37509,7 +37509,7 @@
           "lon": -59.62179434291275
         }
       ],
-      "duration_minutes": 80,
+      "duration_minutes": 91,
       "return_route_slug": "princess-alice-terminal-towards-shorey-village",
       "timetable_pdf_url": "https://transit246.com/routes/shorey-village-towards-princess-alice-terminal/timetable.pdf"
     },
@@ -39440,7 +39440,7 @@
           "lon": -59.61222746501011
         }
       ],
-      "duration_minutes": 51,
+      "duration_minutes": 68,
       "return_route_slug": "fairchild-street-bus-terminal-to-society",
       "timetable_pdf_url": "https://transit246.com/routes/society-to-fairchild-street-bus-terminal/timetable.pdf"
     },
@@ -40043,7 +40043,7 @@
           "lon": -59.48863333
         }
       ],
-      "duration_minutes": 86,
+      "duration_minutes": 103,
       "return_route_slug": "airport-towards-speightstown-terminal",
       "timetable_pdf_url": "https://transit246.com/routes/speightstown-terminal-towards-airport/timetable.pdf"
     },
@@ -40494,7 +40494,7 @@
           "lon": -59.52328333
         }
       ],
-      "duration_minutes": 59,
+      "duration_minutes": 52,
       "return_route_slug": "bathsheba-towards-speightstown-terminal",
       "timetable_pdf_url": "https://transit246.com/routes/speightstown-terminal-towards-bathsheba/timetable.pdf"
     },
@@ -41039,7 +41039,7 @@
           "lon": -59.46561667
         }
       ],
-      "duration_minutes": 116,
+      "duration_minutes": 114,
       "return_route_slug": "kirtons-towards-speightstown-terminal",
       "timetable_pdf_url": "https://transit246.com/routes/speightstown-terminal-towards-kirtons/timetable.pdf"
     },
@@ -41373,7 +41373,7 @@
           "lon": -59.54153457685672
         }
       ],
-      "duration_minutes": 89,
+      "duration_minutes": 91,
       "return_route_slug": "oistins-towards-speightstown-terminal",
       "timetable_pdf_url": "https://transit246.com/routes/speightstown-terminal-towards-oistins/timetable.pdf"
     },
@@ -41759,7 +41759,7 @@
           "lon": -59.59891667
         }
       ],
-      "duration_minutes": 60,
+      "duration_minutes": 54,
       "return_route_slug": "rock-hall-towards-speightstown-terminal",
       "timetable_pdf_url": "https://transit246.com/routes/speightstown-terminal-towards-rock-hall/timetable.pdf"
     },
@@ -43805,7 +43805,7 @@
           "lon": -59.62179434291275
         }
       ],
-      "duration_minutes": 65,
+      "duration_minutes": 67,
       "return_route_slug": "princess-alice-terminal-to-st-albans",
       "timetable_pdf_url": "https://transit246.com/routes/st-albans-to-princess-alice-terninal/timetable.pdf"
     },
@@ -44076,7 +44076,7 @@
           "lon": -59.62179434291275
         }
       ],
-      "duration_minutes": 63,
+      "duration_minutes": 71,
       "return_route_slug": "princess-alice-terminal-towards-st-andrew-s-church",
       "timetable_pdf_url": "https://transit246.com/routes/st-andrew-s-church-towards-princess-alice-terminal/timetable.pdf"
     },
@@ -45471,7 +45471,7 @@
           "lon": -59.61222746501011
         }
       ],
-      "duration_minutes": 57,
+      "duration_minutes": 60,
       "return_route_slug": "fairchild-street-terminal-towards-st-patricks",
       "timetable_pdf_url": "https://transit246.com/routes/st-patricks-towards-fairchild-street-terminal/timetable.pdf"
     },
@@ -45700,7 +45700,7 @@
           "lon": -59.62179434291275
         }
       ],
-      "duration_minutes": 36,
+      "duration_minutes": 49,
       "return_route_slug": "princess-alice-terminal-towards-sturges",
       "timetable_pdf_url": "https://transit246.com/routes/sturges-towards-princess-alice-terminal/timetable.pdf"
     },
@@ -45903,7 +45903,7 @@
           "lon": -59.61222746501011
         }
       ],
-      "duration_minutes": 47,
+      "duration_minutes": 49,
       "return_route_slug": "fairchild-street-terminal-towards-sugar-hill",
       "timetable_pdf_url": "https://transit246.com/routes/sugar-hill-towards-fairchild-street-terminal/timetable.pdf"
     },
@@ -48072,7 +48072,7 @@
           "lon": -59.61222746501011
         }
       ],
-      "duration_minutes": 65,
+      "duration_minutes": 56,
       "return_route_slug": "bridgetown-towards-warrens",
       "timetable_pdf_url": "https://transit246.com/routes/warrens-towards-bridgetown/timetable.pdf"
     },
@@ -48938,7 +48938,7 @@
           "lon": -59.62179434291275
         }
       ],
-      "duration_minutes": 44,
+      "duration_minutes": 48,
       "return_route_slug": "princess-alice-terminal-to-white-hill",
       "timetable_pdf_url": "https://transit246.com/routes/white-hill-towards-princess-alice-terminal/timetable.pdf"
     },
@@ -49122,7 +49122,7 @@
           "lon": -59.61222746501011
         }
       ],
-      "duration_minutes": 50,
+      "duration_minutes": 55,
       "return_route_slug": "fairchild-street-terminal-towards-workmans",
       "timetable_pdf_url": "https://transit246.com/routes/workmans-towards-fairchild-street-terminal/timetable.pdf"
     },
@@ -49322,7 +49322,7 @@
           "lon": -59.61222746501011
         }
       ],
-      "duration_minutes": 40,
+      "duration_minutes": 41,
       "return_route_slug": "fairchild-street-to-yorkshire",
       "timetable_pdf_url": "https://transit246.com/routes/yorkshire-towards-fairchild-street-terminal/timetable.pdf"
     }

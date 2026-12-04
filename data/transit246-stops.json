@@ -1,7 +1,7 @@
 {
   "source": "transit246.com",
   "source_url": "https://transit246.com/stops",
-  "scraped_at": "2026-12-04T01:00:58Z",
+  "scraped_at": "2026-12-04T14:29:26Z",
   "stop_count": 645,
   "stops": [
     {
@@ -2783,11 +2783,6 @@
           "name": "Princess Alice Terminal towards Airy Cot / District D"
         },
         {
-          "slug": "princess-alice-bus-terminal-towards-st-lucy-church",
-          "route_number": "1F",
-          "name": "Princess Alice Bus Terminal towards St. Lucy Church"
-        },
-        {
           "slug": "princess-alice-terminal-to-st-albans",
           "route_number": "1G",
           "name": "Princess Alice Terminal to St. Albans"
@@ -2808,11 +2803,6 @@
           "name": "Westmoreland to Princess Alice Terminal"
         },
         {
-          "slug": "speightstown-terminal-towards-fairchild-street-terminal",
-          "route_number": "1SA",
-          "name": "Speightstown Terminal towards Fairchild Street Terminal"
-        },
-        {
           "slug": "jaskson-to-princess-alice-terminal",
           "route_number": "22",
           "name": "Jaskson to Princess Alice Terminal"
@@ -2826,6 +2816,16 @@
           "slug": "princess-alice-terminal-to-cave-hill-grazettes",
           "route_number": "25A",
           "name": "Princess Alice Terminal to Cave Hill/Grazettes"
+        },
+        {
+          "slug": "city-circle",
+          "route_number": "33",
+          "name": "City Circle"
+        },
+        {
+          "slug": "white-hill-towards-princess-alice-terminal",
+          "route_number": "3A",
+          "name": "White Hill towards Princess Alice Terminal"
         },
         {
           "slug": "princess-alice-terminal-towards-sturges",
@@ -4270,11 +4270,6 @@
           "name": "Princess Alice Terminal towards Josey Hill"
         },
         {
-          "slug": "josey-hill-towards-princess-alice-terminal",
-          "route_number": "1C1-R",
-          "name": "Josey Hill towards Princess Alice Terminal"
-        },
-        {
           "slug": "princess-alice-terminal-to-josey-hill-pie-corner",
           "route_number": "1CB",
           "name": "Princess Alice Terminal to Josey Hill / Pie Corner"
@@ -4300,11 +4295,6 @@
           "name": "Princess Alice Terminal towards Airy Cot / District D"
         },
         {
-          "slug": "princess-alice-bus-terminal-towards-st-lucy-church",
-          "route_number": "1F",
-          "name": "Princess Alice Bus Terminal towards St. Lucy Church"
-        },
-        {
           "slug": "princess-alice-terminal-to-st-albans",
           "route_number": "1G",
           "name": "Princess Alice Terminal to St. Albans"
@@ -4313,6 +4303,11 @@
           "slug": "st-albans-to-princess-alice-terninal",
           "route_number": "1G",
           "name": "St Albans to Princess Alice Terninal"
+        },
+        {
+          "slug": "princess-alice-terninal-to-porters-westmoreand",
+          "route_number": "1P",
+          "name": "Princess Alice Terninal to Porters / Westmoreand"
         },
         {
           "slug": "princess-alice-terminal-towards-wanstead",
@@ -4330,9 +4325,14 @@
           "name": "Princess Alice Terminal to Deacon's Road"
         },
         {
-          "slug": "airport-towards-speightstown-terminal",
+          "slug": "kirtons-to-speightstown-terminal",
           "route_number": "27",
-          "name": "Airport towards Speightstown Terminal"
+          "name": "Kirtons to Speightstown Terminal"
+        },
+        {
+          "slug": "kirtons-towards-speightstown-terminal",
+          "route_number": "27",
+          "name": "Kirtons towards Speightstown Terminal"
         },
         {
           "slug": "oistins-towards-speightstown-terminal",
@@ -4340,9 +4340,9 @@
           "name": "Oistins towards Speightstown Terminal"
         },
         {
-          "slug": "speightstown-terminal-towards-airport",
+          "slug": "silver-sands-to-speightstown-bus-terminal",
           "route_number": "27",
-          "name": "Speightstown Terminal towards Airport"
+          "name": "Silver Sands to Speightstown Bus Terminal"
         },
         {
           "slug": "speightstown-terminal-towards-kirtons",
@@ -4438,11 +4438,6 @@
           "name": "Princess Alice Terminal towards Josey Hill"
         },
         {
-          "slug": "josey-hill-towards-princess-alice-terminal",
-          "route_number": "1C1-R",
-          "name": "Josey Hill towards Princess Alice Terminal"
-        },
-        {
           "slug": "princess-alice-terminal-to-josey-hill-pie-corner",
           "route_number": "1CB",
           "name": "Princess Alice Terminal to Josey Hill / Pie Corner"
@@ -4468,11 +4463,6 @@
           "name": "Princess Alice Terminal towards Airy Cot / District D"
         },
         {
-          "slug": "princess-alice-bus-terminal-towards-st-lucy-church",
-          "route_number": "1F",
-          "name": "Princess Alice Bus Terminal towards St. Lucy Church"
-        },
-        {
           "slug": "princess-alice-terminal-to-st-albans",
           "route_number": "1G",
           "name": "Princess Alice Terminal to St. Albans"
@@ -4488,14 +4478,14 @@
           "name": "Princess Alice Terninal to Porters / Westmoreand"
         },
         {
-          "slug": "westmoreland-to-princess-alice-terminal",
-          "route_number": "1P",
-          "name": "Westmoreland to Princess Alice Terminal"
+          "slug": "kirtons-to-speightstown-terminal",
+          "route_number": "27",
+          "name": "Kirtons to Speightstown Terminal"
         },
         {
-          "slug": "airport-towards-speightstown-terminal",
+          "slug": "kirtons-towards-speightstown-terminal",
           "route_number": "27",
-          "name": "Airport towards Speightstown Terminal"
+          "name": "Kirtons towards Speightstown Terminal"
         },
         {
           "slug": "oistins-towards-speightstown-terminal",
@@ -4503,9 +4493,9 @@
           "name": "Oistins towards Speightstown Terminal"
         },
         {
-          "slug": "speightstown-terminal-towards-airport",
+          "slug": "silver-sands-to-speightstown-bus-terminal",
           "route_number": "27",
-          "name": "Speightstown Terminal towards Airport"
+          "name": "Silver Sands to Speightstown Bus Terminal"
         },
         {
           "slug": "speightstown-terminal-towards-kirtons",
@@ -4516,6 +4506,16 @@
           "slug": "speightstown-terminal-towards-oistins",
           "route_number": "27",
           "name": "Speightstown Terminal Towards Oistins"
+        },
+        {
+          "slug": "bayleys-primary-school-towards-holetown",
+          "route_number": "56",
+          "name": "Bayleys Primary School towards Holetown"
+        },
+        {
+          "slug": "holetown-towards-bayleys-primary-school",
+          "route_number": "56",
+          "name": "Holetown towards Bayleys Primary School"
         }
       ]
     },
@@ -12232,11 +12232,6 @@
           "name": "Fairchild Street Terminal to Kendal"
         },
         {
-          "slug": "fairchild-street-terminal-towards-speightstown-terminal",
-          "route_number": "1SA",
-          "name": "Fairchild Street Terminal towards Speightstown Terminal"
-        },
-        {
           "slug": "fairchild-sreet-terminal-to-howells-ivy",
           "route_number": "20",
           "name": "Fairchild Sreet Terminal to Howells & Ivy"
@@ -12245,6 +12240,11 @@
           "slug": "howells-ivy-towards-fairchild-street-terminal",
           "route_number": "20",
           "name": "Howells & Ivy towards Fairchild Street Terminal"
+        },
+        {
+          "slug": "bridgetown-towards-warrens",
+          "route_number": "57",
+          "name": "Bridgetown towards Warrens"
         },
         {
           "slug": "fairchild-street-terminal-towards-chalky-mount",
@@ -12960,11 +12960,6 @@
           "name": "Princess Alice Terminal towards Josey Hill"
         },
         {
-          "slug": "josey-hill-towards-princess-alice-terminal",
-          "route_number": "1C1-R",
-          "name": "Josey Hill towards Princess Alice Terminal"
-        },
-        {
           "slug": "princess-alice-terminal-to-josey-hill-pie-corner",
           "route_number": "1CB",
           "name": "Princess Alice Terminal to Josey Hill / Pie Corner"
@@ -12990,11 +12985,6 @@
           "name": "Princess Alice Terminal towards Airy Cot / District D"
         },
         {
-          "slug": "princess-alice-bus-terminal-towards-st-lucy-church",
-          "route_number": "1F",
-          "name": "Princess Alice Bus Terminal towards St. Lucy Church"
-        },
-        {
           "slug": "princess-alice-terminal-to-st-albans",
           "route_number": "1G",
           "name": "Princess Alice Terminal to St. Albans"
@@ -13010,14 +13000,14 @@
           "name": "Princess Alice Terninal to Porters / Westmoreand"
         },
         {
-          "slug": "westmoreland-to-princess-alice-terminal",
-          "route_number": "1P",
-          "name": "Westmoreland to Princess Alice Terminal"
+          "slug": "kirtons-to-speightstown-terminal",
+          "route_number": "27",
+          "name": "Kirtons to Speightstown Terminal"
         },
         {
-          "slug": "airport-towards-speightstown-terminal",
+          "slug": "kirtons-towards-speightstown-terminal",
           "route_number": "27",
-          "name": "Airport towards Speightstown Terminal"
+          "name": "Kirtons towards Speightstown Terminal"
         },
         {
           "slug": "oistins-towards-speightstown-terminal",
@@ -13025,9 +13015,9 @@
           "name": "Oistins towards Speightstown Terminal"
         },
         {
-          "slug": "speightstown-terminal-towards-airport",
+          "slug": "silver-sands-to-speightstown-bus-terminal",
           "route_number": "27",
-          "name": "Speightstown Terminal towards Airport"
+          "name": "Silver Sands to Speightstown Bus Terminal"
         },
         {
           "slug": "speightstown-terminal-towards-kirtons",
@@ -13038,6 +13028,16 @@
           "slug": "speightstown-terminal-towards-oistins",
           "route_number": "27",
           "name": "Speightstown Terminal Towards Oistins"
+        },
+        {
+          "slug": "bayleys-primary-school-towards-holetown",
+          "route_number": "56",
+          "name": "Bayleys Primary School towards Holetown"
+        },
+        {
+          "slug": "holetown-towards-bayleys-primary-school",
+          "route_number": "56",
+          "name": "Holetown towards Bayleys Primary School"
         }
       ]
     },
@@ -17895,11 +17895,6 @@
           "name": "Westmoreland to Princess Alice Terminal"
         },
         {
-          "slug": "airport-towards-speightstown-terminal",
-          "route_number": "27",
-          "name": "Airport towards Speightstown Terminal"
-        },
-        {
           "slug": "kirtons-towards-speightstown-terminal",
           "route_number": "27",
           "name": "Kirtons towards Speightstown Terminal"
@@ -17930,9 +17925,14 @@
           "name": "Speightstown Terminal Towards Oistins"
         },
         {
-          "slug": "speightstown-terminal-towards-silver-sands",
-          "route_number": "27",
-          "name": "Speightstown Terminal towards Silver Sands"
+          "slug": "bayleys-primary-school-towards-holetown",
+          "route_number": "56",
+          "name": "Bayleys Primary School towards Holetown"
+        },
+        {
+          "slug": "holetown-towards-bayleys-primary-school",
+          "route_number": "56",
+          "name": "Holetown towards Bayleys Primary School"
         },
         {
           "slug": "speightstown-bus-terminal-to-warrens-loop",
@@ -18023,11 +18023,6 @@
           "name": "Princess Alice Terminal towards Josey Hill"
         },
         {
-          "slug": "josey-hill-towards-princess-alice-terminal",
-          "route_number": "1C1-R",
-          "name": "Josey Hill towards Princess Alice Terminal"
-        },
-        {
           "slug": "princess-alice-terminal-to-josey-hill-pie-corner",
           "route_number": "1CB",
           "name": "Princess Alice Terminal to Josey Hill / Pie Corner"
@@ -18041,11 +18036,6 @@
           "slug": "josey-hill-pie-corner-to-princess-alice-bus-terminal",
           "route_number": "1CB-R",
           "name": "Josey Hill Pie Corner to Princess Alice Bus Terminal"
-        },
-        {
-          "slug": "princess-alice-bus-terminal-towards-st-lucy-church",
-          "route_number": "1F",
-          "name": "Princess Alice Bus Terminal towards St. Lucy Church"
         },
         {
           "slug": "princess-alice-terminal-to-st-albans",
@@ -18068,24 +18058,24 @@
           "name": "Westmoreland to Princess Alice Terminal"
         },
         {
-          "slug": "fairchild-street-terminal-towards-speightstown-terminal",
-          "route_number": "1SA",
-          "name": "Fairchild Street Terminal towards Speightstown Terminal"
-        },
-        {
-          "slug": "speightstown-terminal-towards-fairchild-street-terminal",
-          "route_number": "1SA",
-          "name": "Speightstown Terminal towards Fairchild Street Terminal"
-        },
-        {
-          "slug": "airport-towards-speightstown-terminal",
+          "slug": "kirtons-to-speightstown-terminal",
           "route_number": "27",
-          "name": "Airport towards Speightstown Terminal"
+          "name": "Kirtons to Speightstown Terminal"
+        },
+        {
+          "slug": "kirtons-towards-speightstown-terminal",
+          "route_number": "27",
+          "name": "Kirtons towards Speightstown Terminal"
         },
         {
           "slug": "oistins-towards-speightstown-terminal",
           "route_number": "27",
           "name": "Oistins towards Speightstown Terminal"
+        },
+        {
+          "slug": "silver-sands-to-speightstown-bus-terminal",
+          "route_number": "27",
+          "name": "Silver Sands to Speightstown Bus Terminal"
         },
         {
           "slug": "speightstown-terminal-towards-kirtons",
@@ -18096,6 +18086,16 @@
           "slug": "speightstown-terminal-towards-oistins",
           "route_number": "27",
           "name": "Speightstown Terminal Towards Oistins"
+        },
+        {
+          "slug": "rock-hall-towards-speightstown-terminal",
+          "route_number": "29",
+          "name": "Rock Hall towards Speightstown Terminal"
+        },
+        {
+          "slug": "speightstown-terminal-towards-rock-hall",
+          "route_number": "29",
+          "name": "Speightstown Terminal towards Rock Hall"
         },
         {
           "slug": "speightstown-bus-terminal-to-warrens-loop",
@@ -24847,16 +24847,6 @@
           "name": "Westmoreland to Princess Alice Terminal"
         },
         {
-          "slug": "fairchild-street-terminal-towards-speightstown-terminal",
-          "route_number": "1SA",
-          "name": "Fairchild Street Terminal towards Speightstown Terminal"
-        },
-        {
-          "slug": "speightstown-terminal-towards-fairchild-street-terminal",
-          "route_number": "1SA",
-          "name": "Speightstown Terminal towards Fairchild Street Terminal"
-        },
-        {
           "slug": "airport-towards-speightstown-terminal",
           "route_number": "27",
           "name": "Airport towards Speightstown Terminal"
@@ -24872,6 +24862,11 @@
           "name": "Oistins towards Speightstown Terminal"
         },
         {
+          "slug": "silver-sands-to-speightstown-bus-terminal",
+          "route_number": "27",
+          "name": "Silver Sands to Speightstown Bus Terminal"
+        },
+        {
           "slug": "speightstown-terminal-towards-kirtons",
           "route_number": "27",
           "name": "Speightstown Terminal towards Kirtons"
@@ -24880,6 +24875,11 @@
           "slug": "speightstown-terminal-towards-oistins",
           "route_number": "27",
           "name": "Speightstown Terminal Towards Oistins"
+        },
+        {
+          "slug": "bayleys-primary-school-towards-holetown",
+          "route_number": "56",
+          "name": "Bayleys Primary School towards Holetown"
         }
       ]
     },
@@ -26003,11 +26003,6 @@
           "name": "Westmoreland to Princess Alice Terminal"
         },
         {
-          "slug": "fairchild-street-terminal-towards-speightstown-terminal",
-          "route_number": "1SA",
-          "name": "Fairchild Street Terminal towards Speightstown Terminal"
-        },
-        {
           "slug": "airport-towards-speightstown-terminal",
           "route_number": "27",
           "name": "Airport towards Speightstown Terminal"
@@ -26023,14 +26018,14 @@
           "name": "Kirtons towards Speightstown Terminal"
         },
         {
-          "slug": "long-bay-to-speightstown-terminal",
-          "route_number": "27",
-          "name": "Long Bay to Speightstown Terminal"
-        },
-        {
           "slug": "oistins-towards-speightstown-terminal",
           "route_number": "27",
           "name": "Oistins towards Speightstown Terminal"
+        },
+        {
+          "slug": "silver-sands-to-speightstown-bus-terminal",
+          "route_number": "27",
+          "name": "Silver Sands to Speightstown Bus Terminal"
         },
         {
           "slug": "speightstown-terminal-towards-airport",
@@ -26046,6 +26041,11 @@
           "slug": "speightstown-terminal-towards-oistins",
           "route_number": "27",
           "name": "Speightstown Terminal Towards Oistins"
+        },
+        {
+          "slug": "bayleys-primary-school-towards-holetown",
+          "route_number": "56",
+          "name": "Bayleys Primary School towards Holetown"
         }
       ]
     },
@@ -26955,16 +26955,6 @@
           "name": "Princess Alice Bus Terminal towards St. Lucy Church"
         },
         {
-          "slug": "fairchild-street-terminal-towards-speightstown-terminal",
-          "route_number": "1SA",
-          "name": "Fairchild Street Terminal towards Speightstown Terminal"
-        },
-        {
-          "slug": "speightstown-terminal-towards-fairchild-street-terminal",
-          "route_number": "1SA",
-          "name": "Speightstown Terminal towards Fairchild Street Terminal"
-        },
-        {
           "slug": "airport-towards-speightstown-terminal",
           "route_number": "27",
           "name": "Airport towards Speightstown Terminal"
@@ -26980,14 +26970,14 @@
           "name": "Kirtons towards Speightstown Terminal"
         },
         {
-          "slug": "long-bay-to-speightstown-terminal",
-          "route_number": "27",
-          "name": "Long Bay to Speightstown Terminal"
-        },
-        {
           "slug": "oistins-towards-speightstown-terminal",
           "route_number": "27",
           "name": "Oistins towards Speightstown Terminal"
+        },
+        {
+          "slug": "silver-sands-to-speightstown-bus-terminal",
+          "route_number": "27",
+          "name": "Silver Sands to Speightstown Bus Terminal"
         },
         {
           "slug": "speightstown-terminal-towards-airport",
@@ -27003,6 +26993,16 @@
           "slug": "speightstown-terminal-towards-oistins",
           "route_number": "27",
           "name": "Speightstown Terminal Towards Oistins"
+        },
+        {
+          "slug": "rock-hall-towards-speightstown-terminal",
+          "route_number": "29",
+          "name": "Rock Hall towards Speightstown Terminal"
+        },
+        {
+          "slug": "speightstown-terminal-towards-rock-hall",
+          "route_number": "29",
+          "name": "Speightstown Terminal towards Rock Hall"
         },
         {
           "slug": "speightstown-bus-terminal-to-warrens-loop",
@@ -27836,11 +27836,6 @@
           "name": "Princess Alice Terminal towards Josey Hill"
         },
         {
-          "slug": "josey-hill-towards-princess-alice-terminal",
-          "route_number": "1C1-R",
-          "name": "Josey Hill towards Princess Alice Terminal"
-        },
-        {
           "slug": "princess-alice-terminal-to-josey-hill-pie-corner",
           "route_number": "1CB",
           "name": "Princess Alice Terminal to Josey Hill / Pie Corner"
@@ -27866,11 +27861,6 @@
           "name": "Princess Alice Terminal towards Airy Cot / District D"
         },
         {
-          "slug": "princess-alice-bus-terminal-towards-st-lucy-church",
-          "route_number": "1F",
-          "name": "Princess Alice Bus Terminal towards St. Lucy Church"
-        },
-        {
           "slug": "princess-alice-terminal-to-st-albans",
           "route_number": "1G",
           "name": "Princess Alice Terminal to St. Albans"
@@ -27886,14 +27876,14 @@
           "name": "Princess Alice Terninal to Porters / Westmoreand"
         },
         {
-          "slug": "westmoreland-to-princess-alice-terminal",
-          "route_number": "1P",
-          "name": "Westmoreland to Princess Alice Terminal"
+          "slug": "kirtons-to-speightstown-terminal",
+          "route_number": "27",
+          "name": "Kirtons to Speightstown Terminal"
         },
         {
-          "slug": "airport-towards-speightstown-terminal",
+          "slug": "kirtons-towards-speightstown-terminal",
           "route_number": "27",
-          "name": "Airport towards Speightstown Terminal"
+          "name": "Kirtons towards Speightstown Terminal"
         },
         {
           "slug": "oistins-towards-speightstown-terminal",
@@ -27901,9 +27891,9 @@
           "name": "Oistins towards Speightstown Terminal"
         },
         {
-          "slug": "speightstown-terminal-towards-airport",
+          "slug": "silver-sands-to-speightstown-bus-terminal",
           "route_number": "27",
-          "name": "Speightstown Terminal towards Airport"
+          "name": "Silver Sands to Speightstown Bus Terminal"
         },
         {
           "slug": "speightstown-terminal-towards-kirtons",
@@ -27914,6 +27904,16 @@
           "slug": "speightstown-terminal-towards-oistins",
           "route_number": "27",
           "name": "Speightstown Terminal Towards Oistins"
+        },
+        {
+          "slug": "bayleys-primary-school-towards-holetown",
+          "route_number": "56",
+          "name": "Bayleys Primary School towards Holetown"
+        },
+        {
+          "slug": "holetown-towards-bayleys-primary-school",
+          "route_number": "56",
+          "name": "Holetown towards Bayleys Primary School"
         },
         {
           "slug": "speightstown-bus-terminal-to-warrens-loop",
@@ -34302,11 +34302,6 @@
           "name": "Kirtons towards Speightstown Terminal"
         },
         {
-          "slug": "long-bay-to-speightstown-terminal",
-          "route_number": "27",
-          "name": "Long Bay to Speightstown Terminal"
-        },
-        {
           "slug": "oistins-towards-speightstown-terminal",
           "route_number": "27",
           "name": "Oistins towards Speightstown Terminal"
@@ -34332,14 +34327,29 @@
           "name": "Speightstown Terminal Towards Oistins"
         },
         {
-          "slug": "speightstown-terminal-towards-silver-sands",
-          "route_number": "27",
-          "name": "Speightstown Terminal towards Silver Sands"
+          "slug": "oistins-terminal-to-st-george-church",
+          "route_number": "28",
+          "name": "Oistins Terminal to St. George Church"
+        },
+        {
+          "slug": "city-circle",
+          "route_number": "33",
+          "name": "City Circle"
+        },
+        {
+          "slug": "bridgetown-towards-warrens",
+          "route_number": "57",
+          "name": "Bridgetown towards Warrens"
         },
         {
           "slug": "warrens-towards-bridgetown",
           "route_number": "57",
           "name": "Warrens towards Bridgetown"
+        },
+        {
+          "slug": "oistins-towards-bridgefield-via-green-gill",
+          "route_number": "60",
+          "name": "Oistins towards Bridgefield via Green Gill"
         },
         {
           "slug": "fairchild-street-terminal-towards-sargeant-street",
@@ -34360,16 +34370,6 @@
           "slug": "fairchild-street-to-bowmanston",
           "route_number": "7A",
           "name": "Fairchild Street to Bowmanston"
-        },
-        {
-          "slug": "bath-towards-princess-alice-terminal",
-          "route_number": "7B",
-          "name": "Bath towards Princess Alice Terminal"
-        },
-        {
-          "slug": "princess-alice-terminal-towards-bath",
-          "route_number": "7B",
-          "name": "Princess Alice Terminal towards Bath"
         },
         {
           "slug": "greens-st-judes-towards-fairchild-street-terminal",
@@ -36965,11 +36965,6 @@
           "name": "Josey Hill Pie Corner to Princess Alice Bus Terminal"
         },
         {
-          "slug": "princess-alice-bus-terminal-towards-st-lucy-church",
-          "route_number": "1F",
-          "name": "Princess Alice Bus Terminal towards St. Lucy Church"
-        },
-        {
           "slug": "princess-alice-terminal-to-st-albans",
           "route_number": "1G",
           "name": "Princess Alice Terminal to St. Albans"
@@ -36990,24 +36985,14 @@
           "name": "Westmoreland to Princess Alice Terminal"
         },
         {
-          "slug": "fairchild-street-terminal-towards-speightstown-terminal",
-          "route_number": "1SA",
-          "name": "Fairchild Street Terminal towards Speightstown Terminal"
-        },
-        {
-          "slug": "speightstown-terminal-towards-fairchild-street-terminal",
-          "route_number": "1SA",
-          "name": "Speightstown Terminal towards Fairchild Street Terminal"
-        },
-        {
-          "slug": "airport-towards-speightstown-terminal",
-          "route_number": "27",
-          "name": "Airport towards Speightstown Terminal"
-        },
-        {
           "slug": "kirtons-to-speightstown-terminal",
           "route_number": "27",
           "name": "Kirtons to Speightstown Terminal"
+        },
+        {
+          "slug": "kirtons-towards-speightstown-terminal",
+          "route_number": "27",
+          "name": "Kirtons towards Speightstown Terminal"
         },
         {
           "slug": "oistins-towards-speightstown-terminal",
@@ -37015,14 +37000,29 @@
           "name": "Oistins towards Speightstown Terminal"
         },
         {
-          "slug": "speightstown-terminal-towards-airport",
-          "route_number": "27",
-          "name": "Speightstown Terminal towards Airport"
-        },
-        {
           "slug": "speightstown-terminal-towards-kirtons",
           "route_number": "27",
           "name": "Speightstown Terminal towards Kirtons"
+        },
+        {
+          "slug": "speightstown-terminal-towards-oistins",
+          "route_number": "27",
+          "name": "Speightstown Terminal Towards Oistins"
+        },
+        {
+          "slug": "rock-hall-towards-speightstown-terminal",
+          "route_number": "29",
+          "name": "Rock Hall towards Speightstown Terminal"
+        },
+        {
+          "slug": "speightstown-terminal-towards-rock-hall",
+          "route_number": "29",
+          "name": "Speightstown Terminal towards Rock Hall"
+        },
+        {
+          "slug": "speightstown-bus-terminal-to-warrens-loop",
+          "route_number": "59",
+          "name": "Speightstown Bus Terminal to Warrens Loop"
         }
       ]
     },
