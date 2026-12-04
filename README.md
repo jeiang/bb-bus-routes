@@ -42,7 +42,7 @@ either).
 | --- | --- |
 | `crates/core` | loads the merged dataset, round-based search (RAPTOR style), JSON shapes |
 | `crates/server` | `bbbr`: axum API, MapKit tokens, static site |
-| `web` | SvelteKit with adapter-static: planner at `/`, indexes at `/routes` and `/stops`, prerendered `/route/:id` and `/stop/:id` |
+| `web` | SvelteKit with adapter-static: one map that never unloads, and a panel beside it holding the planner at `/`, the indexes at `/routes` and `/stops`, and the prerendered `/route/:id` and `/stop/:id` |
 | `prototype/` | the throwaway design prototype the planner's language came from |
 
 Search semantics: earliest arrival, at most four rides, walking allowed only as
@@ -50,10 +50,18 @@ an access step, an egress step, or one hop between rides. Times stay fractional
 while searching and round half-to-even on output, so a trip renders the same
 minute here as in `journey.py`.
 
-Place names resolve to stops: the destination box matches stop names locally
-first, then asks MapKit where the typed place is and offers the stop you would
-walk to from there (`prior park` → Hoytes Village, 528 m). The destination is
-always a stop; no address is ever invented.
+Either end of a trip is a stop or a point: a stop by name or by tapping its dot,
+a point by tapping the map, by "my location", or by a place name that MapKit
+resolves to coordinates. `/api/plan` takes a stop id or `lat,lon` for `from` and
+`to`. A point is offered to the search as every stop within 800 m of it (at most
+eight, or the nearest one when none is that close); the journey starts from and
+ends at whichever gets there first, the walk is counted in the arrival time, and
+each option reports it as `access` and `egress`.
+
+The map shows every stop as a dot. A stop's page draws each route through it,
+and tapping a line opens that route. The planner keeps its trip in the address
+bar (`/?from=54&to=13.0745,-59.4925&time=08:00&day=weekday`), so a journey can
+be linked; without `time` it leaves now.
 
 ### Build and run
 
