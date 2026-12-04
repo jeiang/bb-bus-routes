@@ -113,7 +113,11 @@ button { font: inherit; color: inherit; cursor: pointer; }
 
 .map { position: absolute; inset: 0; }
 
-.chrome { position: absolute; left: 12px; right: 12px; top: 12px; display: flex; gap: 8px; align-items: flex-start; pointer-events: none; }
+.chrome {
+  position: absolute; top: max(12px, env(safe-area-inset-top));
+  left: max(12px, env(safe-area-inset-left)); right: max(12px, env(safe-area-inset-right));
+  display: flex; gap: 8px; align-items: center; pointer-events: none;
+}
 .chrome > * { pointer-events: auto; }
 
 .brand {
@@ -125,7 +129,13 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .brand span { font-weight: 500; color: var(--text-2); }
 .brand:active, .pill-btn:active { scale: .97; }
 
-.chrome-right { margin-left: auto; }
+.chrome-right { margin-left: auto; display: flex; gap: 8px; }
+.pill-btn svg { width: 18px; height: 18px; flex: none; fill: currentColor; }
+.pill-btn svg + span { margin-left: 6px; }
+
+@media (max-width: 479px) {
+  .brand span, .pill-btn svg + span { display: none; }
+}
 
 .pill-btn {
   display: inline-flex; align-items: center; border: 0; padding: 8px 12px; border-radius: 999px;
@@ -157,9 +167,7 @@ button { font: inherit; color: inherit; cursor: pointer; }
 
 .sheet-head { padding: 8px 16px 0; flex: none; }
 
-.grab { width: 34px; height: 4px; margin: 4px auto 12px; border-radius: 99px; background: var(--line-strong); }
-
-.sheet-body { overflow: auto; overscroll-behavior: contain; padding: 0 16px 18px; }
+.sheet-body { overflow: auto; overscroll-behavior: contain; padding: 0 16px max(18px, env(safe-area-inset-bottom)); }
 
 .tripbox { display: flex; flex-direction: column; gap: 6px; margin-top: 8px; }
 
@@ -225,7 +233,7 @@ button { font: inherit; color: inherit; cursor: pointer; }
 }
 .note strong { color: var(--warn-strong); }
 
-.empty { padding: 16px 14px; border-radius: 14px; background: var(--bad-bg); border: 1px solid var(--bad-line); color: var(--bad-text); font-size: var(--fs-2); line-height: 1.5; }
+.empty { margin-top: 14px; padding: 16px 14px; border-radius: 14px; background: var(--bad-bg); border: 1px solid var(--bad-line); color: var(--bad-text); font-size: var(--fs-2); line-height: 1.5; }
 .empty b { display: block; margin-bottom: 4px; font-size: var(--fs-3); }
 
 /* ---------- journey ---------- */

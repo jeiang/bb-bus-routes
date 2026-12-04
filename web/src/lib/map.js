@@ -52,6 +52,8 @@ export function createMap(element, handlers = {}) {
       );
     }
     if (view.center) {
+      const inset = view.padding || {};
+      map.padding = new window.mapkit.Padding(inset.top || 0, inset.right || 0, inset.bottom || 0, inset.left || 0);
       map.setRegionAnimated(
         new window.mapkit.CoordinateRegion(
           new window.mapkit.Coordinate(view.center.lat, view.center.lon),

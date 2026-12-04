@@ -22,6 +22,7 @@
   let busy = $state(false);
   let mapFailed = $state(false);
   let locating = $state(false);
+  let sheetHeight = $state(0);
   let placeRows = $state([]);
   let placeBusy = $state(false);
 
@@ -91,6 +92,7 @@
     return {
       pins,
       paths,
+      padding: { top: 64, right: 16, bottom: sheetHeight + 16, left: 16 },
       center: {
         lat: (Math.max(...lats) + Math.min(...lats)) / 2,
         lon: (Math.max(...lons) + Math.min(...lons)) / 2,
@@ -266,13 +268,15 @@
     <div class="chrome-right">
       <a class="pill-btn" href="/routes/">Routes</a>
       <a class="pill-btn" href="/stops/">Stops</a>
-      <button class="pill-btn" onclick={useMyLocation} disabled={locating}>{locating ? 'Locating…' : 'Use my location'}</button>
+      <button class="pill-btn" onclick={useMyLocation} disabled={locating} aria-label="Use my location">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 3 3 10.5v1l6.8 2.7 2.7 6.8h1z" /></svg>
+        <span>{locating ? 'Locating…' : 'Use my location'}</span>
+      </button>
     </div>
   </div>
 
-  <div class="sheet">
+  <div class="sheet" bind:clientHeight={sheetHeight}>
     <div class="sheet-head">
-      <div class="grab"></div>
       <div class="tripbox">
         <button class="slot" class:on={browsingStart} onclick={() => (browsingStart = true)}>
           <span class="dot"></span>
@@ -296,7 +300,7 @@
         {:else}
           <label class="slot" class:on={!browsingStart}>
             <span class="dot end"></span>
-            <input bind:value={query} placeholder="Any stop, place, or tap the map" />
+            <input bind:value={query} placeholder="Where to?" />
             {#if to}
               <button class="slot-change" onclick={clearDestination}>clear</button>
             {:else}
