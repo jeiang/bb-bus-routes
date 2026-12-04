@@ -12,7 +12,7 @@
     paths: [{ points: route.stops, color: LINES[0], width: 5 }],
     pins: route.stops.map((stop, index) => {
       const terminal = index === 0 || index === route.stops.length - 1;
-      return { lat: stop.lat, lon: stop.lon, cls: terminal ? '' : 'small', label: terminal ? stop.name : null };
+      return { lat: stop.lat, lon: stop.lon, cls: terminal ? '' : 'dot', label: terminal ? stop.name : null };
     }),
     padding: { top: 32, right: 32, bottom: 32, left: 32 },
     center: fit(route.stops)
