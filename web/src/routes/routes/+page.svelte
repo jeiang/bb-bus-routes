@@ -25,7 +25,7 @@
 
 <div class="page">
   <a class="topbar" href="/">BBBR <span>bus routes</span></a>
-  <div class="doc">
+  <div class="doc wide">
     <h1>Routes</h1>
     <p class="lede">{data.routes.length} route directions · <a class="link" href="/stops/">stops</a></p>
 
@@ -34,15 +34,17 @@
     </div>
 
     <div class="label">{shown.length} shown</div>
-    {#each shown as route (route.id)}
-      <a class="row" href={"/route/" + encodeURIComponent(route.id) + "/"}>
-        <span class="tag">{route.number}</span>
-        <span>
-          <span class="name">{route.from} → {route.to}</span>
-          <span class="meta">{route.stops} stops · {every(route.headway)}</span>
-        </span>
-        <span class="right"></span>
-      </a>
-    {/each}
+    <div class="rowgrid">
+      {#each shown as route (route.id)}
+        <a class="row" href={"/route/" + encodeURIComponent(route.id) + "/"}>
+          <span class="tag">{route.number}</span>
+          <span>
+            <span class="name">{route.from} → {route.to}</span>
+            <span class="meta">{route.stops} stops · {every(route.headway)}</span>
+          </span>
+          <span class="right"></span>
+        </a>
+      {/each}
+    </div>
   </div>
 </div>

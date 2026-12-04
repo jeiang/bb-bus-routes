@@ -25,7 +25,7 @@
 
 <div class="page">
   <a class="topbar" href="/">BBBR <span>bus routes</span></a>
-  <div class="doc">
+  <div class="doc wide">
     <h1>Stops</h1>
     <p class="lede">{data.stops.length} stops · <a class="link" href="/routes/">routes</a></p>
 
@@ -34,15 +34,17 @@
     </div>
 
     <div class="label">{shown.length} shown</div>
-    {#each shown as stop (stop.id)}
-      <a class="row" href={"/stop/" + stop.id + "/"}>
-        <span class="tag">{stop.numbers.length}</span>
-        <span>
-          <span class="name">{stop.name}</span>
-          <span class="meta">{stop.parish || 'Barbados'} · {stop.numbers.join(' · ')}</span>
-        </span>
-        <span class="right"></span>
-      </a>
-    {/each}
+    <div class="rowgrid">
+      {#each shown as stop (stop.id)}
+        <a class="row" href={"/stop/" + stop.id + "/"}>
+          <span class="tag">{stop.numbers.length}</span>
+          <span>
+            <span class="name">{stop.name}</span>
+            <span class="meta">{stop.parish || 'Barbados'} · {stop.numbers.join(' · ')}</span>
+          </span>
+          <span class="right"></span>
+        </a>
+      {/each}
+    </div>
   </div>
 </div>

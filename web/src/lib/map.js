@@ -1,5 +1,19 @@
 let initialised = false;
 
+// Mid-tone so a line reads on both the light and the dark basemap.
+export const LINES = ['#0d9488', '#e11d48', '#3b82f6', '#d97706'];
+
+export function fit(points) {
+  const lats = points.map((point) => point.lat);
+  const lons = points.map((point) => point.lon);
+  return {
+    lat: (Math.max(...lats) + Math.min(...lats)) / 2,
+    lon: (Math.max(...lons) + Math.min(...lons)) / 2,
+    latSpan: Math.max(Math.max(...lats) - Math.min(...lats), 0.014) * 1.6,
+    lonSpan: Math.max(Math.max(...lons) - Math.min(...lons), 0.014) * 1.6
+  };
+}
+
 function once() {
   if (initialised) return true;
   if (typeof window === 'undefined' || typeof window.mapkit === 'undefined') return false;

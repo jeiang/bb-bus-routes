@@ -1,11 +1,10 @@
 <script>
   import { onMount } from 'svelte';
   import MapView from '$lib/Map.svelte';
+  import { LINES, fit } from '$lib/map.js';
   import { every, plural, span, nearestStop, haversine, walkMinutes } from '$lib/format.js';
 
   const FALLBACK = { lat: 13.0734, lon: -59.584, label: 'Worthing, Christ Church' };
-  // Mid-tone so a line reads on both the light and the dark basemap.
-  const LINES = ['#0d9488', '#e11d48', '#3b82f6', '#d97706'];
 
   let stops = $state([]);
   let origin = $state(FALLBACK);
@@ -23,6 +22,8 @@
   let mapFailed = $state(false);
   let locating = $state(false);
   let sheetHeight = $state(0);
+  let sheetWidth = $state(0);
+  let windowWidth = $state(0);
   let placeRows = $state([]);
   let placeBusy = $state(false);
 
@@ -85,20 +86,14 @@
       if (from) pins.push({ lat: from.lat, lon: from.lon, cls: 'end' });
       if (to) pins.push({ lat: to.lat, lon: to.lon, cls: 'end', label: to.name });
     }
-    const lats = points.map((point) => point.lat);
-    const lons = points.map((point) => point.lon);
-    const latSpan = Math.max(Math.max(...lats) - Math.min(...lats), 0.014) * 1.6;
-    const lonSpan = Math.max(Math.max(...lons) - Math.min(...lons), 0.014) * 1.6;
     return {
       pins,
       paths,
-      padding: { top: 64, right: 16, bottom: sheetHeight + 16, left: 16 },
-      center: {
-        lat: (Math.max(...lats) + Math.min(...lats)) / 2,
-        lon: (Math.max(...lons) + Math.min(...lons)) / 2,
-        latSpan,
-        lonSpan
-      }
+      padding:
+        sheetWidth < windowWidth
+          ? { top: 16, right: 16, bottom: 16, left: sheetWidth + 16 }
+          : { top: 64, right: 16, bottom: sheetHeight + 16, left: 16 },
+      center: fit(points)
     };
   });
 
@@ -260,6 +255,8 @@
   <meta name="description" content="Plan a bus trip anywhere in Barbados from the nearest stop." />
 </svelte:head>
 
+<svelte:window bind:innerWidth={windowWidth} />
+
 <div class="app">
   <MapView {view} onTap={tapMap} onError={() => (mapFailed = true)} />
 
@@ -275,7 +272,7 @@
     </div>
   </div>
 
-  <div class="sheet" bind:clientHeight={sheetHeight}>
+  <div class="sheet" bind:clientHeight={sheetHeight} bind:clientWidth={sheetWidth}>
     <div class="sheet-head">
       <div class="tripbox">
         <button class="slot" class:on={browsingStart} onclick={() => (browsingStart = true)}>

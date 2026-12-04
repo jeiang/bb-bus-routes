@@ -287,12 +287,31 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .sections { margin-top: 26px; display: grid; gap: 26px; }
 .sections h2 { font-size: var(--fs-1); letter-spacing: .08em; text-transform: uppercase; color: var(--text-2); margin-bottom: 8px; }
 
+.sidemap { position: relative; height: 220px; background: var(--bg-map); }
+
 @media (min-width: 900px) {
+  :root { --side: 400px; --bar: 56px; }
+
+  .chrome {
+    left: 0; top: 0; right: auto; width: var(--side); height: var(--bar); padding: 0 8px;
+    background: var(--bg); box-shadow: 1px 0 0 var(--line), 0 1px 0 var(--line);
+  }
+  .chrome .brand, .chrome a.pill-btn { background: none; box-shadow: none; }
+  .chrome a.pill-btn { color: var(--text-2); }
+  .chrome .brand:hover, .chrome a.pill-btn:hover { background: var(--bg-sunk); color: var(--text); }
+  .chrome button.pill-btn { position: fixed; left: calc(var(--side) + 12px); top: 12px; }
+
   .sheet {
-    left: auto; right: 0; top: 0; bottom: 0; width: 420px;
-    max-height: none; border-radius: 0;
-    box-shadow: -10px 0 30px rgb(14 30 38 / .12);
+    right: auto; top: var(--bar); width: var(--side);
+    max-height: none; border-radius: 0; box-shadow: 1px 0 0 var(--line);
   }
   .sheet-body { padding-bottom: 30px; }
-  .chrome { right: 440px; }
+
+  .topbar { position: sticky; top: 0; z-index: 1; height: var(--bar); background: var(--bg); }
+  .split { display: grid; grid-template-columns: minmax(0, 520px) 1fr; }
+  .split .doc { margin: 0; padding-inline: 24px; }
+  .sidemap { order: 1; position: sticky; top: var(--bar); height: calc(100dvh - var(--bar)); }
+
+  .doc.wide { max-width: 1120px; }
+  .rowgrid { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); column-gap: 24px; }
 }
