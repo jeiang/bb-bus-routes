@@ -21,6 +21,7 @@
   let busy = $state(false);
   let mapFailed = $state(false);
   let locating = $state(false);
+  let locationFailed = $state(false);
   let sheetHeight = $state(0);
   let sheetWidth = $state(0);
   let windowWidth = $state(0);
@@ -128,7 +129,8 @@
   }
 
   function useMyLocation() {
-    if (!navigator.geolocation) return;
+    locationFailed = !navigator.geolocation;
+    if (locationFailed) return;
     locating = true;
     navigator.geolocation.getCurrentPosition(
       async (position) => {
@@ -139,7 +141,10 @@
           locating = false;
         }
       },
-      () => (locating = false),
+      () => {
+        locating = false;
+        locationFailed = true;
+      },
       { timeout: 8000 }
     );
   }
@@ -313,6 +318,10 @@
     <div class="sheet-body">
       {#if mapFailed}
         <div class="note"><strong>The map could not load.</strong> The planner still works; pick a stop by name.</div>
+      {/if}
+
+      {#if locationFailed}
+        <div class="note" role="alert"><strong>Your location is not available.</strong> Allow it in the browser, or tap "change" to pick the stop you are starting from.</div>
       {/if}
 
       {#if query.trim()}
