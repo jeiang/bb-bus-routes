@@ -1,7 +1,7 @@
 let initialised = false;
 
 // Mid-tone so a line reads on both the light and the dark basemap.
-export const LINES = ['#0d9488', '#e11d48', '#3b82f6', '#d97706'];
+export const LINES = ['#0e8a94', '#e0457b', '#3b82f6', '#d97706'];
 
 export function fit(points) {
   const lats = points.map((point) => point.lat);
