@@ -1,8 +1,8 @@
 {
-  "generated_at": "2026-12-03T20:25:14Z",
+  "generated_at": "2026-12-04T01:06:11Z",
   "sources": {
-    "transportboard": "/Users/aidanp/Projects/bb-bus-routes/data/transportboard.json",
-    "transit246": "/Users/aidanp/Projects/bb-bus-routes/data/transit246.json",
+    "transportboard": "/Users/aidanp/Projects/bb-bus-routes/.worktrees/site-prototype/data/transportboard.json",
+    "transit246": "/Users/aidanp/Projects/bb-bus-routes/.worktrees/site-prototype/data/transit246.json",
     "crossref": "data/crossref.json"
   },
   "route_count": 182,
@@ -926,7 +926,7 @@
         "from": true,
         "to": true
       },
-      "duration_minutes": 60,
+      "duration_minutes": 69,
       "timetable": {
         "transportboard": {
           "mon_fri": [
@@ -1372,7 +1372,7 @@
         "from": true,
         "to": true
       },
-      "duration_minutes": 72,
+      "duration_minutes": 77,
       "timetable": {
         "transportboard": {
           "mon_fri": [
@@ -3099,7 +3099,7 @@
         "from": true,
         "to": true
       },
-      "duration_minutes": 111,
+      "duration_minutes": 119,
       "timetable": {
         "transportboard": {
           "mon_fri": [
@@ -3705,7 +3705,7 @@
         "from": true,
         "to": true
       },
-      "duration_minutes": 72,
+      "duration_minutes": 47,
       "timetable": {
         "transportboard": {
           "mon_fri": [
@@ -4346,7 +4346,7 @@
         "from": true,
         "to": false
       },
-      "duration_minutes": 74,
+      "duration_minutes": 80,
       "timetable": {
         "transportboard": {
           "mon_fri": [
@@ -4791,7 +4791,7 @@
         "from": false,
         "to": true
       },
-      "duration_minutes": 75,
+      "duration_minutes": 70,
       "timetable": {
         "transportboard": {
           "mon_fri": [
@@ -5947,7 +5947,7 @@
         "from": false,
         "to": true
       },
-      "duration_minutes": 43,
+      "duration_minutes": 51,
       "timetable": {
         "transportboard": {
           "mon_fri": [
@@ -7358,7 +7358,7 @@
         "from": true,
         "to": true
       },
-      "duration_minutes": 78,
+      "duration_minutes": 89,
       "timetable": {
         "transportboard": {
           "mon_fri": [
@@ -8684,7 +8684,7 @@
         "from": true,
         "to": true
       },
-      "duration_minutes": 58,
+      "duration_minutes": 53,
       "timetable": {
         "transportboard": {
           "mon_fri": [
@@ -8990,7 +8990,7 @@
         "from": true,
         "to": true
       },
-      "duration_minutes": 42,
+      "duration_minutes": 40,
       "timetable": {
         "transportboard": {
           "mon_fri": [
@@ -9343,7 +9343,7 @@
         "from": true,
         "to": true
       },
-      "duration_minutes": 29,
+      "duration_minutes": 27,
       "timetable": {
         "transportboard": {
           "mon_fri": [
@@ -9567,7 +9567,7 @@
         "from": true,
         "to": true
       },
-      "duration_minutes": 24,
+      "duration_minutes": 27,
       "timetable": {
         "transportboard": {
           "mon_fri": [
@@ -9829,7 +9829,7 @@
         "from": true,
         "to": true
       },
-      "duration_minutes": 71,
+      "duration_minutes": 84,
       "timetable": {
         "transportboard": {
           "mon_fri": [
@@ -10426,7 +10426,7 @@
         "from": false,
         "to": true
       },
-      "duration_minutes": 71,
+      "duration_minutes": 73,
       "timetable": {
         "transportboard": {
           "mon_fri": [
@@ -10776,7 +10776,7 @@
         "from": true,
         "to": true
       },
-      "duration_minutes": 119,
+      "duration_minutes": 144,
       "timetable": {
         "transit246": {
           "weekday": [
@@ -11097,7 +11097,7 @@
         "from": true,
         "to": true
       },
-      "duration_minutes": 103,
+      "duration_minutes": 120,
       "timetable": {
         "transit246": {
           "weekday": [
@@ -11418,7 +11418,7 @@
         "from": true,
         "to": false
       },
-      "duration_minutes": 120,
+      "duration_minutes": 147,
       "timetable": {
         "transportboard": {
           "mon_fri": [
@@ -11902,7 +11902,7 @@
         "from": false,
         "to": true
       },
-      "duration_minutes": 107,
+      "duration_minutes": 89,
       "timetable": {
         "transportboard": {
           "mon_fri": [
@@ -13711,7 +13711,7 @@
         "from": true,
         "to": true
       },
-      "duration_minutes": 79,
+      "duration_minutes": 78,
       "timetable": {
         "transportboard": {
           "mon_fri": [
@@ -14557,7 +14557,7 @@
         "from": true,
         "to": true
       },
-      "duration_minutes": 114,
+      "duration_minutes": 127,
       "timetable": {
         "transportboard": {
           "mon_fri": [
@@ -16539,7 +16539,7 @@
         "from": true,
         "to": false
       },
-      "duration_minutes": 129,
+      "duration_minutes": 122,
       "timetable": {
         "transportboard": {
           "mon_fri": [
@@ -16862,7 +16862,7 @@
         "from": false,
         "to": true
       },
-      "duration_minutes": 72,
+      "duration_minutes": 54,
       "timetable": {
         "transportboard": {
           "mon_fri": [
@@ -17174,7 +17174,7 @@
         "from": true,
         "to": false
       },
-      "duration_minutes": 84,
+      "duration_minutes": 54,
       "timetable": {
         "transportboard": {
           "mon_fri": [
@@ -17763,7 +17763,7 @@
         "from": true,
         "to": true
       },
-      "duration_minutes": 50,
+      "duration_minutes": 59,
       "timetable": {
         "transportboard": {
           "mon_fri": [
@@ -18493,7 +18493,7 @@
         "from": true,
         "to": true
       },
-      "duration_minutes": 107,
+      "duration_minutes": 95,
       "timetable": {
         "transportboard": {
           "mon_fri": [
@@ -18799,7 +18799,7 @@
         "from": true,
         "to": true
       },
-      "duration_minutes": 76,
+      "duration_minutes": 62,
       "timetable": {
         "transportboard": {
           "mon_fri": [
@@ -19132,7 +19132,7 @@
         "from": true,
         "to": true
       },
-      "duration_minutes": 70,
+      "duration_minutes": 65,
       "timetable": {
         "transportboard": {
           "mon_fri": [
@@ -20428,7 +20428,7 @@
         "from": true,
         "to": false
       },
-      "duration_minutes": 59,
+      "duration_minutes": 58,
       "timetable": {
         "transportboard": {
           "mon_fri": [
@@ -20784,7 +20784,7 @@
         "from": false,
         "to": true
       },
-      "duration_minutes": 66,
+      "duration_minutes": 62,
       "timetable": {
         "transportboard": {
           "mon_fri": [
@@ -22500,7 +22500,7 @@
         "from": true,
         "to": true
       },
-      "duration_minutes": 71,
+      "duration_minutes": 75,
       "timetable": {
         "transportboard": {
           "mon_fri": [
@@ -23801,7 +23801,7 @@
         "from": false,
         "to": true
       },
-      "duration_minutes": 87,
+      "duration_minutes": 67,
       "timetable": {
         "transportboard": {
           "mon_fri": [
@@ -24172,7 +24172,7 @@
         "from": true,
         "to": true
       },
-      "duration_minutes": 52,
+      "duration_minutes": 67,
       "timetable": {
         "transportboard": {
           "mon_fri": [
@@ -24522,7 +24522,7 @@
         "from": true,
         "to": true
       },
-      "duration_minutes": 116,
+      "duration_minutes": 88,
       "timetable": {
         "transportboard": {
           "mon_fri": [
@@ -25000,7 +25000,7 @@
         "from": true,
         "to": true
       },
-      "duration_minutes": 82,
+      "duration_minutes": 80,
       "timetable": {
         "transportboard": {
           "mon_fri": [
@@ -25945,7 +25945,7 @@
         "from": true,
         "to": true
       },
-      "duration_minutes": 91,
+      "duration_minutes": 86,
       "timetable": {
         "transportboard": {
           "mon_fri": [
@@ -27755,7 +27755,7 @@
         "from": true,
         "to": true
       },
-      "duration_minutes": 83,
+      "duration_minutes": 86,
       "timetable": {
         "transportboard": {
           "mon_fri": [
@@ -28235,7 +28235,7 @@
         "from": true,
         "to": true
       },
-      "duration_minutes": 137,
+      "duration_minutes": 116,
       "timetable": {
         "transportboard": {
           "mon_fri": [
@@ -28649,7 +28649,7 @@
         "from": true,
         "to": true
       },
-      "duration_minutes": 104,
+      "duration_minutes": 89,
       "timetable": {
         "transportboard": {
           "mon_fri": [
@@ -31549,7 +31549,7 @@
         "from": true,
         "to": false
       },
-      "duration_minutes": 66,
+      "duration_minutes": 60,
       "timetable": {
         "transportboard": {
           "mon_fri": [
@@ -32488,7 +32488,7 @@
         "from": true,
         "to": false
       },
-      "duration_minutes": 75,
+      "duration_minutes": 71,
       "timetable": {
         "transportboard": {
           "mon_fri": [
@@ -32905,7 +32905,7 @@
         "from": false,
         "to": true
       },
-      "duration_minutes": 75,
+      "duration_minutes": 63,
       "timetable": {
         "transportboard": {
           "mon_fri": [
@@ -35669,7 +35669,7 @@
         "from": true,
         "to": true
       },
-      "duration_minutes": 63,
+      "duration_minutes": 49,
       "timetable": {
         "transportboard": {
           "mon_fri": [
@@ -36438,7 +36438,7 @@
         "from": true,
         "to": true
       },
-      "duration_minutes": 54,
+      "duration_minutes": 44,
       "timetable": {
         "transportboard": {
           "mon_fri": [
@@ -36854,7 +36854,7 @@
         "from": true,
         "to": false
       },
-      "duration_minutes": 78,
+      "duration_minutes": 65,
       "timetable": {
         "transportboard": {
           "mon_fri": [
@@ -37262,7 +37262,7 @@
         "from": true,
         "to": true
       },
-      "duration_minutes": 92,
+      "duration_minutes": 80,
       "timetable": {
         "transportboard": {
           "mon_fri": [
@@ -37584,7 +37584,7 @@
         "from": true,
         "to": false
       },
-      "duration_minutes": 61,
+      "duration_minutes": 48,
       "timetable": {
         "transportboard": {
           "mon_fri": [
@@ -37905,7 +37905,7 @@
         "from": true,
         "to": true
       },
-      "duration_minutes": 38,
+      "duration_minutes": 36,
       "timetable": {
         "transportboard": {
           "mon_fri": [
@@ -38267,7 +38267,7 @@
         "from": false,
         "to": true
       },
-      "duration_minutes": 61,
+      "duration_minutes": 57,
       "timetable": {
         "transportboard": {
           "mon_fri": [
@@ -38587,7 +38587,7 @@
         "from": true,
         "to": false
       },
-      "duration_minutes": 54,
+      "duration_minutes": 58,
       "timetable": {
         "transportboard": {
           "mon_fri": [
@@ -39401,7 +39401,7 @@
         "from": true,
         "to": true
       },
-      "duration_minutes": 84,
+      "duration_minutes": 69,
       "timetable": {
         "transportboard": {
           "mon_fri": [
@@ -39740,7 +39740,7 @@
         "from": true,
         "to": true
       },
-      "duration_minutes": 109,
+      "duration_minutes": 75,
       "timetable": {
         "transportboard": {
           "mon_fri": [
@@ -41350,7 +41350,7 @@
         "from": true,
         "to": true
       },
-      "duration_minutes": 93,
+      "duration_minutes": 101,
       "timetable": {
         "transportboard": {
           "mon_fri": [
@@ -41744,7 +41744,7 @@
         "from": true,
         "to": true
       },
-      "duration_minutes": 142,
+      "duration_minutes": 115,
       "timetable": {
         "transportboard": {
           "mon_fri": [
@@ -42050,7 +42050,7 @@
         "from": false,
         "to": false
       },
-      "duration_minutes": 71,
+      "duration_minutes": 57,
       "timetable": {
         "transportboard": {
           "mon_fri": [
@@ -42364,7 +42364,7 @@
         "from": true,
         "to": false
       },
-      "duration_minutes": 64,
+      "duration_minutes": 65,
       "timetable": {
         "transportboard": {
           "mon_fri": [
@@ -43038,7 +43038,7 @@
         "from": true,
         "to": true
       },
-      "duration_minutes": 67,
+      "duration_minutes": 69,
       "timetable": {
         "transportboard": {
           "mon_fri": [
@@ -43314,7 +43314,7 @@
         "from": true,
         "to": true
       },
-      "duration_minutes": 68,
+      "duration_minutes": 75,
       "timetable": {
         "transportboard": {
           "mon_fri": [
@@ -43614,7 +43614,7 @@
         "from": true,
         "to": true
       },
-      "duration_minutes": 76,
+      "duration_minutes": 68,
       "timetable": {
         "transportboard": {
           "mon_fri": [
@@ -43916,7 +43916,7 @@
         "from": true,
         "to": true
       },
-      "duration_minutes": 69,
+      "duration_minutes": 63,
       "timetable": {
         "transportboard": {
           "mon_fri": [
@@ -44232,7 +44232,7 @@
         "from": true,
         "to": true
       },
-      "duration_minutes": 48,
+      "duration_minutes": 47,
       "timetable": {
         "transportboard": {
           "mon_fri": [
@@ -44568,7 +44568,7 @@
         "from": true,
         "to": true
       },
-      "duration_minutes": 41,
+      "duration_minutes": 36,
       "timetable": {
         "transportboard": {
           "mon_fri": [
@@ -44920,7 +44920,7 @@
         "from": true,
         "to": true
       },
-      "duration_minutes": 49,
+      "duration_minutes": 47,
       "timetable": {
         "transportboard": {
           "mon_fri": [
@@ -45936,7 +45936,7 @@
         "from": true,
         "to": false
       },
-      "duration_minutes": 74,
+      "duration_minutes": 71,
       "timetable": {
         "transportboard": {
           "mon_fri": [
@@ -46248,7 +46248,7 @@
         "from": false,
         "to": true
       },
-      "duration_minutes": 66,
+      "duration_minutes": 60,
       "timetable": {
         "transportboard": {
           "mon_fri": [
@@ -46794,7 +46794,7 @@
         "from": true,
         "to": false
       },
-      "duration_minutes": null,
+      "duration_minutes": 106,
       "timetable": {
         "transportboard": {
           "mon_fri": [
@@ -47132,7 +47132,7 @@
         "from": true,
         "to": true
       },
-      "duration_minutes": 62,
+      "duration_minutes": 54,
       "timetable": {
         "transportboard": {
           "mon_fri": [
@@ -47536,7 +47536,7 @@
         "from": true,
         "to": true
       },
-      "duration_minutes": 60,
+      "duration_minutes": 66,
       "timetable": {
         "transportboard": {
           "mon_fri": [
@@ -47926,7 +47926,7 @@
         "from": false,
         "to": true
       },
-      "duration_minutes": 48,
+      "duration_minutes": 47,
       "timetable": {
         "transportboard": {
           "mon_fri": [
@@ -48302,7 +48302,7 @@
         "from": true,
         "to": false
       },
-      "duration_minutes": 55,
+      "duration_minutes": 59,
       "timetable": {
         "transportboard": {
           "mon_fri": [
@@ -49462,7 +49462,7 @@
         "from": true,
         "to": false
       },
-      "duration_minutes": 36,
+      "duration_minutes": 34,
       "timetable": {
         "transportboard": {
           "mon_fri": [
@@ -49740,7 +49740,7 @@
         "from": false,
         "to": true
       },
-      "duration_minutes": 25,
+      "duration_minutes": 50,
       "timetable": {
         "transportboard": {
           "mon_fri": [
@@ -50066,7 +50066,7 @@
         "from": true,
         "to": true
       },
-      "duration_minutes": 41,
+      "duration_minutes": 45,
       "timetable": {
         "transportboard": {
           "mon_fri": [
@@ -50380,7 +50380,7 @@
         "from": true,
         "to": true
       },
-      "duration_minutes": 48,
+      "duration_minutes": 52,
       "timetable": {
         "transportboard": {
           "mon_fri": [
@@ -50646,7 +50646,7 @@
         "from": true,
         "to": true
       },
-      "duration_minutes": 63,
+      "duration_minutes": 61,
       "timetable": {
         "transportboard": {
           "mon_fri": [
@@ -50900,7 +50900,7 @@
         "from": true,
         "to": true
       },
-      "duration_minutes": 31,
+      "duration_minutes": 35,
       "timetable": {
         "transportboard": {
           "mon_fri": [
@@ -51254,7 +51254,7 @@
         "from": false,
         "to": true
       },
-      "duration_minutes": 55,
+      "duration_minutes": 61,
       "timetable": {
         "transportboard": {
           "mon_fri": [
@@ -51676,7 +51676,7 @@
         "from": true,
         "to": true
       },
-      "duration_minutes": 73,
+      "duration_minutes": 74,
       "timetable": {
         "transportboard": {
           "mon_fri": [
@@ -52098,7 +52098,7 @@
         "from": true,
         "to": false
       },
-      "duration_minutes": 69,
+      "duration_minutes": 111,
       "timetable": {
         "transportboard": {
           "mon_fri": [
@@ -52494,7 +52494,7 @@
         "from": false,
         "to": true
       },
-      "duration_minutes": 61,
+      "duration_minutes": 51,
       "timetable": {
         "transportboard": {
           "mon_fri": [
