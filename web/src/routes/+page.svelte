@@ -21,6 +21,7 @@
   let error = $state(null);
   let busy = $state(false);
   let mapFailed = $state(false);
+  let locating = $state(false);
   let placeRows = $state([]);
   let placeBusy = $state(false);
 
@@ -129,12 +130,17 @@
 
   function useMyLocation() {
     if (!navigator.geolocation) return;
+    locating = true;
     navigator.geolocation.getCurrentPosition(
       async (position) => {
         origin = { lat: position.coords.latitude, lon: position.coords.longitude, label: 'your location' };
-        await loadNear(origin);
+        try {
+          await loadNear(origin);
+        } finally {
+          locating = false;
+        }
       },
-      () => {},
+      () => (locating = false),
       { timeout: 8000 }
     );
   }
@@ -260,7 +266,7 @@
     <div class="chrome-right">
       <a class="pill-btn" href="/routes/">Routes</a>
       <a class="pill-btn" href="/stops/">Stops</a>
-      <button class="pill-btn" onclick={useMyLocation}>Use my location</button>
+      <button class="pill-btn" onclick={useMyLocation} disabled={locating}>{locating ? 'Locating…' : 'Use my location'}</button>
     </div>
   </div>
 
@@ -277,14 +283,16 @@
           <span class="slot-change">change</span>
         </button>
         {#if to && !editingDestination}
-          <button class="slot on" onclick={() => (editingDestination = true)}>
-            <span class="dot end"></span>
-            <span style="flex:1">
-              <b>{to.name}</b>
-              <small>{to.place ? 'nearest stop to ' + to.place : 'destination'}</small>
-            </span>
-            <span class="slot-change" onclick={(event) => { event.stopPropagation(); clearDestination(); }}>clear</span>
-          </button>
+          <div class="slot on">
+            <button class="slot-main" onclick={() => (editingDestination = true)}>
+              <span class="dot end"></span>
+              <span>
+                <b>{to.name}</b>
+                <small>{to.place ? 'nearest stop to ' + to.place : 'destination'}</small>
+              </span>
+            </button>
+            <button class="slot-change" onclick={clearDestination}>clear</button>
+          </div>
         {:else}
           <label class="slot" class:on={!browsingStart}>
             <span class="dot end"></span>
@@ -332,7 +340,10 @@
             </button>
           {/each}
         {:else if placeBusy}
-          <div class="label">Looking for stops near that place</div>
+          <div role="status">
+            <div class="label">Looking for stops near that place</div>
+            <div class="skel"></div><div class="skel"></div>
+          </div>
         {:else if !matches.length}
           <div class="note"><strong>Nothing found for that.</strong> Try a longer name; place names resolve to the closest stop.</div>
         {/if}
@@ -353,7 +364,10 @@
         {/each}
         <div class="note">Search above for any of the 619 stops, or tap the map to set the destination.</div>
       {:else if busy}
-        <div class="label">Planning</div>
+        <div role="status">
+          <div class="label">Planning</div>
+          <div class="skel"></div><div class="skel"></div><div class="skel"></div>
+        </div>
       {:else if error === 'no-route'}
         <div class="empty"><b>No bus route</b>Nothing connects {from.name} and {to.name} at this hour.</div>
         <button class="link" onclick={clearDestination}>Pick another destination</button>

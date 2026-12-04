@@ -86,6 +86,10 @@ ul, ol { list-style: none; }
 
 button { font: inherit; color: inherit; cursor: pointer; }
 
+:where(a, button, input):focus-visible { outline: 2px solid var(--accent-text); outline-offset: 2px; }
+
+:where(a, button, .slot, .searchbox) { transition: background-color .12s ease-out, border-color .12s ease-out; }
+
 /* ---------- pins ---------- */
 
 .pin {
@@ -119,13 +123,27 @@ button { font: inherit; color: inherit; cursor: pointer; }
   font-size: var(--fs-2); font-weight: 700; text-decoration: none;
 }
 .brand span { font-weight: 500; color: var(--text-2); }
+.brand:active, .pill-btn:active { scale: .97; }
 
 .chrome-right { margin-left: auto; }
 
 .pill-btn {
-  border: 0; padding: 8px 12px; border-radius: 999px;
+  display: inline-flex; align-items: center; border: 0; padding: 8px 12px; border-radius: 999px;
   background: var(--bg-float); box-shadow: var(--shadow);
-  font-size: var(--fs-2); font-weight: 650;
+  font-size: var(--fs-2); font-weight: 650; text-decoration: none;
+}
+.pill-btn:disabled { color: var(--text-2); cursor: progress; }
+
+@media (hover: hover) {
+  .brand:hover, .pill-btn:hover:enabled, a.pill-btn:hover { background: var(--bg); }
+  button.slot:hover, .slot:has(.slot-main:hover) { border-color: var(--line-strong); }
+  .row:hover { background: var(--bg-sunk); }
+  .link:hover, .slot-change:hover, .stoplist a:hover { text-decoration: underline; }
+}
+
+@media (pointer: coarse) {
+  .brand, .pill-btn { min-height: 44px; }
+  .slot-change, .link { min-height: 44px; margin-block: -8px; }
 }
 
 /* ---------- sheet ---------- */
@@ -155,8 +173,10 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .slot b { display: block; font-size: var(--fs-3); font-weight: 650; line-height: 1.25; }
 .slot small { display: block; margin-top: 1px; font-size: var(--fs-2); color: var(--text-2); }
 .slot input { flex: 1; min-width: 0; border: 0; background: none; outline: none; font: inherit; color: var(--text); }
+.slot:has(input:focus-visible), .searchbox:has(input:focus-visible) { outline: 2px solid var(--accent-text); outline-offset: -1px; }
+.slot-main { flex: 1; min-width: 0; display: flex; align-items: center; gap: 10px; border: 0; padding: 0; background: none; text-align: left; }
 .slot input::placeholder, .searchbox input::placeholder { color: var(--text-2); opacity: 1; }
-.slot-change { border: 0; background: none; padding: 4px; color: var(--accent-text); font-size: var(--fs-2); font-weight: 650; }
+.slot-change { display: inline-flex; align-items: center; border: 0; background: none; padding: 4px; color: var(--accent-text); font-size: var(--fs-2); font-weight: 650; }
 
 .dot { width: 10px; height: 10px; border-radius: 99px; flex: none; background: var(--me); }
 .dot.end { background: var(--end); }
@@ -172,12 +192,19 @@ button { font: inherit; color: inherit; cursor: pointer; }
 
 .row {
   display: grid; grid-template-columns: 52px 1fr auto; gap: 12px; align-items: center;
-  padding: 12px 0; border-bottom: 1px solid var(--line); width: 100%;
-  background: none; border-left: 0; border-right: 0; border-top: 0; text-align: left;
+  padding: 10px 8px; margin: 0 -8px; width: calc(100% + 16px);
+  border: 0; border-radius: 12px; background: none; text-align: left;
   text-decoration: none;
 }
-.row:last-child { border-bottom: 0; }
-.row.on { background: var(--accent-soft); }
+.row:active, .row.on, .row.on:hover { background: var(--accent-soft); }
+
+.skel { height: 44px; margin: 10px 0; border-radius: 12px; background: var(--bg-sunk); }
+@media (prefers-reduced-motion: no-preference) {
+  .skel { animation: pulse 1.2s ease-in-out infinite alternate; }
+  .skel:nth-child(3) { animation-delay: .15s; }
+  .skel:nth-child(4) { animation-delay: .3s; }
+}
+@keyframes pulse { to { opacity: .45; } }
 
 .walkbadge {
   display: grid; place-items: center; height: 44px; border-radius: 12px;
@@ -217,7 +244,7 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .change { display: flex; align-items: center; gap: 8px; margin: 4px 0 4px 2px; font-size: var(--fs-2); color: var(--warn-text); }
 .change i { width: 8px; height: 8px; border-radius: 99px; background: var(--change); flex: none; }
 
-.link { border: 0; background: none; padding: 8px 0; color: var(--accent-text); font-size: var(--fs-2); font-weight: 650; text-decoration: none; }
+.link { display: inline-flex; align-items: center; border: 0; background: none; padding: 8px 0; color: var(--accent-text); font-size: var(--fs-2); font-weight: 650; text-decoration: none; }
 
 .searchbox { display: flex; align-items: center; gap: 8px; padding: 10px 12px; border-radius: 12px; background: var(--bg-sunk); }
 .searchbox input { flex: 1; min-width: 0; border: 0; background: none; outline: none; font: inherit; color: var(--text); }
