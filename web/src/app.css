@@ -120,7 +120,9 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .stop-dot.on { background: var(--end); }
 .far .stop-dot { width: 6px; height: 6px; border-width: 1px; }
 .street .stop-dot { width: 13px; height: 13px; }
-.street .stop-dot::after {
+.street .stop-dot::after,
+.stop-dot:hover::after,
+.stop-dot:focus-visible::after {
   content: attr(data-name); position: absolute; left: 16px; top: -4px; white-space: nowrap; pointer-events: none;
   font-size: var(--fs-1); font-weight: 650; color: var(--text);
   text-shadow: 0 0 3px var(--bg), 0 0 3px var(--bg), 0 0 3px var(--bg);
@@ -200,8 +202,19 @@ button { font: inherit; color: inherit; cursor: pointer; }
 
 .trip-tools { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 8px; margin-top: 4px; }
 .trip-tools select, .trip-tools input {
-  padding: 6px 12px; border-radius: 999px; border: 1px solid var(--line-strong);
+  min-height: 34px; padding: 6px 12px; border-radius: 999px; border: 1px solid var(--line-strong);
   background: var(--bg); color: var(--text); font: inherit; font-size: var(--fs-2);
+}
+/* The native arrow falls outside the pill, so draw one inside it and leave room for it. */
+.trip-tools select {
+  appearance: none;
+  padding-right: 32px;
+  background-image:
+    linear-gradient(45deg, transparent 50%, var(--text-2) 50%),
+    linear-gradient(135deg, var(--text-2) 50%, transparent 50%);
+  background-position: right 20px center, right 14px center;
+  background-size: 6px 6px, 6px 6px;
+  background-repeat: no-repeat;
 }
 .trip-tools .link { margin-left: auto; }
 
