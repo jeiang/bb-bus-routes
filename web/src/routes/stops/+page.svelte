@@ -1,22 +1,24 @@
 <script>
   import { plural } from '$lib/format.js';
-  import Topbar from '$lib/Topbar.svelte';
+  import { shell } from '$lib/shell.svelte.js';
 
   let { data } = $props();
-  let filter = $state('');
+  let needle = $derived(shell.filter.stops.trim().toLowerCase());
 
   let shown = $derived(
-    filter.trim()
-      ? data.stops.filter((stop) => {
-          const needle = filter.trim().toLowerCase();
-          return (
+    needle
+      ? data.stops.filter(
+          (stop) =>
             stop.name.toLowerCase().includes(needle) ||
             (stop.parish || '').toLowerCase().includes(needle) ||
             stop.numbers.some((number) => number.toLowerCase() === needle)
-          );
-        })
+        )
       : data.stops
   );
+
+  $effect(() => {
+    shell.view = { key: 'idle' };
+  });
 </script>
 
 <svelte:head>
@@ -24,27 +26,18 @@
   <meta name="description" content="Every bus stop in Barbados, with the routes that call there." />
 </svelte:head>
 
-<div class="page">
-  <Topbar />
-  <div class="doc wide">
-    <h1>Stops</h1>
-    <p class="lede">{data.stops.length} stops</p>
-
-    <div class="searchbox" style="margin:16px 0 6px">
-      <input bind:value={filter} placeholder="Filter by name, parish or route" />
-    </div>
-
-    <div class="label">{shown.length} shown</div>
-    <div class="rowgrid">
-      {#each shown as stop (stop.id)}
-        <a class="row stop" href={"/stop/" + stop.id + "/"}>
-          <span>
-            <span class="name">{stop.name}</span>
-            <span class="meta">{stop.parish || 'Barbados'} · {stop.numbers.join(' · ')}</span>
-          </span>
-          <span class="right">{plural(stop.numbers.length, 'route', 'routes')}</span>
-        </a>
-      {/each}
-    </div>
-  </div>
+<h1 class="sr-only">Stops</h1>
+<div class="searchbox">
+  <input bind:value={shell.filter.stops} placeholder="Filter {data.stops.length} stops by name, parish or route" aria-label="Filter stops" />
 </div>
+
+<div class="label">{shown.length} shown <em>or tap a dot on the map</em></div>
+{#each shown as stop (stop.id)}
+  <a class="row stop" href={'/stop/' + stop.id + '/'}>
+    <span>
+      <span class="name">{stop.name}</span>
+      <span class="meta">{stop.parish || 'Barbados'} · {stop.numbers.join(' · ')}</span>
+    </span>
+    <span class="right">{plural(stop.numbers.length, 'route', 'routes')}</span>
+  </a>
+{/each}

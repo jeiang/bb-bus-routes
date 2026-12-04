@@ -1,22 +1,24 @@
 <script>
   import { every } from '$lib/format.js';
-  import Topbar from '$lib/Topbar.svelte';
+  import { shell } from '$lib/shell.svelte.js';
 
   let { data } = $props();
-  let filter = $state('');
+  let needle = $derived(shell.filter.routes.trim().toLowerCase());
 
   let shown = $derived(
-    filter.trim()
-      ? data.routes.filter((route) => {
-          const needle = filter.trim().toLowerCase();
-          return (
+    needle
+      ? data.routes.filter(
+          (route) =>
             route.number.toLowerCase().includes(needle) ||
             route.from.toLowerCase().includes(needle) ||
             route.to.toLowerCase().includes(needle)
-          );
-        })
+        )
       : data.routes
   );
+
+  $effect(() => {
+    shell.view = { key: 'idle' };
+  });
 </script>
 
 <svelte:head>
@@ -24,28 +26,18 @@
   <meta name="description" content="Every bus route in Barbados, with where it starts, where it ends and how often it runs." />
 </svelte:head>
 
-<div class="page">
-  <Topbar />
-  <div class="doc wide">
-    <h1>Routes</h1>
-    <p class="lede">{data.routes.length} route directions</p>
-
-    <div class="searchbox" style="margin:16px 0 6px">
-      <input bind:value={filter} placeholder="Filter by number, start or end" />
-    </div>
-
-    <div class="label">{shown.length} shown</div>
-    <div class="rowgrid">
-      {#each shown as route (route.id)}
-        <a class="row" href={"/route/" + encodeURIComponent(route.id) + "/"}>
-          <span class="tag">{route.number}</span>
-          <span>
-            <span class="name">{route.from} → {route.to}</span>
-            <span class="meta">{route.stops} stops · {every(route.headway)}{route.duration ? ' · ' + route.duration + ' min' : ''}</span>
-          </span>
-          <span class="right"></span>
-        </a>
-      {/each}
-    </div>
-  </div>
+<h1 class="sr-only">Routes</h1>
+<div class="searchbox">
+  <input bind:value={shell.filter.routes} placeholder="Filter {data.routes.length} route directions" aria-label="Filter routes" />
 </div>
+
+<div class="label">{shown.length} shown</div>
+{#each shown as route (route.id)}
+  <a class="row" href={'/route/' + encodeURIComponent(route.id) + '/'}>
+    <span class="tag">{route.number}</span>
+    <span>
+      <span class="name">{route.from} → {route.to}</span>
+      <span class="meta">{route.stops} stops · {every(route.headway)}{route.duration ? ' · ' + route.duration + ' min' : ''}</span>
+    </span>
+  </a>
+{/each}
