@@ -99,7 +99,7 @@ button { font: inherit; color: inherit; cursor: pointer; }
   box-shadow: 0 1px 4px rgb(8 20 28 / .35);
 }
 .pin.small { width: 10px; height: 10px; border-width: 2.5px; }
-.pin.dot { width: 7px; height: 7px; border-width: 1.5px; box-shadow: none; }
+.pin.dot { width: 7px; height: 7px; border: 1.5px solid var(--me); box-shadow: none; }
 .pin.me { width: 18px; height: 18px; border: 3px solid var(--pin-ring); background: var(--me); box-shadow: 0 0 0 7px color-mix(in srgb, var(--me) 22%, transparent), 0 1px 5px rgb(8 20 28 / .35); }
 .pin.end { width: 16px; height: 16px; background: var(--end); border-color: var(--pin-ring); }
 .pin.change { background: var(--change); border-color: var(--pin-ring); }
