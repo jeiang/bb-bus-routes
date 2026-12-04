@@ -1,7 +1,7 @@
 <script>
   import { onDestroy, onMount } from 'svelte';
   import { replaceState } from '$app/navigation';
-  import { every, span, nearestStop } from '$lib/format.js';
+  import { every, span, nearestStop, haversine, walkMinutes } from '$lib/format.js';
   import { LINES, fit } from '$lib/map.js';
   import { shell, trip, loadStops, plan, setEnd, swap, asEnd, endParam, endFromParam, badges } from '$lib/shell.svelte.js';
 
@@ -160,6 +160,8 @@
     );
   }
 
+  const apart = () => haversine(trip.from.lat, trip.from.lon, trip.to.lat, trip.to.lon);
+
   const rideIndex = (index) => option.legs.slice(0, index).filter((leg) => leg.type === 'ride').length;
   const numbers = (candidate) => candidate.legs.filter((leg) => leg.type === 'ride').map((leg) => leg.route_number);
 </script>
@@ -271,6 +273,8 @@
     <div class="label">Planning</div>
     <div class="skel"></div><div class="skel"></div><div class="skel"></div>
   </div>
+{:else if trip.error === 'none' && apart() < 1000}
+  <div class="note"><strong>Close enough to walk.</strong> {trip.from.name} and {trip.to.name} are about {walkMinutes(apart())} minutes apart on foot, and no bus gets there sooner.</div>
 {:else if trip.error === 'none'}
   <div class="empty"><b>No bus journey</b>Nothing connects {trip.from.name} and {trip.to.name} at that time. Try another time, or a start closer to a main road.</div>
 {:else if trip.error}
