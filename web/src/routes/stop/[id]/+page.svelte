@@ -1,6 +1,7 @@
 <script>
   import { every, plural } from '$lib/format.js';
   import MapView from '$lib/Map.svelte';
+  import Topbar from '$lib/Topbar.svelte';
   import { fit } from '$lib/map.js';
 
   let { data } = $props();
@@ -19,13 +20,12 @@
 </svelte:head>
 
 <div class="page">
-  <div class="topbar"><a href="/">BBBR <span>bus routes</span></a><span class="topbar-nav"><a href="/routes/">Routes</a><a href="/stops/">Stops</a></span></div>
+  <Topbar />
   <div class="split">
     {#if !mapFailed}
       <div class="sidemap"><MapView {view} onError={() => (mapFailed = true)} /></div>
     {/if}
     <div class="doc">
-      <div class="badge">{stop.numbers.length}</div>
       <h1>{stop.name}</h1>
       <p class="lede">{stop.parish || 'Barbados'} · {plural(stop.numbers.length, 'route', 'routes')} call here</p>
 
@@ -51,7 +51,11 @@
         {#if stop.numbers.length}
           <section>
             <h2>Routes calling here</h2>
-            <p class="lede">{stop.numbers.join(' · ')}</p>
+            <ul class="tags">
+              {#each stop.numbers as number (number)}
+                <li class="tag">{number}</li>
+              {/each}
+            </ul>
           </section>
         {/if}
       </div>

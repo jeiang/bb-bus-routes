@@ -318,13 +318,12 @@
           <div class="label">{plural(matches.length, 'stop', 'stops')} <em>tap to plan</em></div>
         {/if}
         {#each matches as stop (stop.id)}
-          <button class="row" onclick={() => chooseDestination(stop)}>
-            <span class="tag">{stop.numbers.length}</span>
+          <button class="row stop" onclick={() => chooseDestination(stop)}>
             <span>
               <span class="name">{stop.name}</span>
-              <span class="meta">{stop.parish || 'Barbados'} · {plural(stop.numbers.length, 'route', 'routes')}</span>
+              <span class="meta">{stop.parish || 'Barbados'}</span>
             </span>
-            <span class="right"></span>
+            <span class="right">{plural(stop.numbers.length, 'route', 'routes')}</span>
           </button>
         {/each}
 

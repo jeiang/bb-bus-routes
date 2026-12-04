@@ -1,5 +1,6 @@
 <script>
   import { every } from '$lib/format.js';
+  import Topbar from '$lib/Topbar.svelte';
 
   let { data } = $props();
   let filter = $state('');
@@ -24,10 +25,10 @@
 </svelte:head>
 
 <div class="page">
-  <a class="topbar" href="/">BBBR <span>bus routes</span></a>
+  <Topbar />
   <div class="doc wide">
     <h1>Routes</h1>
-    <p class="lede">{data.routes.length} route directions · <a class="link" href="/stops/">stops</a></p>
+    <p class="lede">{data.routes.length} route directions</p>
 
     <div class="searchbox" style="margin:16px 0 6px">
       <input bind:value={filter} placeholder="Filter by number, start or end" />

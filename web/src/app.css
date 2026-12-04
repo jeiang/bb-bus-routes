@@ -222,8 +222,11 @@ button { font: inherit; color: inherit; cursor: pointer; }
 
 .tag { display: grid; place-items: center; height: 28px; padding: 0 7px; border-radius: 8px; background: var(--accent-soft); color: var(--accent-text); font-size: var(--fs-2); font-weight: 750; }
 
-.name { line-height: 1.3; }
-.meta { font-size: var(--fs-2); color: var(--text-2); }
+.row.stop { grid-template-columns: 1fr auto; }
+.name { display: block; line-height: 1.3; }
+.meta { display: block; margin-top: 1px; font-size: var(--fs-2); color: var(--text-2); }
+.tags { display: flex; flex-wrap: wrap; gap: 6px; }
+.tags .tag { min-width: 40px; }
 .right { text-align: right; font-size: var(--fs-2); color: var(--text-2); font-variant-numeric: tabular-nums; }
 .freq { display: inline-block; padding: 2px 8px; border-radius: 6px; background: var(--bg-sunk); font-size: var(--fs-1); font-weight: 650; color: var(--text-2); }
 
@@ -267,9 +270,10 @@ button { font: inherit; color: inherit; cursor: pointer; }
 }
 .topbar span { font-weight: 500; color: var(--text-2); }
 .topbar a { text-decoration: none; }
-.topbar-nav { margin-left: auto; display: flex; gap: 16px; font-weight: 600; }
-.topbar-nav a { color: var(--text-2); }
-.topbar-nav a:hover { color: var(--accent-text); }
+.topbar-nav { margin-left: auto; display: flex; gap: 4px; font-weight: 600; }
+.topbar-nav a { padding: 6px 10px; border-radius: 999px; color: var(--text-2); }
+.topbar-nav a:hover { background: var(--bg-sunk); color: var(--text); }
+.topbar-nav a[aria-current] { background: var(--accent-soft); color: var(--accent-text); }
 
 .doc { max-width: 720px; margin: 0 auto; padding: 22px 16px 60px; }
 .doc .badge {
@@ -280,6 +284,7 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .doc .lede { margin-top: 6px; font-size: var(--fs-2); color: var(--text-2); }
 
 .stoplist li { display: grid; grid-template-columns: 24px 1fr auto; gap: 10px; align-items: baseline; padding: 10px 0; border-bottom: 1px solid var(--line); }
+.stoplist a { text-decoration: none; }
 .stoplist li i { font-style: normal; font-size: var(--fs-1); color: var(--text-2); font-variant-numeric: tabular-nums; }
 .stoplist li em { font-style: normal; font-size: var(--fs-2); color: var(--text-2); font-variant-numeric: tabular-nums; }
 .stoplist li.term { font-weight: 650; }
