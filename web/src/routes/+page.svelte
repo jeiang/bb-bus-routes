@@ -64,7 +64,7 @@
     const paths = [];
     const points = [{ lat: origin.lat, lon: origin.lon }];
     if (journey) {
-      if (from) {
+      if (from && !from.picked) {
         paths.push({ points: [{ lat: origin.lat, lon: origin.lon }, { lat: from.lat, lon: from.lon }], color: '#9aa5ae', width: 3 });
       }
       let rides = 0;
