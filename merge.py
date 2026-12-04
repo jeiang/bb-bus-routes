@@ -97,6 +97,8 @@ def record(route_id, tb_route, route_246, index):
         "from": tb_route["from"] if tb_route else route_246["from"],
         "to": tb_route["to"] if tb_route else route_246["to"],
         "stops": stop_path(route_246, index) if route_246 else [],
+        # The road the bus follows, as Transit246's encoded polyline.
+        "path": route_246.get("path") if route_246 else None,
         # Does Transit246's stop path actually start and end at the named terminals?
         "path_evidence": path_evidence(tb_route, route_246),
         "path_covers": path_covers(tb_route, route_246),

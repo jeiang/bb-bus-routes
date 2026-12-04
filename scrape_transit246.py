@@ -1,11 +1,13 @@
-"""Scrape Transit246 routes and timetables into data/transit246.json.
+"""Scrape Transit246 routes, timetables and road paths into data/transit246.json.
 
 The /routes listing paginates 30 route pages at a time; each route page carries
 a three column timetable, a BusTrip JSON-LD block with every stop and its
-coordinates, and links to the return route and a PDF timetable.
+coordinates, a map whose markers hold the road the bus follows, and links to the
+return route and a PDF timetable.
 """
 
 import argparse
+import html
 import json
 import os
 import re
@@ -21,6 +23,7 @@ TH = re.compile(r'<th scope="col"[^>]*>(.*?)</th>', re.S)
 ROW = re.compile(r"<tr\b[^>]*>(.*?)</tr>", re.S)
 CELL = re.compile(r"<td\b[^>]*>(.*?)</td>", re.S)
 CLOCK = re.compile(r'datetime="([0-9:]+)"')
+MARKERS = re.compile(r'data-markers="([^"]*)"')
 OUTPUT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "data", "transit246.json")
 MAX_PAGES = 60
 
@@ -89,6 +92,21 @@ def parse_timetable(page):
     return timetable
 
 
+def route_path(page):
+    """The road the bus follows, as the map's own encoded polyline; None when it has no map."""
+    match = MARKERS.search(page)
+    if not match:
+        return None
+    try:
+        markers = json.loads(html.unescape(match.group(1)))
+    except ValueError:
+        return None
+    for marker in markers:
+        if marker.get("type") == "route_path":
+            return marker.get("geometry")
+    return None
+
+
 def parse_route(slug, page):
     trip = bus_trip(page)
     title = re.search(r"<h1[^>]*>(.*?)</h1>", page, re.S)
@@ -106,6 +124,7 @@ def parse_route(slug, page):
         "parishes": list(dict.fromkeys(stop["parish"] for stop in stops if stop["parish"])),
         "timetable": parse_timetable(page),
         "stops": stops,
+        "path": route_path(page),
         "duration_minutes": int(duration.group(1)) if duration else None,
         "return_route_slug": return_route(page, slug),
         "timetable_pdf_url": "https://transit246.com" + pdf.group(1) if pdf else None,
