@@ -3,7 +3,7 @@
 use serde_json::{json, Value};
 
 use crate::data::{clock, Data, Day, StopIndex};
-use crate::raptor::{Plan, Step};
+use crate::raptor::{Plan, Reach, Step};
 
 pub fn stop_ref(data: &Data, index: StopIndex) -> Value {
     let stop = &data.stops[index];
@@ -75,7 +75,21 @@ pub fn plan_json(data: &Data, plan: &Plan, day: Day) -> Value {
         "arrive": clock(plan.arrive.round_ties_even() as u32),
         "minutes": plan.minutes(),
         "rides": plan.rides,
+        "access": reach_json(data, plan.access),
+        "egress": reach_json(data, plan.egress),
         "legs": legs,
+    })
+}
+
+/// The walk between a place and the stop used for it; null when the place is that stop.
+fn reach_json(data: &Data, reach: Reach) -> Value {
+    if reach.metres == 0 {
+        return Value::Null;
+    }
+    json!({
+        "stop": stop_ref(data, reach.stop),
+        "minutes": reach.minutes,
+        "metres": reach.metres,
     })
 }
 

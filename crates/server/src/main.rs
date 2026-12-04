@@ -12,7 +12,7 @@ use axum::routing::get;
 use axum::{Json, Router};
 use bbbr_core::data::{clock, parse_clock, Day};
 use bbbr_core::json;
-use bbbr_core::{search, Data};
+use bbbr_core::{search_between, Data, Reach};
 use serde_json::{json, Value};
 use tower_http::services::{ServeDir, ServeFile};
 use tower_http::trace::TraceLayer;
@@ -89,17 +89,30 @@ async fn health(State(app): State<Shared>) -> Json<Value> {
 }
 
 /// Accepts a stop id or a lat,lon pair and returns the stop index plus its walk.
-fn resolve(app: &App, value: &str) -> Result<(usize, u32), Response> {
+/// How far a journey may walk to its first stop or from its last one.
+const REACH_METRES: u32 = 800;
+const REACH_STOPS: usize = 8;
+
+/// A stop id is that stop; `lat,lon` is every stop in walking reach, or the nearest one when none is.
+fn resolve(app: &App, value: &str) -> Result<Vec<Reach>, Response> {
     if let Some((lat, lon)) = value.split_once(',') {
         let lat: f64 = lat.parse().map_err(|_| error(StatusCode::BAD_REQUEST, "bad latitude"))?;
         let lon: f64 = lon.parse().map_err(|_| error(StatusCode::BAD_REQUEST, "bad longitude"))?;
-        let nearest = app.data.nearest(lat, lon, 1);
-        let nearest = nearest.first().ok_or_else(|| error(StatusCode::NOT_FOUND, "no stop near that point"))?;
-        return Ok((nearest.index, nearest.minutes));
+        let near = app.data.nearest(lat, lon, REACH_STOPS);
+        let within = near.iter().take_while(|stop| stop.metres <= REACH_METRES).count().max(1);
+        let reach: Vec<Reach> = near
+            .iter()
+            .take(within)
+            .map(|stop| Reach { stop: stop.index, minutes: stop.minutes, metres: stop.metres })
+            .collect();
+        if reach.is_empty() {
+            return Err(error(StatusCode::NOT_FOUND, "no stop near that point"));
+        }
+        return Ok(reach);
     }
     let id: u32 = value.parse().map_err(|_| error(StatusCode::BAD_REQUEST, "stop ids are numbers or lat,lon"))?;
     let index = app.data.stop(id).ok_or_else(|| error(StatusCode::NOT_FOUND, "unknown stop"))?;
-    Ok((index, 0))
+    Ok(vec![Reach::at(index)])
 }
 
 async fn plan(State(app): State<Shared>, Query(params): Query<HashMap<String, String>>) -> Response {
@@ -123,13 +136,16 @@ async fn plan(State(app): State<Shared>, Query(params): Query<HashMap<String, St
         .and_then(|value| value.parse::<usize>().ok())
         .unwrap_or(bbbr_core::raptor::MAX_RIDES);
 
-    let plans = search(&app.data, from.0, to.0, departure, day, max_rides);
+    let plans = search_between(&app.data, &from, &to, departure, day, max_rides);
     let options: Vec<Value> = plans.iter().map(|plan| json::plan_json(&app.data, plan, day)).collect();
+    // Without a journey, the nearest stop still names where each end resolved to.
+    let access = plans.first().map_or(from[0], |plan| plan.access);
+    let egress = plans.first().map_or(to[0], |plan| plan.egress);
     Json(json!({
-        "from": json::stop_ref(&app.data, from.0),
-        "to": json::stop_ref(&app.data, to.0),
-        "from_walk_minutes": from.1,
-        "to_walk_minutes": to.1,
+        "from": json::stop_ref(&app.data, access.stop),
+        "to": json::stop_ref(&app.data, egress.stop),
+        "from_walk_minutes": access.minutes,
+        "to_walk_minutes": egress.minutes,
         "departure": clock(departure),
         "day": day.label(),
         "journey": options.first(),

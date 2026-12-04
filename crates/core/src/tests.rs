@@ -3,7 +3,7 @@
 use std::path::{Path, PathBuf};
 
 use crate::data::{clock, Data, Day};
-use crate::raptor::{search, Step};
+use crate::raptor::{search, search_between, Reach, Step};
 
 fn toy() -> Data {
     // Each test gets its own directory: they run in parallel and write two files.
@@ -66,6 +66,41 @@ fn walking_to_a_better_stop_beats_waiting() {
     assert_eq!(plans[0].arrive.round(), (8 * 60 + 35) as f64);
     assert!(matches!(plans[0].legs[0], Step::Walk { minutes: 2, .. }));
     assert!(matches!(plans[0].legs[1], Step::Ride { .. }));
+}
+
+#[test]
+fn a_place_starts_from_whichever_stop_in_reach_gets_there_first() {
+    let data = toy();
+    let alpha = Reach { stop: stop(&data, "Alpha"), minutes: 6, metres: 480 };
+    let bravo = Reach { stop: stop(&data, "Bravo"), minutes: 1, metres: 80 };
+    let to = [Reach::at(stop(&data, "Charlie"))];
+    // Alpha is reached at 08:04, after the 08:00 bus has left; Bravo at 07:59, in time for it at 08:10.
+    let plans = search_between(&data, &[alpha, bravo], &to, 7 * 60 + 58, Day::Weekday, 4);
+    assert_eq!(plans[0].access, bravo);
+    assert_eq!(plans[0].from, bravo.stop);
+    assert_eq!(plans[0].arrive.round(), (8 * 60 + 20) as f64);
+}
+
+#[test]
+fn a_place_ends_at_the_stop_that_arrives_first_with_its_walk_counted() {
+    let data = toy();
+    let from = [Reach::at(stop(&data, "Alpha"))];
+    let charlie = Reach { stop: stop(&data, "Charlie"), minutes: 3, metres: 240 };
+    let delta = Reach { stop: stop(&data, "Delta"), minutes: 1, metres: 80 };
+    // Charlie at 08:20 plus 3 beats Delta at 08:35 plus 1.
+    let plans = search_between(&data, &from, &[charlie, delta], 8 * 60, Day::Weekday, 4);
+    assert_eq!(plans[0].egress, charlie);
+    assert_eq!(plans[0].arrive.round(), (8 * 60 + 23) as f64);
+    assert_eq!(plans[0].minutes(), 23);
+}
+
+#[test]
+fn a_walk_to_a_stop_is_not_followed_by_a_walk_to_its_neighbour() {
+    let data = toy();
+    // From Alpha itself the best start is a 2 minute walk to Echo; a place 4 minutes from Alpha has used its walk.
+    let near_alpha = [Reach { stop: stop(&data, "Alpha"), minutes: 4, metres: 320 }];
+    let plans = search_between(&data, &near_alpha, &[Reach::at(stop(&data, "Delta"))], 7 * 60 + 50, Day::Weekday, 4);
+    assert!(plans.iter().all(|plan| matches!(plan.legs[0], Step::Ride { .. })));
 }
 
 #[test]
