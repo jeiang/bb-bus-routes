@@ -11,6 +11,8 @@
     forAll = f: nixpkgs.lib.genAttrs systems (system: f nixpkgs.legacyPackages.${system});
     source = builtins.path {
       path = ./.;
+      # Unnamed, it takes this flake's store path as its name, which lazy trees make differ between evaluators.
+      name = "source";
       filter = path: type: let
         name = baseNameOf path;
       in
