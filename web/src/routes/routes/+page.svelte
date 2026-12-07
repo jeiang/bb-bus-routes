@@ -31,7 +31,6 @@
   <input bind:value={shell.filter.routes} placeholder="Filter {data.routes.length} route directions" aria-label="Filter routes" />
 </div>
 
-<div class="label">{shown.length} shown</div>
 {#each shown as route (route.id)}
   <a class="row" href={'/route/' + encodeURIComponent(route.id) + '/'}>
     <span class="tag">{route.number}</span>

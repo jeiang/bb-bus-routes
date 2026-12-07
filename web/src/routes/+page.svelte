@@ -8,6 +8,11 @@
   const WALK = '#8b98a3';
   const ROLE = { from: 'start', to: 'destination' };
 
+  const PLANNER_COPY = {
+    'no stop near that point': 'No stop is near that point. Pick a stop from the list, or move the pin closer to a road.',
+    'stop ids are numbers or lat,lon': 'That point is not a stop. Pick one from the list.',
+  };
+
   let text = $state({ from: '', to: '' });
   let places = $state([]);
   let placeBusy = $state(false);
@@ -24,6 +29,12 @@
   );
   let option = $derived(trip.options[trip.pick]);
   let pinNear = $derived(shell.pin && shell.stops.length ? nearestStop(shell.stops, shell.pin.lat, shell.pin.lon) : null);
+  let errorText = $derived(
+    PLANNER_COPY[trip.error] ??
+      (trip.error === 'The planner did not answer.'
+        ? trip.error
+        : 'The planner could not plan that journey. Pick stops from the list.')
+  );
 
   onMount(async () => {
     const stops = await loadStops();
@@ -226,7 +237,7 @@
       </select>
     {/if}
     {#if trip.from || trip.to}
-      <button class="link" onclick={swap}>⇅ Swap</button>
+      <button class="link" onclick={swap}>Swap</button>
     {/if}
   </div>
 </div>
@@ -295,7 +306,7 @@
     <div class="empty"><b>No bus journey</b>Nothing connects {trip.from.name} and {trip.to.name} at that time. Try another time, or a start closer to a main road.</div>
   {/if}
 {:else if trip.error}
-  <div class="empty"><b>Something went wrong</b>{trip.error}</div>
+  <div class="empty"><b>Something went wrong</b>{errorText}</div>
 {:else if option}
   <div class="label">{trip.options.length === 1 ? 'Journey' : trip.options.length + ' journeys'} <em>door to door</em></div>
   <div class="options">
