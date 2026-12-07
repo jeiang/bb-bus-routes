@@ -31,7 +31,6 @@
   <input bind:value={shell.filter.stops} placeholder="Filter {data.stops.length} stops by name, parish or route" aria-label="Filter stops" />
 </div>
 
-<div class="label">{shown.length} shown <em>or tap a dot on the map</em></div>
 {#each shown as stop (stop.id)}
   <a class="row stop" href={'/stop/' + stop.id + '/'}>
     <span>

@@ -39,14 +39,14 @@
 
 {#if !route.covers_to}
   <div class="note">
-    <strong>The published stop list stops short of {route.to}.</strong>
+    <strong>This route's stop list ends before {route.to}.</strong>
     The last stop we can place on this route is {route.stops[route.stops.length - 1].name}.
   </div>
 {/if}
 {#if route.path_derived}
   <div class="note">
-    <strong>This line is drawn from the stops, not from the source's own shape.</strong>
-    The published line for this route is too coarse to follow the road, so it is routed through its stops instead.
+    <strong>This line joins the stops, not the road.</strong>
+    The road-level shape was too coarse to follow.
   </div>
 {/if}
 

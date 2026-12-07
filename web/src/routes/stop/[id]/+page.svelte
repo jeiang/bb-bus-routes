@@ -41,7 +41,7 @@
 </div>
 
 {#if through.length}
-  <div class="label">Routes through here <em>tap a row or a line</em></div>
+  <div class="label">Routes through here</div>
   {#each through as route, index (route.id)}
     <a
       class="row"
@@ -57,5 +57,5 @@
     </a>
   {/each}
 {:else}
-  <p class="lede">No route in the dataset calls here.</p>
+  <p class="lede">No bus route stops here.</p>
 {/if}
