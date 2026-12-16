@@ -108,24 +108,28 @@ fn parse_area(rest: &str) -> Option<(f64, f64, f64)> {
     Some((lat, lon, radius.clamp(200.0, AREA_METRES)))
 }
 
-/// Where a bus enters the area, and therefore the only stops worth offering the search.
+/// The one stop per route an area can be reached from, or boarded at.
 ///
-/// Every stop inside the radius belongs to the area, but a route's later stops inside
-/// it are the same bus a little further on, so boarding there is worse and alighting
-/// there is later. Taking the first stop of each route keeps the answer exact while
-/// the work stays proportional to the number of routes, not the number of stops.
-fn area_reach(app: &App, lat: f64, lon: f64, radius: f64) -> Vec<Reach> {
-    let inside: HashSet<usize> = app
-        .data
-        .nearest(lat, lon, app.data.stops.len())
+/// Every stop inside the radius belongs to the area, but a route's stops inside it
+/// are the same bus at successive moments, so only one of them can improve an answer.
+/// Arriving, that is the first stop inside — nothing later arrives sooner. Boarding,
+/// it is the last: the bus is the same one and reaches the destination at the same
+/// time, but the trip begins later, so the wait and the ride across the area are not
+/// counted as travel. Either way the work stays proportional to the number of routes
+/// rather than the number of stops in the district.
+fn area_reach(data: &Data, lat: f64, lon: f64, radius: f64, boarding: bool) -> Vec<Reach> {
+    let inside: HashSet<usize> = data
+        .nearest(lat, lon, data.stops.len())
         .iter()
         .filter(|near| f64::from(near.metres) <= radius)
         .map(|near| near.index)
         .collect();
     let mut seen = HashSet::new();
     let mut reach = Vec::new();
-    for route in &app.data.routes {
-        if let Some(entry) = route.stops.iter().find(|stop| inside.contains(stop)) {
+    for route in &data.routes {
+        let mut on_route = route.stops.iter().filter(|stop| inside.contains(stop));
+        let entry = if boarding { on_route.next_back() } else { on_route.next() };
+        if let Some(entry) = entry {
             if seen.insert(*entry) {
                 reach.push(Reach { stop: *entry, minutes: 0, metres: 0 });
             }
@@ -135,13 +139,14 @@ fn area_reach(app: &App, lat: f64, lon: f64, radius: f64) -> Vec<Reach> {
 }
 
 /// A stop id is that stop; `lat,lon` is every stop in walking reach, or the nearest one
-/// when none is; `area:lat,lon,metres` is every stop inside that radius, with no walk.
-fn resolve(app: &App, value: &str) -> Result<Vec<Reach>, Response> {
+/// when none is; `area:lat,lon,metres` is the area's stops with no walk counted, one
+/// per route — the last for a boarding point, the first for an alighting one.
+fn resolve(app: &App, value: &str, boarding: bool) -> Result<Vec<Reach>, Response> {
     if let Some(rest) = value.strip_prefix("area:") {
         let Some((lat, lon, radius)) = parse_area(rest) else {
             return Err(error(StatusCode::BAD_REQUEST, "an area is area:lat,lon,metres"));
         };
-        let reach = area_reach(app, lat, lon, radius);
+        let reach = area_reach(&app.data, lat, lon, radius, boarding);
         if reach.is_empty() {
             return Err(error(StatusCode::NOT_FOUND, "no stop in that area"));
         }
@@ -168,12 +173,12 @@ fn resolve(app: &App, value: &str) -> Result<Vec<Reach>, Response> {
 }
 
 async fn plan(State(app): State<Shared>, Query(params): Query<HashMap<String, String>>) -> Response {
-    let from = match params.get("from").map(|value| resolve(&app, value)) {
+    let from = match params.get("from").map(|value| resolve(&app, value, true)) {
         Some(Ok(value)) => value,
         Some(Err(response)) => return response,
         None => return error(StatusCode::BAD_REQUEST, "from is required"),
     };
-    let to = match params.get("to").map(|value| resolve(&app, value)) {
+    let to = match params.get("to").map(|value| resolve(&app, value, false)) {
         Some(Ok(value)) => value,
         Some(Err(response)) => return response,
         None => return error(StatusCode::BAD_REQUEST, "to is required"),
@@ -303,7 +308,9 @@ async fn token(State(app): State<Shared>, headers: HeaderMap) -> Response {
 
 #[cfg(test)]
 mod tests {
-    use super::parse_area;
+    use std::collections::HashSet;
+
+    use super::{area_reach, parse_area};
 
     #[test]
     fn an_area_is_three_numbers_and_nothing_else() {
@@ -318,5 +325,36 @@ mod tests {
     fn an_area_radius_stays_inside_the_island() {
         assert_eq!(parse_area("13.09,-59.61,10").map(|(_, _, r)| r), Some(200.0), "too small to be an area");
         assert_eq!(parse_area("13.09,-59.61,90000").map(|(_, _, r)| r), Some(1200.0), "an area is a district");
+    }
+
+    /// A route's stops inside a district are one bus at successive moments, so a
+    /// boarding point is the last of them and an alighting point the first.
+    #[test]
+    fn a_route_is_boarded_at_its_last_stop_in_an_area_and_left_at_its_first() {
+        let dir = std::path::Path::new(env!("CARGO_MANIFEST_DIR")).join("../../data");
+        let data = bbbr_core::Data::load(&dir).expect("the merged dataset loads");
+        let (lat, lon, radius) = (13.0961, -59.6122, 1200.0);
+
+        let inside: HashSet<usize> = data
+            .nearest(lat, lon, data.stops.len())
+            .iter()
+            .filter(|near| f64::from(near.metres) <= radius)
+            .map(|near| near.index)
+            .collect();
+        let board: HashSet<usize> = area_reach(&data, lat, lon, radius, true).iter().map(|r| r.stop).collect();
+        let alight: HashSet<usize> = area_reach(&data, lat, lon, radius, false).iter().map(|r| r.stop).collect();
+
+        assert!(inside.len() > 1, "Bridgetown holds more than one stop");
+        let mut crossed = 0;
+        for route in &data.routes {
+            let stops: Vec<usize> = route.stops.iter().copied().filter(|stop| inside.contains(stop)).collect();
+            let (Some(first), Some(last)) = (stops.first(), stops.last()) else { continue };
+            assert!(alight.contains(first), "{} is left at the first stop inside", route.id);
+            assert!(board.contains(last), "{} is boarded at the last stop inside", route.id);
+            if stops.len() > 1 && first != last {
+                crossed += 1;
+            }
+        }
+        assert!(crossed > 1, "some route crosses the district rather than ending in it");
     }
 }
