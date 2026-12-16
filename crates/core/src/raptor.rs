@@ -351,9 +351,20 @@ pub struct Journey {
 /// vanish when the visitor is planning on a Tuesday. Each way carries the days it
 /// runs instead, and the fastest day's version of it is the one kept.
 pub fn search_anywhere(data: &Data, from: &[Reach], to: &[Reach], max_rides: usize) -> Vec<Journey> {
+    // A day is independent of the others, so the three searches run side by side: an
+    // area start is many sources, and three times that is felt.
+    let days = [Day::Weekday, Day::Saturday, Day::Sunday];
+    let found: Vec<Vec<Plan>> = std::thread::scope(|scope| {
+        let handles: Vec<_> = days
+            .iter()
+            .map(|day| scope.spawn(move || search_anytime(data, from, to, *day, max_rides)))
+            .collect();
+        handles.into_iter().map(|handle| handle.join().unwrap_or_default()).collect()
+    });
+
     let mut best: HashMap<Vec<String>, (Plan, [bool; 3])> = HashMap::new();
-    for day in [Day::Weekday, Day::Saturday, Day::Sunday] {
-        for plan in search_anytime(data, from, to, day, max_rides) {
+    for (day, plans) in days.iter().zip(found) {
+        for plan in plans {
             let key = numbers_key(data, &plan);
             match best.entry(key) {
                 std::collections::hash_map::Entry::Occupied(mut slot) => {

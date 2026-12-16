@@ -117,6 +117,7 @@ export async function plan(at = trip.pick) {
 /// Show the legs of one option, asking for them only if they are not already here.
 export function pickOption(index) {
   trip.pick = index;
+  shell.leg = null;
   if (!trip.options[index]?.legs) plan(index);
 }
 

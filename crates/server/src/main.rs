@@ -1,6 +1,6 @@
 //! bbbr: the site and its journey API.
 
-use std::collections::HashMap;
+use std::collections::{HashMap, HashSet};
 use std::net::SocketAddr;
 use std::path::PathBuf;
 use std::sync::Arc;
@@ -92,9 +92,9 @@ async fn health(State(app): State<Shared>) -> Json<Value> {
 /// How far a journey may walk to its first stop or from its last one.
 const REACH_METRES: u32 = 800;
 const REACH_STOPS: usize = 8;
-/// An area is wider than a walk, so it needs more stops to choose from, but stays bounded.
-const AREA_METRES: f64 = 2000.0;
-const AREA_STOPS: usize = 24;
+/// An area is a district, not a point: wide enough to hold a town, narrow enough to
+/// stay walkable. Every stop inside it is offered to the search, not the nearest few.
+const AREA_METRES: f64 = 1200.0;
 
 /// `lat,lon,radius` in metres, with the radius clamped to something a district has.
 fn parse_area(rest: &str) -> Option<(f64, f64, f64)> {
@@ -108,15 +108,30 @@ fn parse_area(rest: &str) -> Option<(f64, f64, f64)> {
     Some((lat, lon, radius.clamp(200.0, AREA_METRES)))
 }
 
-/// Every stop inside the radius, as a place to start or end with no walk counted:
-/// arriving anywhere within the area is what was asked for.
-fn area_stops(app: &App, lat: f64, lon: f64, radius: f64) -> Vec<Reach> {
-    app.data
-        .nearest(lat, lon, AREA_STOPS)
+/// Where a bus enters the area, and therefore the only stops worth offering the search.
+///
+/// Every stop inside the radius belongs to the area, but a route's later stops inside
+/// it are the same bus a little further on, so boarding there is worse and alighting
+/// there is later. Taking the first stop of each route keeps the answer exact while
+/// the work stays proportional to the number of routes, not the number of stops.
+fn area_reach(app: &App, lat: f64, lon: f64, radius: f64) -> Vec<Reach> {
+    let inside: HashSet<usize> = app
+        .data
+        .nearest(lat, lon, app.data.stops.len())
         .iter()
         .filter(|near| f64::from(near.metres) <= radius)
-        .map(|near| Reach { stop: near.index, minutes: 0, metres: 0 })
-        .collect()
+        .map(|near| near.index)
+        .collect();
+    let mut seen = HashSet::new();
+    let mut reach = Vec::new();
+    for route in &app.data.routes {
+        if let Some(entry) = route.stops.iter().find(|stop| inside.contains(stop)) {
+            if seen.insert(*entry) {
+                reach.push(Reach { stop: *entry, minutes: 0, metres: 0 });
+            }
+        }
+    }
+    reach
 }
 
 /// A stop id is that stop; `lat,lon` is every stop in walking reach, or the nearest one
@@ -126,7 +141,7 @@ fn resolve(app: &App, value: &str) -> Result<Vec<Reach>, Response> {
         let Some((lat, lon, radius)) = parse_area(rest) else {
             return Err(error(StatusCode::BAD_REQUEST, "an area is area:lat,lon,metres"));
         };
-        let reach = area_stops(app, lat, lon, radius);
+        let reach = area_reach(app, lat, lon, radius);
         if reach.is_empty() {
             return Err(error(StatusCode::NOT_FOUND, "no stop in that area"));
         }
@@ -175,9 +190,13 @@ async fn plan(State(app): State<Shared>, Query(params): Query<HashMap<String, St
 
     // A day-wide search covers every day a route runs; a timed one stays on the day asked for.
     let anytime = params.get("anytime").is_some_and(|value| value == "1" || value == "true");
+    // The search is best-first, so the tail of a very long list is strictly worse
+    // than what a reader will ever look at.
+    const MOST_OPTIONS: usize = 40;
     let journeys: Vec<(Plan, Vec<Day>)> = if anytime {
         search_anywhere(&app.data, &from, &to, max_rides)
             .into_iter()
+            .take(MOST_OPTIONS)
             .map(|journey| (journey.plan, journey.days))
             .collect()
     } else {
@@ -298,6 +317,6 @@ mod tests {
     #[test]
     fn an_area_radius_stays_inside_the_island() {
         assert_eq!(parse_area("13.09,-59.61,10").map(|(_, _, r)| r), Some(200.0), "too small to be an area");
-        assert_eq!(parse_area("13.09,-59.61,90000").map(|(_, _, r)| r), Some(2000.0), "an area is a district");
+        assert_eq!(parse_area("13.09,-59.61,90000").map(|(_, _, r)| r), Some(1200.0), "an area is a district");
     }
 }

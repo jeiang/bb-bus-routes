@@ -63,9 +63,11 @@ its dot, a point by tapping the map or by "my location", an area by a place name
 that MapKit resolves. `/api/plan` takes a stop id, `lat,lon` or
 `area:lat,lon,metres` for `from` and `to`. A point is offered to the search as
 every stop within 800 m of it (at most eight, or the nearest one when none is
-that close); an area is every stop inside its radius (at most 24, radius clamped
-to 2 km), with no walk counted, because arriving anywhere inside it is what was
-asked for.
+that close); an area is a district of radius at most 1.2 km with no walk counted,
+because arriving anywhere inside it is what was asked for. A route is offered to
+the search at the stop where it enters the area: its later stops inside are the
+same bus, later, so they cannot improve an answer and the work stays proportional
+to the number of routes rather than the number of stops.
 
 A day-wide plan sends `anytime=1` and no clock time, and `at=<index>` names the
 one option whose legs come back: the rest are list rows, since a road polyline

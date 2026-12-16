@@ -23,6 +23,8 @@
     if (params.has('from') || params.has('to')) {
       trip.from = endFromParam(params.get('from'), shell.stops) || trip.from;
       trip.to = endFromParam(params.get('to'), shell.stops) || trip.to;
+      if (trip.from?.area && params.get('from_name')) trip.from.name = params.get('from_name');
+      if (trip.to?.area && params.get('to_name')) trip.to.name = params.get('to_name');
       shell.picking = trip.from && trip.to ? null : trip.from ? 'to' : 'from';
       plan(0);
     }
@@ -35,6 +37,8 @@
     const params = new URLSearchParams();
     if (trip.from) params.set('from', endParam(trip.from));
     if (trip.to) params.set('to', endParam(trip.to));
+    if (trip.from?.area) params.set('from_name', trip.from.name);
+    if (trip.to?.area) params.set('to_name', trip.to.name);
     if (shell.surface === 'browse') params.set('surface', 'browse');
     if (shell.surface === 'browse' && shell.browse?.kind === 'area') {
       params.set('area', shell.browse.place.lat.toFixed(5) + ',' + shell.browse.place.lon.toFixed(5));
