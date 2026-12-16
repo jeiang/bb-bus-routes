@@ -56,29 +56,33 @@
 
   function dragStart(event) {
     if (windowWidth >= 900) return;
-    drag = { y: event.clientY, height: dragHeight || snapHeight };
+    drag = { y: event.clientY, height: dragHeight || snapHeight, moved: 0 };
     event.currentTarget.setPointerCapture(event.pointerId);
   }
 
   function dragMove(event) {
     if (!drag) return;
-    const height = drag.height + (drag.y - event.clientY);
-    dragHeight = Math.min(Math.max(112, height), Math.round(window.innerHeight * 0.9));
+    const delta = drag.y - event.clientY;
+    drag.moved = Math.max(drag.moved, Math.abs(delta));
+    dragHeight = Math.min(Math.max(112, drag.height + delta), Math.round(window.innerHeight * 0.9));
   }
 
+  // A drag settles on the nearest step; a tap on the handle steps to the next one.
   function dragEnd() {
     if (!drag) return;
-    const choice = ['peek', 'half', 'full'].reduce((best, snap) => {
-      const height = SNAPS[snap] < 1 ? window.innerHeight * SNAPS[snap] : SNAPS[snap];
-      return Math.abs(height - dragHeight) < Math.abs(best.height - dragHeight) ? { snap, height } : best;
-    }, { snap: 'half', height: window.innerHeight * 0.55 });
-    shell.snap = choice.snap;
+    const moved = drag.moved > 6;
+    const height = dragHeight;
     drag = null;
     dragHeight = 0;
-  }
-
-  function cycle() {
-    shell.snap = shell.snap === 'peek' ? 'half' : shell.snap === 'half' ? 'full' : 'peek';
+    if (!moved) {
+      shell.snap = shell.snap === 'peek' ? 'half' : shell.snap === 'half' ? 'full' : 'peek';
+      return;
+    }
+    const steps = { peek: 112, half: window.innerHeight * 0.55, full: window.innerHeight * 0.9 };
+    shell.snap = ['peek', 'half', 'full'].reduce(
+      (best, snap) => (Math.abs(steps[snap] - height) < Math.abs(steps[best] - height) ? snap : best),
+      'half'
+    );
   }
 </script>
 
@@ -104,7 +108,6 @@
       onpointermove={dragMove}
       onpointerup={dragEnd}
       onpointercancel={dragEnd}
-      onclick={cycle}
     ><span></span></button>
 
     <header class="panel-head">
