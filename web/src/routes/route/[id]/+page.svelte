@@ -56,7 +56,6 @@
     <li class:term={index === 0 || index === route.stops.length - 1}>
       <i>{index + 1}</i>
       <a href={'/stop/' + stop.id + '/'}>{stop.name}</a>
-      <em>{index ? '+' + stop.offset + ' min' : 'start'}</em>
     </li>
   {/each}
 </ol>

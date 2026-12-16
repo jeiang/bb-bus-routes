@@ -4,7 +4,7 @@
   import { afterNavigate, goto } from '$app/navigation';
   import { page } from '$app/state';
   import MapView from '$lib/Map.svelte';
-  import { shell, loadStops, setEnd, asEnd } from '$lib/shell.svelte.js';
+  import { shell, trip, loadStops, setEnd, asEnd } from '$lib/shell.svelte.js';
 
   let { children } = $props();
   let panelHeight = $state(0);
@@ -30,8 +30,11 @@
     if (navigation.from) shell.navigated = true;
   });
 
+  // A dot fills whichever end of the trip is still empty; otherwise it is a stop to read.
   function tapStop(stop) {
     if (planning() && shell.picking) setEnd(shell.picking, asEnd(stop));
+    else if (planning() && !trip.from) setEnd('from', asEnd(stop));
+    else if (planning() && !trip.to) setEnd('to', asEnd(stop));
     else goto('/stop/' + stop.id + '/');
   }
 
@@ -41,7 +44,6 @@
       return;
     }
     shell.pin = { lat, lon };
-    if (!planning()) goto('/');
   }
 </script>
 

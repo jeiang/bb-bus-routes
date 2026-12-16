@@ -11,7 +11,7 @@
           (stop) =>
             stop.name.toLowerCase().includes(needle) ||
             (stop.parish || '').toLowerCase().includes(needle) ||
-            stop.numbers.some((number) => number.toLowerCase() === needle)
+            stop.numbers.some((number) => number.toLowerCase().startsWith(needle))
         )
       : data.stops
   );
