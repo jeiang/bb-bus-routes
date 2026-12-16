@@ -108,15 +108,20 @@ fn parse_area(rest: &str) -> Option<(f64, f64, f64)> {
     Some((lat, lon, radius.clamp(200.0, AREA_METRES)))
 }
 
-/// The one stop per route an area can be reached from, or boarded at.
+/// The stops an area can be boarded at, or alighted at, one per stretch.
 ///
 /// Every stop inside the radius belongs to the area, but a route's stops inside it
-/// are the same bus at successive moments, so only one of them can improve an answer.
-/// Arriving, that is the first stop inside — nothing later arrives sooner. Boarding,
-/// it is the last: the bus is the same one and reaches the destination at the same
-/// time, but the trip begins later, so the wait and the ride across the area are not
-/// counted as travel. Either way the work stays proportional to the number of routes
-/// rather than the number of stops in the district.
+/// come in stretches, and each stretch is the same bus at successive moments. For a
+/// stretch that has somewhere to go afterwards, the last stop of it is the one to
+/// board at: the bus reaches the destination at the same time and the trip begins
+/// later, so riding across the district is not counted as travel. For a stretch that
+/// was entered from somewhere before it, the first stop is the one to get off at.
+///
+/// A stretch that runs to the end of the route can be alighted at but not boarded
+/// from, and one that begins the route can be boarded but not alighted at. Routes
+/// that leave a district and come back therefore offer a stop on each pass rather
+/// than only the terminus. Either way the work stays proportional to the number of
+/// routes rather than the number of stops in the district.
 fn area_reach(data: &Data, lat: f64, lon: f64, radius: f64, boarding: bool) -> Vec<Reach> {
     let inside: HashSet<usize> = data
         .nearest(lat, lon, data.stops.len())
@@ -127,12 +132,28 @@ fn area_reach(data: &Data, lat: f64, lon: f64, radius: f64, boarding: bool) -> V
     let mut seen = HashSet::new();
     let mut reach = Vec::new();
     for route in &data.routes {
-        let mut on_route = route.stops.iter().filter(|stop| inside.contains(stop));
-        let entry = if boarding { on_route.next_back() } else { on_route.next() };
-        if let Some(entry) = entry {
-            if seen.insert(*entry) {
-                reach.push(Reach { stop: *entry, minutes: 0, metres: 0 });
+        let last = route.stops.len().saturating_sub(1);
+        let mut index = 0;
+        while index < route.stops.len() {
+            if !inside.contains(&route.stops[index]) {
+                index += 1;
+                continue;
             }
+            let start = index;
+            while index < last && inside.contains(&route.stops[index + 1]) {
+                index += 1;
+            }
+            let stop = if boarding {
+                (index < last).then_some(route.stops[index])
+            } else {
+                (start > 0).then_some(route.stops[start])
+            };
+            if let Some(stop) = stop {
+                if seen.insert(stop) {
+                    reach.push(Reach { stop, minutes: 0, metres: 0 });
+                }
+            }
+            index += 1;
         }
     }
     reach
@@ -327,10 +348,10 @@ mod tests {
         assert_eq!(parse_area("13.09,-59.61,90000").map(|(_, _, r)| r), Some(1200.0), "an area is a district");
     }
 
-    /// A route's stops inside a district are one bus at successive moments, so a
-    /// boarding point is the last of them and an alighting point the first.
+    /// Inside a district a route's stops come in stretches, each one the same bus at
+    /// successive moments: boarded at the end of a stretch, left at the start of one.
     #[test]
-    fn a_route_is_boarded_at_its_last_stop_in_an_area_and_left_at_its_first() {
+    fn a_route_is_boarded_at_the_end_of_each_stretch_in_an_area() {
         let dir = std::path::Path::new(env!("CARGO_MANIFEST_DIR")).join("../../data");
         let data = bbbr_core::Data::load(&dir).expect("the merged dataset loads");
         let (lat, lon, radius) = (13.0961, -59.6122, 1200.0);
@@ -345,16 +366,45 @@ mod tests {
         let alight: HashSet<usize> = area_reach(&data, lat, lon, radius, false).iter().map(|r| r.stop).collect();
 
         assert!(inside.len() > 1, "Bridgetown holds more than one stop");
-        let mut crossed = 0;
+        let mut split = 0;
         for route in &data.routes {
-            let stops: Vec<usize> = route.stops.iter().copied().filter(|stop| inside.contains(stop)).collect();
-            let (Some(first), Some(last)) = (stops.first(), stops.last()) else { continue };
-            assert!(alight.contains(first), "{} is left at the first stop inside", route.id);
-            assert!(board.contains(last), "{} is boarded at the last stop inside", route.id);
-            if stops.len() > 1 && first != last {
-                crossed += 1;
+            let last = route.stops.len().saturating_sub(1);
+            let mut index = 0;
+            while index < route.stops.len() {
+                if !inside.contains(&route.stops[index]) {
+                    index += 1;
+                    continue;
+                }
+                let start = index;
+                while index < last && inside.contains(&route.stops[index + 1]) {
+                    index += 1;
+                }
+                if start > 0 {
+                    assert!(alight.contains(&route.stops[start]), "{} is left at {}", route.id, start);
+                }
+                if index < last {
+                    assert!(board.contains(&route.stops[index]), "{} is boarded at {}", route.id, index);
+                }
+                if start > 0 && index < last {
+                    split += 1;
+                }
+                index += 1;
             }
         }
-        assert!(crossed > 1, "some route crosses the district rather than ending in it");
+        assert!(split > 1, "a route crosses the district rather than ending in it");
+
+        // A route that leaves the district and comes back used to offer only its
+        // terminus here, where boarding goes nowhere.
+        let howells = data
+            .routes
+            .iter()
+            .find(|route| route.from == "Fairchild Street Terminal" && route.to == "Howells & Ivy")
+            .expect("route 20 runs to Howells & Ivy");
+        let offered: Vec<usize> = board.iter().copied().filter(|stop| howells.stops.contains(stop)).collect();
+        assert!(!offered.is_empty(), "the direct bus out of town is still offered");
+        assert!(
+            offered.iter().all(|stop| *stop != howells.stops[howells.stops.len() - 1]),
+            "its terminus is not a boarding point"
+        );
     }
 }
