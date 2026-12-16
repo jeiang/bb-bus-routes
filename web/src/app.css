@@ -217,6 +217,7 @@ button { font: inherit; color: inherit; cursor: pointer; }
   background-repeat: no-repeat;
 }
 .trip-tools .link { margin-left: auto; }
+.trip-tools .link + .link { margin-left: 4px; }
 
 .actions { display: flex; gap: 8px; margin: 12px 0 4px; }
 .btn { flex: 1; min-height: 44px; border-radius: 999px; border: 1px solid var(--line-strong); background: var(--bg); font-weight: 650; }
@@ -233,6 +234,7 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .option[aria-pressed="true"] { border-color: var(--accent); background: var(--accent-soft); }
 .option b { font-size: var(--fs-4); font-weight: 720; letter-spacing: -.02em; }
 .option .tags { flex-basis: 100%; align-items: center; }
+.option-alight { flex-basis: 100%; margin-top: 2px; font-size: var(--fs-2); color: var(--text-2); }
 
 /* ---------- rows ---------- */
 
@@ -284,7 +286,7 @@ button { font: inherit; color: inherit; cursor: pointer; }
 /* ---------- journey ---------- */
 
 .leg { display: grid; grid-template-columns: 6px 1fr; gap: 12px; padding: 10px 0; }
-.options + .leg { margin-top: 6px; }
+.options + .legs { margin-top: 6px; }
 .leg .bar { border-radius: 99px; background: var(--c); }
 .leg .bar.walk { background: repeating-linear-gradient(180deg, var(--text-2) 0 6px, transparent 6px 12px); opacity: .5; }
 .leg-top { display: flex; gap: 8px; align-items: baseline; font-size: var(--fs-2); color: var(--text-2); }
@@ -300,10 +302,9 @@ button { font: inherit; color: inherit; cursor: pointer; }
   border-radius: 999px; background: var(--accent); color: var(--on-accent); font-size: 1.25rem; font-weight: 750; letter-spacing: -.02em;
 }
 
-.stoplist li { display: grid; grid-template-columns: 24px 1fr auto; gap: 10px; align-items: baseline; padding: 10px 0; border-bottom: 1px solid var(--line); }
+.stoplist li { display: grid; grid-template-columns: 24px 1fr; gap: 10px; align-items: baseline; padding: 10px 0; border-bottom: 1px solid var(--line); }
 .stoplist a { text-decoration: none; }
 .stoplist li i { font-style: normal; font-size: var(--fs-1); color: var(--text-2); font-variant-numeric: tabular-nums; }
-.stoplist li em { font-style: normal; font-size: var(--fs-2); color: var(--text-2); font-variant-numeric: tabular-nums; }
 .stoplist li.term { font-weight: 650; }
 
 @media (min-width: 900px) {

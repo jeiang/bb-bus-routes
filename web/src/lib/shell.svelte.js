@@ -18,9 +18,6 @@ export const shell = $state({
 export const trip = $state({
   from: null,
   to: null,
-  when: 'now',
-  time: '08:00',
-  day: 'weekday',
   options: [],
   pick: 0,
   busy: false,
@@ -51,13 +48,10 @@ export function endFromParam(value, stops) {
 
 export const asEnd = (stop) => ({ id: stop.id, name: stop.name, lat: stop.lat, lon: stop.lon });
 
-function clock() {
-  if (trip.when === 'at') return { time: trip.time, day: trip.day };
+// The planner needs a day to know which routes run; it is the day the visitor is planning on.
+function today() {
   const now = new Date();
-  return {
-    time: String(now.getHours()).padStart(2, '0') + ':' + String(now.getMinutes()).padStart(2, '0'),
-    day: now.getDay() === 0 ? 'sunday' : now.getDay() === 6 ? 'saturday' : 'weekday'
-  };
+  return now.getDay() === 0 ? 'sunday' : now.getDay() === 6 ? 'saturday' : 'weekday';
 }
 
 let request = 0;
@@ -69,10 +63,9 @@ export async function plan() {
   trip.error = null;
   if (!trip.from || !trip.to) return;
   trip.busy = true;
-  const { time, day } = clock();
-  const query = new URLSearchParams({ from: endParam(trip.from), to: endParam(trip.to), time, day });
-  // A day-wide plan has no departure to give the search.
-  if (trip.when === 'any') query.set('anytime', '1');
+  const query = new URLSearchParams({ from: endParam(trip.from), to: endParam(trip.to), day: today() });
+  // A journey has no departure to plan for, so the search returns every way to make it.
+  query.set('anytime', '1');
   try {
     const response = await fetch('/api/plan?' + query);
     const body = await response.json();
@@ -97,6 +90,16 @@ export function setEnd(which, end) {
 export function swap() {
   [trip.from, trip.to] = [trip.to, trip.from];
   plan();
+}
+
+export function clear() {
+  trip.from = null;
+  trip.to = null;
+  trip.options = [];
+  trip.pick = 0;
+  trip.error = null;
+  shell.picking = null;
+  shell.pin = null;
 }
 
 export const walkMetres = (option) =>

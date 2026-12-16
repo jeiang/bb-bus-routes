@@ -47,10 +47,12 @@ either).
 | `web` | SvelteKit with adapter-static: one map that never unloads, and a panel beside it holding the planner at `/`, the indexes at `/routes` and `/stops`, and the prerendered `/route/:id` and `/stop/:id` |
 | `prototype/` | the throwaway design prototype the planner's language came from |
 
-A trip with no departure time is planned for the whole day (`when=any`): the
-search boards each route that reaches the start as a first ride and keeps the
-best plan for each set of route numbers, so the list is every way to make the
-trip, fastest first, with no clock times and no wait before the first bus.
+The site plans the whole day and never asks for a departure time: the search
+boards each route that reaches the start as a first ride and keeps the best
+plan for each set of route numbers, so the list is every way to make the trip,
+fastest first, with no clock times and no wait before the first bus. A route is
+still looked up on the day the visitor is planning, so Sunday-only service does
+not appear on a Tuesday.
 
 Search semantics: earliest arrival, at most four rides, walking allowed only as
 an access step, an egress step, or one hop between rides. Times stay fractional
@@ -69,8 +71,7 @@ The map shows every stop as a dot, named when you hover it or zoom to street
 level. A stop's page draws each route through it, and tapping a line opens that
 route; every line follows the road the bus actually takes rather than cutting
 across the fields between stops. The planner keeps its trip in the address bar
-(`/?from=54&to=13.0745,-59.4925&time=08:00&day=weekday`), so a journey can be
-linked; without `time` it leaves now.
+(`/?from=54&to=13.0745,-59.4925`), so a journey can be linked.
 
 ### Build and run
 
