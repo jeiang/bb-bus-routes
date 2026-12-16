@@ -42,6 +42,15 @@ impl Day {
         }
     }
 
+    /// The name `parse` accepts, so a day survives a round trip through JSON.
+    pub fn key(self) -> &'static str {
+        match self {
+            Day::Weekday => "weekday",
+            Day::Saturday => "saturday",
+            Day::Sunday => "sunday",
+        }
+    }
+
     fn transport_board_key(self) -> &'static str {
         match self {
             Day::Weekday => "mon_fri",

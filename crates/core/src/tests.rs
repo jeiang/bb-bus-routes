@@ -4,7 +4,8 @@ use std::path::{Path, PathBuf};
 
 use crate::data::{clock, Data, Day};
 use crate::json;
-use crate::raptor::{search, search_anytime, search_between, Reach, Step};
+use crate::raptor::{search, search_anytime, search_anywhere, search_between, Reach, Step};
+use serde_json::json;
 
 fn toy() -> Data {
     // Each test gets its own directory: they run in parallel and write two files.
@@ -26,7 +27,8 @@ fn toy() -> Data {
             "r1": {"route_number": "1", "stops": [1, 2, 3], "offsets": [0, 10, 20]},
             "r2": {"route_number": "2", "stops": [3, 4], "offsets": [0, 15]},
             "r3": {"route_number": "3", "stops": [5, 4], "offsets": [0, 25]},
-            "r4": {"route_number": "4", "stops": [2, 3], "offsets": [0, 10]}
+            "r4": {"route_number": "4", "stops": [2, 3], "offsets": [0, 10]},
+            "r5": {"route_number": "5", "stops": [1, 4], "offsets": [0, 15]}
           }
         }"#,
     )
@@ -43,7 +45,9 @@ fn toy() -> Data {
            "path_snapped": "o_lnA~adjJwQcBwQbB_X?",
            "timetable": {"transportboard": {"mon_fri": ["09:00"]}}, "path_covers": {"from": true, "to": true}},
           {"id": "r3", "route_number": "3", "from": "Echo", "to": "Delta",
-           "timetable": {"transportboard": {"mon_fri": ["08:10"]}}, "path_covers": {"from": true, "to": true}}
+           "timetable": {"transportboard": {"mon_fri": ["08:10"]}}, "path_covers": {"from": true, "to": true}},
+          {"id": "r5", "route_number": "5", "from": "Alpha", "to": "Delta",
+           "timetable": {"transportboard": {"sunday": ["09:00"]}}, "path_covers": {"from": true, "to": true}}
         ]}"#,
     )
     .unwrap();
@@ -131,7 +135,7 @@ fn a_ride_draws_the_road_between_its_stops() {
     let route = json::route_json(&data, data.route_index("r1").unwrap(), Day::Weekday);
     assert_eq!(route["path"].as_array().unwrap().len(), 5);
     let plans = search(&data, stop(&data, "Alpha"), stop(&data, "Charlie"), 8 * 60, Day::Weekday, 4);
-    let plan = json::plan_json(&data, &plans[0], Day::Weekday, false);
+    let plan = json::plan_json(&data, &plans[0], &[Day::Weekday], false, true);
     let path = plan["legs"][0]["path"].as_array().unwrap();
     assert_eq!(path.len(), 5, "the stretch between Alpha and Charlie is the whole path");
     assert!((path[2]["lat"].as_f64().unwrap() - 13.01).abs() < 1e-6);
@@ -144,7 +148,7 @@ fn a_route_without_a_path_keeps_its_stops() {
     let route = json::route_json(&data, data.route_index("r2").unwrap(), Day::Weekday);
     assert!(route["path"].as_array().unwrap().is_empty());
     let plans = search(&data, stop(&data, "Charlie"), stop(&data, "Delta"), 8 * 60, Day::Weekday, 4);
-    let plan = json::plan_json(&data, &plans[0], Day::Weekday, false);
+    let plan = json::plan_json(&data, &plans[0], &[Day::Weekday], false, true);
     assert_eq!(plan["legs"][0]["path"].as_array().unwrap().len(), 2);
 }
 
@@ -159,7 +163,7 @@ fn a_coarse_line_is_drawn_from_the_snapped_one() {
     // A ride on the snapped route draws its road, not the straight line between its two stops.
     let plans = search(&data, stop(&data, "Bravo"), stop(&data, "Charlie"), 8 * 60 + 50, Day::Weekday, 4);
     assert_eq!(plans[0].rides, 1);
-    let plan = json::plan_json(&data, &plans[0], Day::Weekday, false);
+    let plan = json::plan_json(&data, &plans[0], &[Day::Weekday], false, true);
     assert_eq!(plan["legs"][0]["path"].as_array().unwrap().len(), 4);
 }
 
@@ -174,10 +178,36 @@ fn a_day_wide_search_lists_each_way_once() {
     assert_eq!(plans[0].minutes(), 27, "the wait for the first bus is not counted");
     assert_eq!(plans[1].rides, 2);
     assert_eq!(plans[1].minutes(), 45);
-    let option = json::plan_json(&data, &plans[0], Day::Weekday, true);
+    let option = json::plan_json(&data, &plans[0], &[Day::Weekday], true, true);
     assert_eq!(option["anytime"], true);
     assert!(option.get("depart").is_none(), "a day-wide option carries no clock time");
     assert!(option["legs"][0].get("depart").is_none());
+}
+
+#[test]
+fn a_sunday_only_route_is_offered_on_any_day_and_says_which() {
+    let data = toy();
+    let from = [Reach::at(stop(&data, "Alpha"))];
+    let to = [Reach::at(stop(&data, "Delta"))];
+    let journeys = search_anywhere(&data, &from, &to, 4);
+    let sunday = journeys
+        .iter()
+        .find(|journey| {
+            journey
+                .plan
+                .legs
+                .iter()
+                .any(|step| matches!(step, Step::Ride { route, .. } if data.routes[*route].number == "5"))
+        })
+        .expect("a Sunday-only route is offered whatever day it is");
+    assert_eq!(sunday.days, vec![Day::Sunday], "and it says so");
+    let option = json::plan_json(&data, &sunday.plan, &sunday.days, true, true);
+    assert_eq!(option["days"], json!(["sunday"]));
+    assert_eq!(option["legs"][0]["headway"], json!(null), "one departure is no headway");
+    assert!(
+        journeys.iter().any(|journey| journey.days.contains(&Day::Weekday)),
+        "weekday service is offered as well"
+    );
 }
 
 #[test]
