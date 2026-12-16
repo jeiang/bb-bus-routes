@@ -122,21 +122,18 @@
 </script>
 
 {#if !trip.from && !trip.to}
-  <Search label="Start" placeholder="Where to?" onPick={(row) => pick(row, 'from')} />
+  <Search label="Start" placeholder="Where to?" onPick={(row) => pick(row, 'from')} onLocate={() => locate()} />
   {#if shell.query}
     <!-- the results are the answer -->
   {:else if nearby.length}
     <div class="label">Near you <em>nearest stops first</em></div>
     <Results rows={nearby} onPick={(row) => pick(row, 'from')} />
   {:else}
-    <p class="hint">
-      Search a stop, a place or a bus number — or tap anywhere on the map.
-      <button class="link" onclick={() => locate()}>Use my location</button>
-    </p>
+    <p class="hint">Search a stop, a place or a bus number, use the crosshair, or tap anywhere on the map.</p>
   {/if}
 {:else}
   {#if shell.picking === 'from'}
-    <Search label="Start" placeholder="Where from?" onPick={(row) => pick(row, 'from')} />
+    <Search label="Start" placeholder="Where from?" onPick={(row) => pick(row, 'from')} onLocate={() => locate()} />
   {:else if trip.from}
     <div class="slot">
       <span class="dot"></span>

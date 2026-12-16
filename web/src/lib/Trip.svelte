@@ -5,9 +5,24 @@
 
   const SHOWN = 6;
   let all = $state(false);
+  let legsEl = $state();
+  let wanted = $state(false);
 
   let listed = $derived(all ? trip.options : trip.options.slice(0, SHOWN));
   let option = $derived(trip.options[trip.pick]);
+
+  // Picking an option is a question about that option, so its legs come into view
+  // once they arrive — the list of ways is longer than the sheet.
+  function pick(index) {
+    wanted = true;
+    pickOption(index);
+  }
+
+  $effect(() => {
+    if (!wanted || !option?.legs || !legsEl) return;
+    wanted = false;
+    requestAnimationFrame(() => legsEl.scrollIntoView({ block: 'nearest' }));
+  });
 
   // Each ride is drawn in a colour; the bar on its row is the same colour on the map.
   const rideIndex = (index) => option.legs.slice(0, index).filter((leg) => leg.type === 'ride').length;
@@ -23,7 +38,7 @@
 
 <div class="options">
   {#each listed as candidate, index (index)}
-    <button class="option" aria-pressed={trip.pick === index} onclick={() => pickOption(index)}>
+    <button class="option" aria-pressed={trip.pick === index} onclick={() => pick(index)}>
       <b>{plural(candidate.rides, 'bus', 'buses')}</b>
       <span class="meta">{span(candidate.minutes)} · {every(candidate.headway)}</span>
       {#if dayChip(candidate.days)}<span class="days">{dayChip(candidate.days)}</span>{/if}
@@ -43,7 +58,7 @@
 {/if}
 
 {#if option?.legs}
-  <div class="legs">
+  <div class="legs" bind:this={legsEl}>
     {#if option.access}
       <div class="leg">
         <span class="bar walk"></span>

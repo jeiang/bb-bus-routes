@@ -3,7 +3,7 @@
   import { searchAll, RESULT_LIMIT } from './search.js';
   import Results from './Results.svelte';
 
-  let { placeholder = 'Where to?', label = 'Search', onPick } = $props();
+  let { placeholder = 'Where to?', label = 'Search', onPick, onLocate = null } = $props();
 
   let rows = $derived(searchAll(shell.stops, shell.routes, shell.places, shell.query));
   let querying = $derived(shell.query.trim().length > 0);
@@ -80,6 +80,14 @@
   />
   {#if querying}
     <button class="search-clear" onclick={reset} aria-label="Clear the search">×</button>
+  {/if}
+  {#if onLocate}
+    <button class="search-locate" onclick={onLocate} aria-label="Use my location" title="Use my location">
+      <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true">
+        <circle cx="12" cy="12" r="6" fill="none" stroke="currentColor" stroke-width="2" />
+        <path d="M12 2v3M12 19v3M2 12h3M19 12h3" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+      </svg>
+    </button>
   {/if}
 </div>
 
