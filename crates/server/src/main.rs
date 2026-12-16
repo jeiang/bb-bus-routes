@@ -63,6 +63,7 @@ async fn main() -> Result<(), Box<dyn std::error::Error>> {
         .route("/stop/{id}", get(stop))
         .route("/nearby", get(nearby))
         .route("/stops", get(stops))
+        .route("/routes", get(routes_list))
         .route("/token", get(token))
         .with_state(app);
 
@@ -220,6 +221,11 @@ async fn stop(State(app): State<Shared>, Path(id): Path<u32>) -> Response {
         Some(index) => Json(json!({
             "stop": json::stop_ref(&app.data, index),
             "options": json::stop_options(&app.data, index, Day::Weekday),
+            "through": app.data.stops[index]
+                .routes
+                .iter()
+                .map(|route| json::route_ref(&app.data, *route, Day::Weekday))
+                .collect::<Vec<Value>>(),
         }))
         .into_response(),
         None => error(StatusCode::NOT_FOUND, "unknown stop"),
@@ -229,6 +235,14 @@ async fn stop(State(app): State<Shared>, Path(id): Path<u32>) -> Response {
 async fn stops(State(app): State<Shared>) -> Json<Value> {
     let rows: Vec<Value> = (0..app.data.stops.len()).map(|index| json::stop_ref(&app.data, index)).collect();
     Json(json!({ "stops": rows }))
+}
+
+/// The route directions as a search needs them: a number, its two ends, how often it runs.
+async fn routes_list(State(app): State<Shared>) -> Json<Value> {
+    let rows: Vec<Value> = (0..app.data.routes.len())
+        .map(|index| json::route_ref(&app.data, index, Day::Weekday))
+        .collect();
+    Json(json!({ "routes": rows }))
 }
 
 async fn nearby(State(app): State<Shared>, Query(params): Query<HashMap<String, String>>) -> Response {

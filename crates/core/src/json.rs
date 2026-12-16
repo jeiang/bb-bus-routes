@@ -70,6 +70,7 @@ pub fn plan_json(data: &Data, plan: &Plan, days: &[Day], anytime: bool, with_leg
                     "to_id": data.stops[*alight].id,
                     "headway": headway_on(route, days),
                     "path": points(&road_between(data, route, *board, *alight)),
+                    "between": stops_between_ref(data, route, *board, *alight),
                 });
                 leg["minutes"] = json!((arrive - depart).round_ties_even() as u32);
                 if !anytime {
@@ -169,6 +170,19 @@ fn nearest_vertex(points: &[(f64, f64)], lat: f64, lon: f64) -> usize {
     best
 }
 
+/// The stops a ride passes, board and alight included, so a leg can be opened.
+fn stops_between_ref(data: &Data, route: &Route, board: StopIndex, alight: StopIndex) -> Vec<Value> {
+    let from = route.stops.iter().position(|stop| *stop == board).unwrap_or(0);
+    let to = route.stops.iter().position(|stop| *stop == alight).unwrap_or(route.stops.len() - 1);
+    if from > to {
+        return Vec::new();
+    }
+    route.stops[from..=to]
+        .iter()
+        .map(|index| json!({ "id": data.stops[*index].id, "name": data.stops[*index].name }))
+        .collect()
+}
+
 fn stops_between(data: &Data, route: &Route, board: StopIndex, alight: StopIndex) -> Vec<(f64, f64)> {
     let from = route.stops.iter().position(|stop| *stop == board).unwrap_or(0);
     let to = route.stops.iter().position(|stop| *stop == alight).unwrap_or(route.stops.len() - 1);
@@ -228,6 +242,20 @@ pub fn route_json(data: &Data, route_index: usize, day: Day) -> Value {
         "stops": stops,
         "path": points(&route.path),
         "path_derived": route.path_derived,
+    })
+}
+
+/// A route direction as a search result needs it, without the road it follows.
+pub fn route_ref(data: &Data, route_index: usize, day: Day) -> Value {
+    let route = &data.routes[route_index];
+    json!({
+        "id": route.id,
+        "number": route.number,
+        "from": route.from,
+        "to": route.to,
+        "headway": route.headway(day),
+        "duration": route.duration_minutes,
+        "stops": route.stops.len(),
     })
 }
 
