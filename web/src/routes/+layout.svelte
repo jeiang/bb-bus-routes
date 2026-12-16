@@ -4,12 +4,13 @@
   import { afterNavigate, goto } from '$app/navigation';
   import { page } from '$app/state';
   import MapView from '$lib/Map.svelte';
-  import { shell, trip, loadStops, setEnd, asEnd } from '$lib/shell.svelte.js';
+  import { shell, trip, loadAll, setEnd, asEnd } from '$lib/shell.svelte.js';
 
   let { children } = $props();
   let panelHeight = $state(0);
   let panelWidth = $state(0);
   let windowWidth = $state(0);
+  let dragHeight = $state(0);
 
   let padding = $derived(
     panelWidth < windowWidth
@@ -17,17 +18,22 @@
       : { top: 24, right: 24, bottom: panelHeight + 24, left: 24 }
   );
 
-  const tabs = [
-    ['/', 'Plan', (path) => path === '/'],
-    ['/stops/', 'Stops', (path) => path.startsWith('/stop')],
-    ['/routes/', 'Routes', (path) => path.startsWith('/route')]
-  ];
+  // Three stops for the phone sheet; the desktop column ignores them.
+  const SNAPS = { peek: 112, half: 0.55, full: 0.9 };
+  let snapHeight = $derived(
+    typeof window !== 'undefined' && SNAPS[shell.snap] < 1
+      ? Math.round(window.innerHeight * SNAPS[shell.snap])
+      : SNAPS[shell.snap]
+  );
+  let sheetHeight = $derived(dragHeight ? dragHeight + 'px' : snapHeight + 'px');
 
-  const planning = () => page.url.pathname === '/';
+  const planning = () => page.url.pathname === '/' && shell.surface === 'plan';
 
-  onMount(loadStops);
+  onMount(loadAll);
   afterNavigate((navigation) => {
     if (navigation.from) shell.navigated = true;
+    shell.query = '';
+    shell.places = [];
   });
 
   // A dot fills whichever end of the trip is still empty; otherwise it is a stop to read.
@@ -45,6 +51,35 @@
     }
     shell.pin = { lat, lon };
   }
+
+  let drag = null;
+
+  function dragStart(event) {
+    if (windowWidth >= 900) return;
+    drag = { y: event.clientY, height: dragHeight || snapHeight };
+    event.currentTarget.setPointerCapture(event.pointerId);
+  }
+
+  function dragMove(event) {
+    if (!drag) return;
+    const height = drag.height + (drag.y - event.clientY);
+    dragHeight = Math.min(Math.max(112, height), Math.round(window.innerHeight * 0.9));
+  }
+
+  function dragEnd() {
+    if (!drag) return;
+    const choice = ['peek', 'half', 'full'].reduce((best, snap) => {
+      const height = SNAPS[snap] < 1 ? window.innerHeight * SNAPS[snap] : SNAPS[snap];
+      return Math.abs(height - dragHeight) < Math.abs(best.height - dragHeight) ? { snap, height } : best;
+    }, { snap: 'half', height: window.innerHeight * 0.55 });
+    shell.snap = choice.snap;
+    drag = null;
+    dragHeight = 0;
+  }
+
+  function cycle() {
+    shell.snap = shell.snap === 'peek' ? 'half' : shell.snap === 'half' ? 'full' : 'peek';
+  }
 </script>
 
 <svelte:window bind:innerWidth={windowWidth} />
@@ -61,16 +96,26 @@
     onError={() => (shell.mapFailed = true)}
   />
 
-  <div class="panel" bind:clientHeight={panelHeight} bind:clientWidth={panelWidth}>
+  <div class="panel" style="--sheet-h: {sheetHeight}" class:short={shell.snap === 'peek'}>
+    <button
+      class="grip"
+      aria-label="Resize the panel"
+      onpointerdown={dragStart}
+      onpointermove={dragMove}
+      onpointerup={dragEnd}
+      onpointercancel={dragEnd}
+      onclick={cycle}
+    ><span></span></button>
+
     <header class="panel-head">
-      <a class="brand" href="/">BBBR</a>
-      <nav class="seg">
-        {#each tabs as [href, label, active] (href)}
-          <a {href} aria-current={active(page.url.pathname) ? 'page' : undefined}>{label}</a>
-        {/each}
+      <a class="brand" href="/" onclick={() => (shell.surface = 'plan')}>BBBR</a>
+      <nav class="seg" aria-label="Surface">
+        <button aria-current={shell.surface === 'plan' ? 'page' : undefined} onclick={() => (shell.surface = 'plan')}>Plan</button>
+        <button aria-current={shell.surface === 'browse' ? 'page' : undefined} onclick={() => (shell.surface = 'browse')}>Browse</button>
       </nav>
     </header>
-    <main class="panel-body">
+
+    <main class="panel-body" bind:clientHeight={panelHeight} bind:clientWidth={panelWidth}>
       {#if shell.mapFailed}
         <div class="note"><strong>The map could not load.</strong> Everything still works from the lists.</div>
       {/if}

@@ -30,9 +30,20 @@ pub fn numbers(data: &Data, index: StopIndex) -> Vec<String> {
     numbers
 }
 
+/// The best headway across the days a journey can be made on, so a Saturday-only
+/// service does not report the weekday gap it does not have.
+fn headway_on(route: &Route, days: &[Day]) -> Option<u32> {
+    days.iter().filter_map(|day| route.headway(*day)).min()
+}
+
 /// A plan as the site renders it. A day-wide plan carries no clock times, since
-/// it describes a way to make the trip rather than one particular departure.
-pub fn plan_json(data: &Data, plan: &Plan, day: Day, anytime: bool) -> Value {
+/// it describes a way to make the trip rather than one particular departure, and
+/// it names the days it can be made on.
+///
+/// Every option carries the summary a list row needs; only the one the reader has
+/// open carries its legs, because a road polyline per option is what turns a plan
+/// into a megabyte of JSON.
+pub fn plan_json(data: &Data, plan: &Plan, days: &[Day], anytime: bool, with_legs: bool) -> Value {
     let legs: Vec<Value> = plan
         .legs
         .iter()
@@ -57,8 +68,9 @@ pub fn plan_json(data: &Data, plan: &Plan, day: Day, anytime: bool) -> Value {
                     "to": data.stops[*alight].name,
                     "from_id": data.stops[*board].id,
                     "to_id": data.stops[*alight].id,
-                    "headway": route.headway(day),
+                    "headway": headway_on(route, days),
                     "path": points(&road_between(data, route, *board, *alight)),
+                    "between": stops_between_ref(data, route, *board, *alight),
                 });
                 leg["minutes"] = json!((arrive - depart).round_ties_even() as u32);
                 if !anytime {
@@ -70,13 +82,48 @@ pub fn plan_json(data: &Data, plan: &Plan, day: Day, anytime: bool) -> Value {
         })
         .collect();
 
+    let rides_in_order: Vec<&Route> = plan
+        .legs
+        .iter()
+        .filter_map(|step| match step {
+            Step::Ride { route, .. } => Some(&data.routes[*route]),
+            Step::Walk { .. } => None,
+        })
+        .collect();
+    let board = plan.legs.iter().find_map(|step| match step {
+        Step::Ride { board, .. } => Some(data.stops[*board].name.clone()),
+        Step::Walk { .. } => None,
+    });
+    let alight = plan.legs.iter().rev().find_map(|step| match step {
+        Step::Ride { alight, .. } => Some(data.stops[*alight].name.clone()),
+        Step::Walk { .. } => None,
+    });
+    let walked: u32 = plan.access.minutes
+        + plan.egress.minutes
+        + plan
+            .legs
+            .iter()
+            .filter_map(|step| match step {
+                Step::Walk { minutes, .. } => Some(*minutes),
+                Step::Ride { .. } => None,
+            })
+            .sum::<u32>();
+
     let mut value = json!({
         "minutes": plan.minutes(),
         "rides": plan.rides,
+        "numbers": rides_in_order.iter().map(|route| route.number.clone()).collect::<Vec<String>>(),
+        "headway": rides_in_order.first().and_then(|route| headway_on(route, days)),
+        "board": board,
+        "alight": alight,
+        "walk_minutes": walked,
         "access": reach_json(data, plan.access),
         "egress": reach_json(data, plan.egress),
-        "legs": legs,
+        "days": days.iter().map(|day| day.key()).collect::<Vec<&str>>(),
     });
+    if with_legs {
+        value["legs"] = json!(legs);
+    }
     if anytime {
         value["anytime"] = json!(true);
     } else {
@@ -121,6 +168,19 @@ fn nearest_vertex(points: &[(f64, f64)], lat: f64, lon: f64) -> usize {
         }
     }
     best
+}
+
+/// The stops a ride passes, board and alight included, so a leg can be opened.
+fn stops_between_ref(data: &Data, route: &Route, board: StopIndex, alight: StopIndex) -> Vec<Value> {
+    let from = route.stops.iter().position(|stop| *stop == board).unwrap_or(0);
+    let to = route.stops.iter().position(|stop| *stop == alight).unwrap_or(route.stops.len() - 1);
+    if from > to {
+        return Vec::new();
+    }
+    route.stops[from..=to]
+        .iter()
+        .map(|index| json!({ "id": data.stops[*index].id, "name": data.stops[*index].name }))
+        .collect()
 }
 
 fn stops_between(data: &Data, route: &Route, board: StopIndex, alight: StopIndex) -> Vec<(f64, f64)> {
@@ -182,6 +242,20 @@ pub fn route_json(data: &Data, route_index: usize, day: Day) -> Value {
         "stops": stops,
         "path": points(&route.path),
         "path_derived": route.path_derived,
+    })
+}
+
+/// A route direction as a search result needs it, without the road it follows.
+pub fn route_ref(data: &Data, route_index: usize, day: Day) -> Value {
+    let route = &data.routes[route_index];
+    json!({
+        "id": route.id,
+        "number": route.number,
+        "from": route.from,
+        "to": route.to,
+        "headway": route.headway(day),
+        "duration": route.duration_minutes,
+        "stops": route.stops.len(),
     })
 }
 

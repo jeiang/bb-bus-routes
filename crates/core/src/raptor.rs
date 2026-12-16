@@ -338,6 +338,66 @@ pub fn search_anytime(data: &Data, from: &[Reach], to: &[Reach], day: Day, max_r
     rows.into_iter().map(|(_, plan)| plan).collect()
 }
 
+/// A journey, and the days of the week it can be made on.
+#[derive(Debug)]
+pub struct Journey {
+    pub plan: Plan,
+    pub days: Vec<Day>,
+}
+
+/// Every distinct way to make the trip on any day a route runs, fastest first.
+///
+/// A timetable is published per day, so a service that runs only on Sunday must not
+/// vanish when the visitor is planning on a Tuesday. Each way carries the days it
+/// runs instead, and the fastest day's version of it is the one kept.
+pub fn search_anywhere(data: &Data, from: &[Reach], to: &[Reach], max_rides: usize) -> Vec<Journey> {
+    // A day is independent of the others, so the three searches run side by side: an
+    // area start is many sources, and three times that is felt.
+    let days = [Day::Weekday, Day::Saturday, Day::Sunday];
+    let found: Vec<Vec<Plan>> = std::thread::scope(|scope| {
+        let handles: Vec<_> = days
+            .iter()
+            .map(|day| scope.spawn(move || search_anytime(data, from, to, *day, max_rides)))
+            .collect();
+        handles.into_iter().map(|handle| handle.join().unwrap_or_default()).collect()
+    });
+
+    let mut best: HashMap<Vec<String>, (Plan, [bool; 3])> = HashMap::new();
+    for (day, plans) in days.iter().zip(found) {
+        for plan in plans {
+            let key = numbers_key(data, &plan);
+            match best.entry(key) {
+                std::collections::hash_map::Entry::Occupied(mut slot) => {
+                    let (kept, days) = slot.get_mut();
+                    days[day.index()] = true;
+                    if plan.minutes() < kept.minutes() {
+                        *kept = plan;
+                    }
+                }
+                std::collections::hash_map::Entry::Vacant(slot) => {
+                    let mut days = [false; 3];
+                    days[day.index()] = true;
+                    slot.insert((plan, days));
+                }
+            }
+        }
+    }
+    let mut rows: Vec<(Vec<String>, Plan, [bool; 3])> =
+        best.into_iter().map(|(key, (plan, days))| (key, plan, days)).collect();
+    rows.sort_by(|a, b| a.1.minutes().cmp(&b.1.minutes()).then(a.1.rides.cmp(&b.1.rides)).then(a.0.cmp(&b.0)));
+    rows.into_iter()
+        .map(|(_, plan, runs)| Journey {
+            plan,
+            days: [Day::Weekday, Day::Saturday, Day::Sunday]
+                .into_iter()
+                .zip(runs)
+                .filter(|(_, runs)| *runs)
+                .map(|(day, _)| day)
+                .collect(),
+        })
+        .collect()
+}
+
 /// Move a day-wide plan's start to the moment that just catches its first ride.
 ///
 /// The legs stay the same; only the wait before the first bus is removed, since

@@ -44,34 +44,44 @@ either).
 | --- | --- |
 | `crates/core` | loads the merged dataset, round-based search (RAPTOR style), JSON shapes |
 | `crates/server` | `bbbr`: axum API, MapKit tokens, static site |
-| `web` | SvelteKit with adapter-static: one map that never unloads, and a panel beside it holding the planner at `/`, the indexes at `/routes` and `/stops`, and the prerendered `/route/:id` and `/stop/:id` |
+| `web` | SvelteKit with adapter-static: one map that never unloads, and a panel beside it with two surfaces, `Plan` and `Browse`. A search box returns stops, bus numbers and areas in one list; `/route/:id` and `/stop/:id` stay prerendered pages |
 | `prototype/` | the throwaway design prototype the planner's language came from |
 
 The site plans the whole day and never asks for a departure time: the search
-boards each route that reaches the start as a first ride and keeps the best
-plan for each set of route numbers, so the list is every way to make the trip,
-fastest first, with no clock times and no wait before the first bus. A route is
-still looked up on the day the visitor is planning, so Sunday-only service does
-not appear on a Tuesday.
+runs on each day the timetable publishes and boards every route that reaches the
+start, keeping the best plan for each set of route numbers. So the list is every
+way to make the trip, fastest first, with no clock times, no wait before the
+first bus, and a chip on any option that does not run every day.
 
 Search semantics: earliest arrival, at most four rides, walking allowed only as
 an access step, an egress step, or one hop between rides. Times stay fractional
 while searching and round half-to-even on output, so a trip renders the same
 minute here as in `journey.py`.
 
-Either end of a trip is a stop or a point: a stop by name or by tapping its dot,
-a point by tapping the map, by "my location", or by a place name that MapKit
-resolves to coordinates. `/api/plan` takes a stop id or `lat,lon` for `from` and
-`to`. A point is offered to the search as every stop within 800 m of it (at most
-eight, or the nearest one when none is that close); the journey starts from and
-ends at whichever gets there first, the walk is counted in the arrival time, and
-each option reports it as `access` and `egress`.
+Either end of a trip is a stop, a point or an area: a stop by name or by tapping
+its dot, a point by tapping the map or by "my location", an area by a place name
+that MapKit resolves. `/api/plan` takes a stop id, `lat,lon` or
+`area:lat,lon,metres` for `from` and `to`. A point is offered to the search as
+every stop within 800 m of it (at most eight, or the nearest one when none is
+that close); an area is a district of radius at most 1.2 km with no walk counted,
+because arriving anywhere inside it is what was asked for. A route is offered to
+the search at one stop per stretch of stops inside the area, since a stretch is
+the same bus at successive moments: its last stop to board at, its first to get
+off at. A route that leaves the district and comes back offers a stop on each
+pass, so a direct bus is never lost to its terminus. That keeps the work
+proportional to the number of routes rather than to the stops of the district.
+
+A day-wide plan sends `anytime=1` and no clock time, and `at=<index>` names the
+one option whose legs come back: the rest are list rows, since a road polyline
+per option is what turns a 50 KB answer into a megabyte.
 
 The map shows every stop as a dot, named when you hover it or zoom to street
-level. A stop's page draws each route through it, and tapping a line opens that
-route; every line follows the road the bus actually takes rather than cutting
+level; while a trip is drawn, every other dot steps back. A tapped leg of a
+journey zooms to its stretch of road and lists the stops between board and
+alight. Every line follows the road the bus actually takes rather than cutting
 across the fields between stops. The planner keeps its trip in the address bar
-(`/?from=54&to=13.0745,-59.4925`), so a journey can be linked.
+(`/?from=54&to=13.0745,-59.4925`), and a browsed area in
+`?surface=browse&area=13.09610,-59.61220&name=Bridgetown`, so both can be linked.
 
 ### Build and run
 

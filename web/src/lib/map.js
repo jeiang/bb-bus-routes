@@ -181,6 +181,10 @@ export function createMap(element, handlers = {}) {
       if (marked) marked.classList.remove('on');
       marked = view.mark ? dots.get(view.mark) : null;
       if (marked) marked.classList.add('on');
+      // A drawn trip is what the map is about; every other stop steps back.
+      const keep = view.stops ? new Set(view.stops) : null;
+      element.classList.toggle('has-trip', Boolean(keep));
+      for (const [id, node] of dots) node.classList.toggle('trip', Boolean(keep && keep.has(id)));
       if (view.key !== key) {
         key = view.key;
         moved = false;
